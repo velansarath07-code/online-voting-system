@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voter List – VoteManager Pro | Vote India</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .age-pill-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .age-pill-btn { padding: 8px 16px; border-radius: 50px; font-size: 0.84rem; font-weight: 600; border: 1.5px solid var(--border); background: #fff; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; }
+    .age-pill-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .age-pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 14px rgba(99,102,241,.3); }
+    .age-pill-btn.btn-tab-verified.active { background: #10b981 !important; border-color: #10b981 !important; box-shadow: 0 4px 14px rgba(16,185,129,.35) !important; }
+    .age-pill-btn.btn-tab-pending.active { background: #f59e0b !important; border-color: #f59e0b !important; box-shadow: 0 4px 14px rgba(245,158,11,.35) !important; }
+    .badge-young { background: rgba(16,185,129,.12); color: #059669; border: 1px solid rgba(16,185,129,.3); font-size: .72rem; padding: 2px 8px; border-radius: 50px; font-weight: 600; }
+    .badge-middle { background: rgba(99,102,241,.12); color: #4f46e5; border: 1px solid rgba(99,102,241,.3); font-size: .72rem; padding: 2px 8px; border-radius: 50px; font-weight: 600; }
+    .badge-senior { background: rgba(245,158,11,.15); color: #d97706; border: 1px solid rgba(245,158,11,.35); font-size: .72rem; padding: 2px 8px; border-radius: 50px; font-weight: 600; }
+    
+    /* Interactive Voter Verification Badges */
+    .btn-status-badge {
+      border: none;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-status-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .badge-verified {
+      background: rgba(16,185,129,.14);
+      color: #059669;
+      border: 1px solid rgba(16,185,129,.35);
+    }
+    .badge-verified:hover {
+      background: #10b981;
+      color: #ffffff;
+    }
+    .badge-pending-action {
+      background: rgba(245,158,11,.14);
+      color: #d97706;
+      border: 1px solid rgba(245,158,11,.4);
+    }
+    .badge-pending-action:hover {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+    .verify-action-text {
+      font-size: 0.7rem;
+      opacity: 0.9;
+      text-decoration: underline;
+    }
+    .btn-outline-success {
+      border: 1.5px solid #10b981;
+      color: #059669;
+      background: rgba(16,185,129,.08);
+    }
+    .btn-outline-success:hover {
+      background: #10b981;
+      color: #fff;
+    }
+
+    /* District & Thokuthi Badges and Cards */
+    .badge-district {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary-dark);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-thokuthi {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: block;
+      margin-top: 3px;
+    }
+    .district-active-banner {
+      background: linear-gradient(135deg, rgba(99,102,241,.06) 0%, rgba(6,182,212,.06) 100%);
+      border: 1.5px solid rgba(99,102,241,.25);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .district-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .district-summary-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .district-summary-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(99,102,241,.12);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="elections.html" class="nav-link">Elections</a></li>
+      <li><a href="voters.html" class="nav-link active">Voter List</a></li>
+      <li><a href="candidates.html" class="nav-link">Candidates</a></li>
+      <li><a href="results.html" class="nav-link">Results</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i><span>Voter List</span></div>
+    <h1><i class="fa-solid fa-map-location-dot" style="color:var(--primary-light)"></i> District &amp; Thokuthi Wise Voter Management</h1>
+    <p>Tamil Nadu Assembly Constituencies (சட்டமன்ற தொகுதிகள்) &bull; District-wise Voter Rolls &amp; Verification</p>
+  </div>
+</div>
+
+<section style="padding:40px 0 80px; background:var(--bg)">
+  <div class="container">
+    
+    <!-- Age Demographic & Verification KPI Stats -->
+    <div class="stats-row" style="margin-bottom:20px">
+      <div class="stat-card" style="cursor:pointer" onclick="setAgeFilter('all')">
+        <div class="stat-card-icon" style="background:rgba(99,102,241,.1);color:var(--primary)"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statTotalVoters">820</div>
+          <div class="label">Total Registered Roll</div>
+          <div class="change up" id="statRollSummary">All 38 Districts</div>
+        </div>
+      </div>
+      
+      <div class="stat-card" style="cursor:pointer" onclick="setAgeFilter('verified')">
+        <div class="stat-card-icon" style="background:rgba(16,185,129,.14);color:var(--success)"><i class="fa-solid fa-user-check"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statVerifiedVoters" style="color:#059669">0</div>
+          <div class="label">Verified Voters</div>
+          <div class="change up" id="statVerifiedPct"><i class="fa-solid fa-shield-check"></i> Ready to vote</div>
+        </div>
+      </div>
+
+      <div class="stat-card" style="cursor:pointer" onclick="setAgeFilter('pending')">
+        <div class="stat-card-icon" style="background:rgba(245,158,11,.15);color:var(--warning)"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statPendingVoters" style="color:#d97706">0</div>
+          <div class="label">Pending Verification</div>
+          <div class="change down" id="statPendingPct">Requires Review</div>
+        </div>
+      </div>
+
+      <div class="stat-card" style="cursor:pointer" onclick="openDistrictBreakdownModal()">
+        <div class="stat-card-icon" style="background:rgba(6,182,212,.12);color:var(--accent)"><i class="fa-solid fa-landmark"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statActiveDistricts">9 Districts</div>
+          <div class="label">55+ Thokuthigal</div>
+          <div class="change up"><i class="fa-solid fa-chart-pie"></i> View Breakdown</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active District & Thokuthi Indicator Bar -->
+    <div class="district-active-banner" id="districtActiveBanner">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div style="font-weight:700;font-size:.92rem;color:#0f172a" id="activeFilterHeading">All Districts &amp; All Constituencies (அனைத்து மாவட்டங்கள் &amp; தொகுதிகள்)</div>
+          <div style="font-size:.78rem;color:var(--gray)" id="activeFilterSub">Displaying complete state voter database across all wards</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm btn-outline" onclick="openDistrictBreakdownModal()"><i class="fa-solid fa-table-columns"></i> Thokuthi Summary</button>
+        <button class="btn btn-sm btn-primary" onclick="resetDistrictFilters()"><i class="fa-solid fa-rotate-left"></i> Show All</button>
+      </div>
+    </div>
+
+    <!-- Quick Filter Tabs (Status & Demographics) -->
+    <div class="age-pill-tabs">
+      <button class="age-pill-btn active" id="tab_all" onclick="setAgeFilter('all')">
+        <i class="fa-solid fa-users"></i> All Voters (<span id="count_all">820</span>)
+      </button>
+      <button class="age-pill-btn btn-tab-verified" id="tab_verified" onclick="setAgeFilter('verified')">
+        <i class="fa-solid fa-circle-check" style="color:#10b981"></i> Verified Voters &bull; <span id="count_verified">0</span>
+      </button>
+      <button class="age-pill-btn btn-tab-pending" id="tab_pending" onclick="setAgeFilter('pending')">
+        <i class="fa-solid fa-clock" style="color:#f59e0b"></i> Pending Verification &bull; <span id="count_pending">0</span>
+      </button>
+      <button class="age-pill-btn" id="tab_young" onclick="setAgeFilter('young')">
+        <i class="fa-solid fa-seedling" style="color:#06b6d4"></i> Young (18–35) &bull; <span id="count_young">0</span>
+      </button>
+      <button class="age-pill-btn" id="tab_middle" onclick="setAgeFilter('middle')">
+        <i class="fa-solid fa-user-tie" style="color:#6366f1"></i> Middle (36–59) &bull; <span id="count_middle">0</span>
+      </button>
+      <button class="age-pill-btn" id="tab_senior" onclick="setAgeFilter('senior')">
+        <i class="fa-solid fa-person-cane" style="color:#e11d48"></i> Senior (60+) &bull; <span id="count_senior">0</span>
+      </button>
+    </div>
+
+    <!-- Filters Bar with District and Thokuthi Selectors -->
+    <div class="filters-bar">
+      <div class="search-box" style="flex:1;min-width:240px">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="form-control" id="voterSearch" placeholder="Search name, voter ID, district, thokuthi, ward..." />
+      </div>
+      
+      <div class="filter-group" style="flex-wrap:wrap">
+        <!-- District Selector -->
+        <select class="form-control form-select" id="districtFilter" style="width:auto;min-width:180px;font-weight:600" onchange="onDistrictFilterChange()">
+          <option value="">All Districts (அனைத்து மாவட்டங்கள்)</option>
+          <option value="Chennai">Chennai (சென்னை)</option>
+          <option value="Villupuram">Villupuram (விழுப்புரம்)</option>
+          <option value="Kallakurichi">Kallakurichi (கள்ளக்குறிச்சி)</option>
+          <option value="Coimbatore">Coimbatore (கோயம்புத்தூர்)</option>
+          <option value="Madurai">Madurai (மதுரை)</option>
+          <option value="Salem">Salem (சேலம்)</option>
+          <option value="Tiruchirappalli">Tiruchirappalli (திருச்சிராப்பள்ளி)</option>
+          <option value="Tirunelveli">Tirunelveli (திருநெல்வேலி)</option>
+          <option value="Kanchipuram & Chengalpattu">Kanchipuram &amp; Chengalpattu</option>
+        </select>
+
+        <!-- Thokuthi / Constituency Selector -->
+        <select class="form-control form-select" id="thokuthiFilter" style="width:auto;min-width:210px;font-weight:600" onchange="applyAllFilters()">
+          <option value="">All Thokuthigal (தொகுதிகள்)</option>
+        </select>
+
+        <!-- Sort Filter -->
+        <select class="form-control form-select" id="sortFilter" style="width:auto;font-weight:600" onchange="applyAllFilters()">
+          <option value="id_asc">Sort: ID</option>
+          <option value="district_asc">Sort: District &amp; Thokuthi</option>
+          <option value="age_asc">Age: Youngest (↑)</option>
+          <option value="age_desc">Age: Oldest (↓)</option>
+          <option value="name_asc">Name: A to Z</option>
+        </select>
+
+        <select class="form-control form-select" id="statusFilter" style="width:auto" onchange="applyAllFilters()">
+          <option value="">All Status</option>
+          <option value="Verified">Verified</option>
+          <option value="Pending">Pending</option>
+          <option value="Voted">Voted</option>
+          <option value="Not Voted">Not Voted</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-success" id="verifyAllPendingBtn" onclick="verifyAllPending()"><i class="fa-solid fa-user-check"></i> Verify All Pending</button>
+        <button class="btn btn-outline" onclick="exportCSV('votersTable','district_thokuthi_voters_list.csv')"><i class="fa-solid fa-download"></i> Export CSV</button>
+        <button class="btn btn-outline" onclick="openModal('importModal')"><i class="fa-solid fa-upload"></i> Import CSV</button>
+        <button class="btn btn-primary" onclick="openModal('addVoterModal')"><i class="fa-solid fa-plus"></i> Add Voter</button>
+      </div>
+    </div>
+
+    <!-- Voter Table -->
+    <div class="card" style="padding:0">
+      <div class="table-wrapper">
+        <table id="votersTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Voter Name &amp; Category</th>
+              <th>District &amp; Thokuthi (Constituency)</th>
+              <th>Age</th>
+              <th>EPIC Voter ID</th>
+              <th>Ward / Booth</th>
+              <th>Contact Details</th>
+              <th>Status</th>
+              <th>Voted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="votersTbody"></tbody>
+        </table>
+      </div>
+      <div style="padding:16px 20px">
+        <div class="pagination">
+          <span class="pagination-info" id="paginationInfo"></span>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- District & Thokuthi Breakdown Summary Modal -->
+<div class="modal-overlay" id="districtBreakdownModal">
+  <div class="modal" style="max-width: 820px;">
+    <div class="modal-header">
+      <span class="modal-title"><i class="fa-solid fa-landmark"></i> Tamil Nadu District &amp; Thokuthi Roll Directory</span>
+      <button class="modal-close" onclick="closeModal('districtBreakdownModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+      <p style="font-size: .88rem; color: var(--gray); margin-bottom: 16px;">
+        Click on any District or Thokuthi (தொகுதி) below to instantly filter the entire voter roll and view detailed constituency demographics.
+      </p>
+      <div class="district-summary-grid" id="districtSummaryGridContainer"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('districtBreakdownModal')">Close</button>
+      <button class="btn btn-primary" onclick="resetDistrictFilters(); closeModal('districtBreakdownModal');"><i class="fa-solid fa-rotate-left"></i> View All Districts</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Voter Modal -->
+<div class="modal-overlay" id="addVoterModal">
+  <div class="modal" style="max-width: 640px;">
+    <div class="modal-header">
+      <span class="modal-title"><i class="fa-solid fa-user-plus"></i> Add / Edit Voter</span>
+      <button class="modal-close" onclick="closeModal('addVoterModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name *</label><input type="text" id="inp_fn" class="form-control" placeholder="First name" /></div>
+        <div class="form-group"><label class="form-label">Last Name *</label><input type="text" id="inp_ln" class="form-control" placeholder="Last name" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">District (மாவட்டம்) *</label>
+          <select id="inp_district" class="form-control form-select" onchange="onModalDistrictChange()">
+            <option value="Chennai">Chennai (சென்னை)</option>
+            <option value="Villupuram">Villupuram (விழுப்புரம்)</option>
+            <option value="Kallakurichi">Kallakurichi (கள்ளக்குறிச்சி)</option>
+            <option value="Coimbatore">Coimbatore (கோயம்புத்தூர்)</option>
+            <option value="Madurai">Madurai (மதுரை)</option>
+            <option value="Salem">Salem (சேலம்)</option>
+            <option value="Tiruchirappalli">Tiruchirappalli (திருச்சிராப்பள்ளி)</option>
+            <option value="Tirunelveli">Tirunelveli (திருநெல்வேலி)</option>
+            <option value="Kanchipuram & Chengalpattu">Kanchipuram &amp; Chengalpattu</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Thokuthi / Constituency (தொகுதி) *</label>
+          <select id="inp_thokuthi" class="form-control form-select"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Email Address *</label><input type="email" id="inp_email" class="form-control" placeholder="voter@email.com" /></div>
+        <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="inp_phone" class="form-control" placeholder="+91 98765 43210" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">EPIC Voter ID</label><input type="text" id="inp_vid" class="form-control" placeholder="e.g. TN/014/10042 (Auto if blank)" /></div>
+        <div class="form-group"><label class="form-label">Age (Years) *</label><input type="number" id="inp_age" class="form-control" min="18" max="110" value="26" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Gender</label><select id="inp_gender" class="form-control form-select"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="form-group"><label class="form-label">Ward / Polling Booth</label><input type="text" id="inp_ward" class="form-control" placeholder="e.g. Ward 3 (Booth #104)" value="Ward 1 (Booth #101)" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Verification Status</label><select id="inp_status" class="form-control form-select"><option value="Verified">Verified</option><option value="Pending">Pending</option></select></div>
+        <div class="form-group"><label class="form-label">Assign to Election</label><select class="form-control form-select"><option>Tamil Nadu Legislative Assembly (MLA) Election 2026</option><option>General Election 2025</option><option>Municipal Council 2025</option><option>Student Union Vote</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addVoterModal')">Cancel</button>
+      <button class="btn btn-primary" id="saveVoterBtn" onclick="saveVoterHandler()"><i class="fa-solid fa-check"></i> Save Voter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import Modal -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title"><i class="fa-solid fa-file-csv"></i> Import Voters from CSV</span>
+      <button class="modal-close" onclick="closeModal('importModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="border:2px dashed var(--border);border-radius:12px;padding:40px;text-align:center;cursor:pointer;background:var(--bg)" onclick="showToast('info','Select File','Please select a CSV file to upload.')">
+        <i class="fa-solid fa-cloud-arrow-up" style="font-size:2.5rem;color:var(--primary);margin-bottom:12px;display:block"></i>
+        <div style="font-weight:600;margin-bottom:4px">Drop your CSV file here</div>
+        <div style="font-size:.85rem;color:var(--gray)">or click to browse — supports .csv, .xlsx</div>
+      </div>
+      <div style="margin-top:16px;padding:12px;background:#fef9c3;border-radius:8px;font-size:.82rem;color:#854d0e">
+        <i class="fa-solid fa-triangle-exclamation"></i> <strong>CSV Format:</strong> FirstName, LastName, District, Thokuthi, Age, Email, Phone, VoterID, Ward, Status
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('importModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="showToast('success','Import Started','Importing voter records...');closeModal('importModal')"><i class="fa-solid fa-upload"></i> Import</button>
+    </div>
+  </div>
+</div>
+
+<!-- Voter Detail Modal -->
+<div class="modal-overlay" id="voterDetailModal">
+  <div class="modal" style="max-width: 580px;">
+    <div class="modal-header">
+      <span class="modal-title"><i class="fa-solid fa-address-card"></i> Voter Official Profile</span>
+      <button class="modal-close" onclick="closeModal('voterDetailModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:20px">
+        <div id="vd_avatar" style="width:72px;height:72px;border-radius:50%;color:#fff;font-size:1.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"></div>
+        <h3 id="vd_name" style="margin-bottom:4px"></h3>
+        <span id="vd_status"></span>
+      </div>
+      
+      <div style="background:var(--bg);padding:14px;border-radius:10px;margin-bottom:16px;border:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;color:var(--gray);font-weight:700;letter-spacing:.5px;margin-bottom:6px"><i class="fa-solid fa-location-dot"></i> Electoral Jurisdiction</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <span class="badge-district" id="vd_district">Chennai</span>
+            <div class="badge-thokuthi" id="vd_thokuthi" style="font-size:.95rem">AC 013 - Kolathur</div>
+          </div>
+          <div style="text-align:right">
+            <span style="font-size:.78rem;color:var(--gray)">Polling Booth:</span>
+            <div style="font-weight:700;font-size:.85rem;color:#0f172a" id="vd_ward">Ward 1 (Booth #101)</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.875rem">
+        <div><strong>EPIC Voter ID:</strong> <span id="vd_id"></span></div>
+        <div><strong>Age &amp; Category:</strong> <span id="vd_age"></span></div>
+        <div><strong>Gender:</strong> <span id="vd_gender"></span></div>
+        <div><strong>Voted Status:</strong> <span id="vd_voted"></span></div>
+        <div><strong>Email:</strong> <span id="vd_email"></span></div>
+        <div><strong>Phone:</strong> <span id="vd_phone"></span></div>
+        <div><strong>Biometric Status:</strong> <span style="color:var(--success);font-weight:600">● Enrolled &amp; Valid</span></div>
+        <div><strong>State Electoral Roll:</strong> <span style="color:var(--primary);font-weight:600">● 2026 Verified</span></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex;justify-content:space-between;align-items:center">
+      <button class="btn btn-outline" onclick="closeModal('voterDetailModal')">Close</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-success" id="vd_verifyBtn"><i class="fa-solid fa-user-check"></i> Verify Voter</button>
+        <button class="btn btn-primary" id="vd_editBtn"><i class="fa-solid fa-edit"></i> Edit Record</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteConfirmModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <span class="modal-title" style="color:var(--danger)"><i class="fa-solid fa-trash"></i> Delete Voter</span>
+      <button class="modal-close" onclick="closeModal('deleteConfirmModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p>Are you sure you want to delete <strong id="deleteModalName"></strong> from the voter list? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('deleteConfirmModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn"><i class="fa-solid fa-trash"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2025 VoteManager Pro &bull; Vote India General Election System.</p></div></div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script>
+'use strict';
+
+var VOTERS_KEY = 'vm_voters_db_v4';
+var selectedAgeCategory = 'all'; // 'all', 'verified', 'pending', 'young', 'middle', 'senior'
+var PER_PAGE = 10;
+var curPage = 1;
+var pendingDeleteId = null;
+var editingVoterId = null;
+
+// ── Tamil Nadu District & Assembly Constituencies (சட்டமன்ற தொகுதிகள்) ──
+var DISTRICT_THOKUTHI_MAP = {
+  'Chennai': [
+    'AC 011 - Dr. Radhakrishnan Nagar (R.K. Nagar)',
+    'AC 013 - Kolathur',
+    'AC 014 - Villivakkam',
+    'AC 018 - Harbour',
+    'AC 019 - Chepauk-Thiruvallikeni',
+    'AC 020 - Thousand Lights',
+    'AC 021 - Anna Nagar',
+    'AC 023 - Saidapet',
+    'AC 025 - Mylapore',
+    'AC 026 - Velachery'
+  ],
+  'Villupuram': [
+    'AC 070 - Gingee (செஞ்சி)',
+    'AC 071 - Mailam (மயிலம்)',
+    'AC 072 - Tindivanam (SC) (திண்டிவனம்)',
+    'AC 073 - Vanur (SC) (வானூர்)',
+    'AC 074 - Villupuram (விழுப்புரம்)',
+    'AC 075 - Vikravandi (விக்கிரவாண்டி)',
+    'AC 076 - Tirukkoyilur (திருக்கோவிலூர்)'
+  ],
+  'Kallakurichi': [
+    'AC 077 - Ulundurpet (உளுந்தூர்பேட்டை)',
+    'AC 078 - Rishivandiyam (ரிஷிவந்தியம்)',
+    'AC 079 - Sankarapuram (சங்கராபுரம்)',
+    'AC 080 - Kallakurichi (SC) (கள்ளக்குறிச்சி)'
+  ],
+  'Coimbatore': [
+    'AC 117 - Kavundampalayam',
+    'AC 118 - Coimbatore North',
+    'AC 120 - Coimbatore South',
+    'AC 121 - Singanallur',
+    'AC 122 - Sulur',
+    'AC 124 - Pollachi'
+  ],
+  'Madurai': [
+    'AC 188 - Melur',
+    'AC 189 - Madurai East',
+    'AC 191 - Madurai North',
+    'AC 192 - Madurai South',
+    'AC 193 - Madurai Central',
+    'AC 194 - Madurai West',
+    'AC 195 - Thiruparankundram'
+  ],
+  'Salem': [
+    'AC 084 - Omalur',
+    'AC 086 - Edappadi',
+    'AC 088 - Salem West',
+    'AC 089 - Salem North',
+    'AC 090 - Salem South',
+    'AC 091 - Veerapandi'
+  ],
+  'Tiruchirappalli': [
+    'AC 139 - Srirangam',
+    'AC 140 - Tiruchirappalli West',
+    'AC 141 - Tiruchirappalli East',
+    'AC 142 - Thiruverumbur',
+    'AC 143 - Lalgudi',
+    'AC 144 - Manachanallur'
+  ],
+  'Tirunelveli': [
+    'AC 224 - Tirunelveli',
+    'AC 225 - Palayamkottai',
+    'AC 226 - Nanguneri',
+    'AC 227 - Radhapuram',
+    'AC 228 - Ambasamudram'
+  ],
+  'Kanchipuram & Chengalpattu': [
+    'AC 031 - Kanchipuram',
+    'AC 032 - Sriperumbudur',
+    'AC 034 - Tambaram',
+    'AC 035 - Pallavaram',
+    'AC 036 - Chengalpattu',
+    'AC 037 - Thiruporur'
+  ]
+};
+
+var firstNames = ['Aarav','Priya','Rahul','Ananya','Vikram','Kavya','Aditya','Deepa','Rohan','Sneha','Arjun','Meera','Suresh','Lakshmi','Karthik','Divya','Manoj','Swathi','Vijay','Nandini','Siddharth','Pooja','Ganesh','Radha','Surya','Geetha','Rajesh','Shreya','Vinod','Archana','Prakash','Sowmya','Hari','Pavithra','Murugan','Bhavani','Dinesh','Indira','Vignesh','Lavanya','Senthil','Saranya','Naveen','Padma','Balaji','Revathi','Gopal','Sandhya','Ashok','Kalyani'];
+var lastNames = ['Sharma','Patel','Reddy','Iyer','Kumar','Singh','Nair','Verma','Rao','Gupta','Chawla','Menon','Sundaram','Pillai','Krishnan','Hegde','Chatterjee','Deshmukh','Bose','Joshi'];
+var colors = ['#6366f1,#818cf8','#06b6d4,#22d3ee','#10b981,#34d399','#f59e0b,#fbbf24','#ec4899,#f472b6','#8b5cf6,#a78bfa','#14b8a6,#2dd4bf','#f43f5e,#fb7185','#0ea5e9','#38bdf8','#22c55e,#4ade80','#fb923c,#fdba74','#c084fc,#d8b4fe'];
+var statuses = ['Verified','Verified','Verified','Verified','Verified','Pending'];
+
+function getAgeCategory(age) {
+  if (age <= 35) return 'young';
+  if (age <= 59) return 'middle';
+  return 'senior';
+}
+
+function getAgeBadge(age) {
+  var cat = getAgeCategory(age);
+  if (cat === 'young') {
+    return '<span class="badge-young"><i class="fa-solid fa-seedling"></i> Young (' + age + ')</span>';
+  } else if (cat === 'middle') {
+    return '<span class="badge-middle"><i class="fa-solid fa-user-tie"></i> Middle (' + age + ')</span>';
+  } else {
+    return '<span class="badge-senior"><i class="fa-solid fa-person-cane"></i> Senior (' + age + ')</span>';
+  }
+}
+
+function genVoters() {
+  var list = [];
+  var id = 1;
+  var districtNames = Object.keys(DISTRICT_THOKUTHI_MAP);
+
+  for (var i = 0; i < firstNames.length; i++) {
+    for (var j = 0; j < lastNames.length; j++) {
+      if (id > 820) break;
+      var fn = firstNames[i], ln = lastNames[j];
+      var gnd = (id % 2 === 0) ? 'M' : 'F';
+      var age = 18 + ((id * 13) % 68);
+      var voted = (id % 3 !== 0);
+
+      var dist = districtNames[id % districtNames.length];
+      var thokList = DISTRICT_THOKUTHI_MAP[dist];
+      var thok = thokList[id % thokList.length];
+      var boothNum = 100 + (id % 160);
+      var ward = 'Ward ' + (1 + (id % 20)) + ' (Booth #' + boothNum + ')';
+      var epicId = 'TN/' + String(100 + (id % 234)).substring(1) + '/' + String(100000 + id).substring(1);
+
+      list.push({
+        id: id,
+        initials: fn[0] + ln[0],
+        color: colors[id % colors.length],
+        name: fn + ' ' + ln,
+        gender: gnd,
+        age: age,
+        email: fn.toLowerCase() + '.' + ln.toLowerCase() + id + '@email.com',
+        phone: '+91 98' + String(10000000 + id * 37).substring(0, 8),
+        voterId: epicId,
+        district: dist,
+        thokuthi: thok,
+        ward: ward,
+        status: statuses[id % statuses.length],
+        voted: voted
+      });
+      id++;
+    }
+    if (id > 820) break;
+  }
+  return list;
+}
+
+var DEFAULT_VOTERS = genVoters();
+
+function loadVoters() {
+  try {
+    var s = localStorage.getItem(VOTERS_KEY);
+    if (s) {
+      var parsed = JSON.parse(s);
+      // Migrate older voter records to include district and thokuthi if missing
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        var districtNames = Object.keys(DISTRICT_THOKUTHI_MAP);
+        parsed.forEach(function(v, idx) {
+          if (!v.district) {
+            v.district = districtNames[v.id % districtNames.length];
+          }
+          if (!v.thokuthi) {
+            var thokList = DISTRICT_THOKUTHI_MAP[v.district] || DISTRICT_THOKUTHI_MAP['Chennai'];
+            v.thokuthi = thokList[v.id % thokList.length];
+          }
+          if (!v.ward) {
+            v.ward = 'Ward ' + (1 + (v.id % 20)) + ' (Booth #' + (100 + (v.id % 160)) + ')';
+          }
+        });
+        return parsed;
+      }
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_VOTERS));
+  } catch(e) {
+    return JSON.parse(JSON.stringify(DEFAULT_VOTERS));
+  }
+}
+function saveVoters(arr) { localStorage.setItem(VOTERS_KEY, JSON.stringify(arr)); }
+
+var voters = loadVoters();
+var filtered = voters.slice();
+
+// ── Dropdown Selectors & Thokuthi Population ──
+function populateThokuthiOptions(selectedDistrict, targetSelectId) {
+  var selectEl = document.getElementById(targetSelectId || 'thokuthiFilter');
+  if (!selectEl) return;
+
+  var currentVal = selectEl.value;
+  selectEl.innerHTML = '<option value="">All Thokuthigal (அனைத்து தொகுதிகள்)</option>';
+
+  if (selectedDistrict && DISTRICT_THOKUTHI_MAP[selectedDistrict]) {
+    DISTRICT_THOKUTHI_MAP[selectedDistrict].forEach(function(t) {
+      var opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = t;
+      if (t === currentVal) opt.selected = true;
+      selectEl.appendChild(opt);
+    });
+  } else {
+    // All Districts: populate all available thokuthis grouped
+    Object.keys(DISTRICT_THOKUTHI_MAP).forEach(function(d) {
+      var optgroup = document.createElement('optgroup');
+      optgroup.label = d;
+      DISTRICT_THOKUTHI_MAP[d].forEach(function(t) {
+        var opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        if (t === currentVal) opt.selected = true;
+        optgroup.appendChild(opt);
+      });
+      selectEl.appendChild(optgroup);
+    });
+  }
+}
+
+function onDistrictFilterChange() {
+  var dist = document.getElementById('districtFilter').value;
+  populateThokuthiOptions(dist, 'thokuthiFilter');
+  applyAllFilters();
+}
+window.onDistrictFilterChange = onDistrictFilterChange;
+
+function onModalDistrictChange() {
+  var dist = document.getElementById('inp_district').value;
+  var sel = document.getElementById('inp_thokuthi');
+  if (!sel) return;
+  sel.innerHTML = '';
+  var list = DISTRICT_THOKUTHI_MAP[dist] || [];
+  list.forEach(function(t) {
+    var opt = document.createElement('option');
+    opt.value = t;
+    opt.textContent = t;
+    sel.appendChild(opt);
+  });
+}
+window.onModalDistrictChange = onModalDistrictChange;
+
+function resetDistrictFilters() {
+  document.getElementById('districtFilter').value = '';
+  populateThokuthiOptions('', 'thokuthiFilter');
+  document.getElementById('thokuthiFilter').value = '';
+  document.getElementById('voterSearch').value = '';
+  document.getElementById('statusFilter').value = '';
+  setAgeFilter('all');
+}
+window.resetDistrictFilters = resetDistrictFilters;
+
+function filterByThokuthi(district, thokuthi) {
+  document.getElementById('districtFilter').value = district;
+  populateThokuthiOptions(district, 'thokuthiFilter');
+  if (thokuthi) {
+    document.getElementById('thokuthiFilter').value = thokuthi;
+  }
+  applyAllFilters();
+  closeModal('districtBreakdownModal');
+  showToast('info', 'Constituency Filter', 'Viewing ' + (thokuthi || district) + ' voter roll.');
+}
+window.filterByThokuthi = filterByThokuthi;
+
+// ── District Breakdown Modal Generator ──
+function renderDistrictBreakdownCards() {
+  var container = document.getElementById('districtSummaryGridContainer');
+  if (!container) return;
+
+  var html = '';
+  Object.keys(DISTRICT_THOKUTHI_MAP).forEach(function(dist) {
+    var distVoters = voters.filter(function(v){ return v.district === dist; });
+    var distVerified = distVoters.filter(function(v){ return v.status === 'Verified'; }).length;
+    var distPending = distVoters.length - distVerified;
+    var thokList = DISTRICT_THOKUTHI_MAP[dist];
+
+    html += '<div class="district-summary-card" onclick="filterByThokuthi(\'' + dist + '\', \'\')">'
+      + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">'
+      + '<div>'
+      + '<span class="badge-district"><i class="fa-solid fa-location-dot"></i> District</span>'
+      + '<h4 style="margin:4px 0 2px;font-size:1.05rem;color:#0f172a">' + dist + '</h4>'
+      + '<span style="font-size:.78rem;color:var(--gray)">' + thokList.length + ' Assembly Constituencies</span>'
+      + '</div>'
+      + '<div style="text-align:right">'
+      + '<div style="font-weight:800;font-size:1.25rem;color:var(--primary)">' + distVoters.length + '</div>'
+      + '<div style="font-size:.72rem;color:var(--gray)">Voters</div>'
+      + '</div>'
+      + '</div>'
+      + '<div style="display:flex;gap:6px;font-size:.76rem;margin-bottom:10px">'
+      + '<span style="color:#059669;font-weight:600"><i class="fa-solid fa-circle-check"></i> ' + distVerified + ' Verified</span> &bull; '
+      + '<span style="color:#d97706;font-weight:600"><i class="fa-solid fa-clock"></i> ' + distPending + ' Pending</span>'
+      + '</div>'
+      + '<div style="font-size:.76rem;color:var(--gray);border-top:1px solid var(--border);padding-top:8px">'
+      + '<strong>Top Thokuthigal:</strong><br/>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">'
+      + thokList.slice(0, 3).map(function(t){
+          var tShort = t.split('-')[1] ? t.split('-')[1].trim().split('(')[0] : t;
+          var tCount = voters.filter(function(v){ return v.thokuthi === t; }).length;
+          return '<span onclick="event.stopPropagation(); filterByThokuthi(\'' + dist + '\', \'' + t + '\')" style="background:#e2e8f0;padding:2px 6px;border-radius:4px;font-size:.7rem;cursor:pointer;font-weight:600" title="Click to filter">' + tShort + ' (' + tCount + ')</span>';
+        }).join('')
+      + '</div>'
+      + '</div>'
+      + '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+function openDistrictBreakdownModal() {
+  renderDistrictBreakdownCards();
+  openModal('districtBreakdownModal');
+}
+window.openDistrictBreakdownModal = openDistrictBreakdownModal;
+
+function updateStats() {
+  var total = voters.length;
+  var verified = voters.filter(function(v){ return v.status === 'Verified'; }).length;
+  var pending = voters.filter(function(v){ return v.status === 'Pending'; }).length;
+  var young = voters.filter(function(v){ return v.age <= 35; }).length;
+  var middle = voters.filter(function(v){ return v.age >= 36 && v.age <= 59; }).length;
+  var senior = voters.filter(function(v){ return v.age >= 60; }).length;
+
+  var elTotal = document.getElementById('statTotalVoters');
+  if (elTotal) elTotal.textContent = total.toLocaleString();
+
+  var elVerified = document.getElementById('statVerifiedVoters');
+  if (elVerified) elVerified.textContent = verified.toLocaleString();
+
+  var elPending = document.getElementById('statPendingVoters');
+  if (elPending) elPending.textContent = pending.toLocaleString();
+
+  var elCountAll = document.getElementById('count_all');
+  if (elCountAll) elCountAll.textContent = total;
+
+  var elCountVer = document.getElementById('count_verified');
+  if (elCountVer) elCountVer.textContent = verified;
+
+  var elCountPen = document.getElementById('count_pending');
+  if (elCountPen) elCountPen.textContent = pending;
+
+  var elCountYng = document.getElementById('count_young');
+  if (elCountYng) elCountYng.textContent = young;
+
+  var elCountMid = document.getElementById('count_middle');
+  if (elCountMid) elCountMid.textContent = middle;
+
+  var elCountSnr = document.getElementById('count_senior');
+  if (elCountSnr) elCountSnr.textContent = senior;
+
+  if (total > 0) {
+    var elVerPct = document.getElementById('statVerifiedPct');
+    if (elVerPct) elVerPct.innerHTML = '<i class="fa-solid fa-shield-check"></i> ' + ((verified / total) * 100).toFixed(1) + '% verified roll';
+
+    var elPenPct = document.getElementById('statPendingPct');
+    if (elPenPct) elPenPct.innerHTML = '<i class="fa-solid fa-clock"></i> ' + ((pending / total) * 100).toFixed(1) + '% pending verification';
+  }
+}
+
+function setAgeFilter(category) {
+  selectedAgeCategory = category;
+  document.querySelectorAll('.age-pill-tabs .age-pill-btn').forEach(function(b){ b.classList.remove('active'); });
+  var activeBtn = document.getElementById('tab_' + category);
+  if (activeBtn) activeBtn.classList.add('active');
+  applyAllFilters();
+}
+window.setAgeFilter = setAgeFilter;
+
+function applyAllFilters() {
+  var q = (document.getElementById('voterSearch').value || '').trim().toLowerCase();
+  var sortVal = document.getElementById('sortFilter').value;
+  var statusVal = document.getElementById('statusFilter').value;
+  var districtVal = document.getElementById('districtFilter').value;
+  var thokuthiVal = document.getElementById('thokuthiFilter').value;
+
+  filtered = voters.filter(function(v) {
+    // Search query
+    var matchesSearch = !q ||
+      v.name.toLowerCase().indexOf(q) > -1 ||
+      v.voterId.toLowerCase().indexOf(q) > -1 ||
+      (v.district && v.district.toLowerCase().indexOf(q) > -1) ||
+      (v.thokuthi && v.thokuthi.toLowerCase().indexOf(q) > -1) ||
+      (v.ward && v.ward.toLowerCase().indexOf(q) > -1) ||
+      v.email.toLowerCase().indexOf(q) > -1 ||
+      v.status.toLowerCase().indexOf(q) > -1 ||
+      String(v.age).indexOf(q) > -1;
+
+    // District Filter
+    var matchesDistrict = !districtVal || (v.district === districtVal);
+
+    // Thokuthi Filter
+    var matchesThokuthi = !thokuthiVal || (v.thokuthi === thokuthiVal);
+
+    // Quick Pill Category
+    var matchesCat = true;
+    if (selectedAgeCategory === 'verified') matchesCat = (v.status === 'Verified');
+    else if (selectedAgeCategory === 'pending') matchesCat = (v.status === 'Pending');
+    else if (selectedAgeCategory === 'young') matchesCat = (v.age <= 35);
+    else if (selectedAgeCategory === 'middle') matchesCat = (v.age >= 36 && v.age <= 59);
+    else if (selectedAgeCategory === 'senior') matchesCat = (v.age >= 60);
+
+    // Status Dropdown
+    var matchesStatus = true;
+    if (statusVal === 'Verified' || statusVal === 'Pending') matchesStatus = (v.status === statusVal);
+    else if (statusVal === 'Voted') matchesStatus = (v.voted === true);
+    else if (statusVal === 'Not Voted') matchesStatus = (v.voted === false);
+
+    return matchesSearch && matchesDistrict && matchesThokuthi && matchesCat && matchesStatus;
+  });
+
+  // Sorting
+  if (sortVal === 'district_asc') {
+    filtered.sort(function(a, b) {
+      return (a.district || '').localeCompare(b.district || '') || (a.thokuthi || '').localeCompare(b.thokuthi || '');
+    });
+  } else if (sortVal === 'age_asc') {
+    filtered.sort(function(a, b) { return a.age - b.age; });
+  } else if (sortVal === 'age_desc') {
+    filtered.sort(function(a, b) { return b.age - a.age; });
+  } else if (sortVal === 'name_asc') {
+    filtered.sort(function(a, b) { return a.name.localeCompare(b.name); });
+  } else {
+    filtered.sort(function(a, b) { return a.id - b.id; });
+  }
+
+  // Update Active Filter Indicator Banner
+  var headingEl = document.getElementById('activeFilterHeading');
+  var subEl = document.getElementById('activeFilterSub');
+  if (headingEl && subEl) {
+    if (thokuthiVal && districtVal) {
+      headingEl.innerHTML = '<span class="badge-district" style="background:#6366f1;color:#fff;font-size:.8rem">' + districtVal + '</span> &bull; ' + thokuthiVal + ' (' + filtered.length + ' Voters)';
+      subEl.textContent = 'Showing registered voters specifically in ' + thokuthiVal + ' constituency.';
+    } else if (districtVal) {
+      headingEl.innerHTML = '<span class="badge-district" style="background:#6366f1;color:#fff;font-size:.8rem">' + districtVal + ' District</span> &bull; All Constituencies (' + filtered.length + ' Voters)';
+      subEl.textContent = 'Showing all assembly constituencies across ' + districtVal + ' district.';
+    } else {
+      headingEl.innerHTML = 'All Districts &amp; All Constituencies (அனைத்து மாவட்டங்கள் &amp; தொகுதிகள்)';
+      subEl.textContent = 'Displaying state voter roll (' + filtered.length + ' of ' + voters.length + ' registered voters across 38 districts)';
+    }
+  }
+
+  renderPage(1);
+}
+window.applyAllFilters = applyAllFilters;
+
+document.getElementById('voterSearch').addEventListener('input', applyAllFilters);
+
+function toggleVoterVerify(id) {
+  var voter = voters.find(function(v){ return v.id === id; });
+  if (!voter) return;
+
+  if (voter.status === 'Verified') {
+    voter.status = 'Pending';
+    showToast('info', 'Status Changed', voter.name + ' set to Pending Verification.');
+  } else {
+    voter.status = 'Verified';
+    showToast('success', 'Voter Verified! 🛡️', voter.name + ' (' + (voter.thokuthi || 'TN') + ') is verified.');
+  }
+
+  saveVoters(voters);
+  if (window.VoteAPI) {
+    VoteAPI.verifyVoter(id, voter.status);
+  }
+  updateStats();
+  applyAllFilters();
+}
+window.toggleVoterVerify = toggleVoterVerify;
+
+function verifyAllPending() {
+  var pendingCount = voters.filter(function(v){ return v.status === 'Pending'; }).length;
+  if (pendingCount === 0) {
+    showToast('info', 'All Verified', 'All registered voters are already verified!');
+    return;
+  }
+  
+  if (confirm('Verify all ' + pendingCount + ' pending voters across constituencies? They will immediately receive verified voting eligibility.')) {
+    voters.forEach(function(v){ v.status = 'Verified'; });
+    saveVoters(voters);
+    if (window.VoteAPI) {
+      VoteAPI.verifyAllVoters();
+    }
+    updateStats();
+    applyAllFilters();
+    showToast('success', 'Verification Complete! 🎉', 'All ' + pendingCount + ' pending voters have been successfully verified.');
+  }
+}
+window.verifyAllPending = verifyAllPending;
+
+function buildRow(v) {
+  var isVerified = (v.status === 'Verified');
+  
+  var sBadge = isVerified
+    ? '<button class="btn-status-badge badge-verified" data-action="toggle-verify" data-id="' + v.id + '" title="Verified Voter — Click to set Pending"><i class="fa-solid fa-circle-check"></i> Verified</button>'
+    : '<button class="btn-status-badge badge-pending-action" data-action="toggle-verify" data-id="' + v.id + '" title="Pending Verification — Click to Verify Voter"><i class="fa-solid fa-clock"></i> Pending <span class="verify-action-text">(Verify)</span></button>';
+
+  var verifyActionBtn = isVerified
+    ? '<button class="btn btn-sm btn-outline-success" data-action="toggle-verify" data-id="' + v.id + '" title="Verified Voter (Click to toggle)"><i class="fa-solid fa-shield-check"></i> Verified</button>'
+    : '<button class="btn btn-sm btn-success" data-action="toggle-verify" data-id="' + v.id + '" title="Verify Voter Now"><i class="fa-solid fa-user-check"></i> Verify</button>';
+
+  var vBadge = v.voted
+    ? '<span class="badge badge-live"><i class="fa-solid fa-check"></i> Voted</span>'
+    : '<span class="badge badge-closed">Not Voted</span>';
+
+  var distBadge = '<span class="badge-district"><i class="fa-solid fa-location-dot"></i> ' + (v.district || 'Chennai') + '</span>'
+    + '<span class="badge-thokuthi">' + (v.thokuthi || 'AC 014 - Villivakkam') + '</span>';
+
+  return '<tr data-id="' + v.id + '">'
+    + '<td>' + v.id + '</td>'
+    + '<td><div style="display:flex;align-items:center;gap:10px">'
+    + '<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,' + v.color + ');color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem">' + v.initials + '</div>'
+    + '<div><div style="font-weight:600">' + v.name + '</div><div style="margin-top:2px">' + getAgeBadge(v.age) + '</div></div>'
+    + '</div></td>'
+    + '<td>' + distBadge + '</td>'
+    + '<td style="font-weight:700;color:var(--dark)">' + v.age + ' yrs</td>'
+    + '<td><code style="font-size:.8rem;background:#f1f5f9;padding:2px 8px;border-radius:4px">' + v.voterId + '</code></td>'
+    + '<td><div style="font-size:.82rem;font-weight:600">' + (v.ward || 'Ward 1') + '</div></td>'
+    + '<td><div style="font-size:.82rem">' + v.email + '<br/>' + v.phone + '</div></td>'
+    + '<td>' + sBadge + '</td>'
+    + '<td>' + vBadge + '</td>'
+    + '<td><div style="display:flex;gap:6px;align-items:center">'
+    + verifyActionBtn
+    + '<button class="btn btn-sm btn-outline" data-action="view" data-id="' + v.id + '" title="View Profile"><i class="fa-solid fa-eye"></i></button>'
+    + '<button class="btn btn-sm btn-primary" data-action="edit" data-id="' + v.id + '" title="Edit Voter"><i class="fa-solid fa-edit"></i></button>'
+    + '<button class="btn btn-sm btn-danger" data-action="delete" data-id="' + v.id + '" title="Delete Voter"><i class="fa-solid fa-trash"></i></button>'
+    + '</div></td>'
+    + '</tr>';
+}
+
+function renderPage(p) {
+  var total = filtered.length;
+  var pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  curPage = Math.min(Math.max(1, p), pages);
+  var s = (curPage - 1) * PER_PAGE, e = Math.min(s + PER_PAGE, total);
+  
+  document.getElementById('votersTbody').innerHTML = total === 0
+    ? '<tr><td colspan="10" style="text-align:center;padding:40px;color:var(--gray)"><i class="fa-solid fa-users-slash" style="font-size:2rem;display:block;margin-bottom:8px"></i>No voters found in this District / Thokuthi filter</td></tr>'
+    : filtered.slice(s, e).map(buildRow).join('');
+    
+  document.getElementById('paginationInfo').textContent = total === 0 ? '' : 'Showing ' + (s + 1) + '-' + e + ' of ' + total + ' voters' + (filtered.length !== voters.length ? ' (Filtered from ' + voters.length.toLocaleString() + ' total state roll)' : '');
+  renderControls(curPage, pages);
+}
+
+function renderControls(p, total) {
+  var ctrl = document.getElementById('paginationControls');
+  if (total <= 1) { ctrl.innerHTML = ''; return; }
+  var nums = [1, total, p, p-1, p+1].filter(function(n){ return n >= 1 && n <= total; });
+  nums = nums.filter(function(v,i,a){ return a.indexOf(v) === i; }).sort(function(a,b){ return a-b; });
+  var html = '<button class="page-btn" onclick="renderPage(' + (p-1) + ')"' + (p===1?' disabled style="opacity:.4;cursor:not-allowed"':'') + '><i class="fa-solid fa-chevron-left"></i></button>';
+  var prev = null;
+  nums.forEach(function(n) {
+    if (prev !== null && n - prev > 1) html += '<span style="align-self:center;color:var(--gray);padding:0 4px">...</span>';
+    html += '<button class="page-btn' + (n === p ? ' active' : '') + '" onclick="renderPage(' + n + ')">' + n + '</button>';
+    prev = n;
+  });
+  html += '<button class="page-btn" onclick="renderPage(' + (p+1) + ')"' + (p===total?' disabled style="opacity:.4;cursor:not-allowed"':'') + '><i class="fa-solid fa-chevron-right"></i></button>';
+  ctrl.innerHTML = html;
+}
+
+// Table Delegation
+document.getElementById('votersTbody').addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  var id = parseInt(btn.dataset.id);
+  var voter = voters.find(function(v){ return v.id === id; });
+  if (!voter) return;
+  if (btn.dataset.action === 'toggle-verify') toggleVoterVerify(id);
+  if (btn.dataset.action === 'view')          openViewModal(voter);
+  if (btn.dataset.action === 'edit')          openEditModal(voter);
+  if (btn.dataset.action === 'delete')        openDelModal(voter);
+});
+
+// View Modal
+function openViewModal(v) {
+  document.getElementById('vd_avatar').style.background = 'linear-gradient(135deg,' + v.color + ')';
+  document.getElementById('vd_avatar').textContent = v.initials;
+  document.getElementById('vd_name').textContent = v.name;
+  
+  var statusBadgeClass = v.status === 'Verified' ? 'badge-active' : 'badge-closed';
+  document.getElementById('vd_status').outerHTML = '<span id="vd_status" class="badge ' + statusBadgeClass + '"><i class="fa-solid ' + (v.status==='Verified'?'fa-circle-check':'fa-clock') + '"></i> ' + v.status + '</span>';
+  
+  document.getElementById('vd_district').textContent = v.district || 'Chennai';
+  document.getElementById('vd_thokuthi').textContent = v.thokuthi || 'AC 014 - Villivakkam';
+  document.getElementById('vd_ward').textContent = v.ward || 'Ward 1 (Booth #101)';
+
+  document.getElementById('vd_id').textContent = v.voterId;
+  document.getElementById('vd_age').innerHTML = v.age + ' yrs &bull; ' + getAgeBadge(v.age);
+  document.getElementById('vd_gender').textContent = v.gender === 'F' ? 'Female' : 'Male';
+  document.getElementById('vd_email').textContent = v.email;
+  document.getElementById('vd_phone').textContent = v.phone;
+  document.getElementById('vd_voted').innerHTML = v.voted
+    ? '<span class="badge badge-live"><i class="fa-solid fa-check"></i> Voted</span>'
+    : '<span class="badge badge-closed">Not Voted</span>';
+
+  // Modal Verify Button
+  var verifyBtn = document.getElementById('vd_verifyBtn');
+  if (verifyBtn) {
+    if (v.status === 'Verified') {
+      verifyBtn.className = 'btn btn-outline-warning';
+      verifyBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Set as Pending';
+    } else {
+      verifyBtn.className = 'btn btn-success';
+      verifyBtn.innerHTML = '<i class="fa-solid fa-user-check"></i> Verify Voter';
+    }
+    verifyBtn.onclick = function() {
+      toggleVoterVerify(v.id);
+      closeModal('voterDetailModal');
+    };
+  }
+
+  document.getElementById('vd_editBtn').onclick = function(){ closeModal('voterDetailModal'); openEditModal(v); };
+  openModal('voterDetailModal');
+}
+
+// Edit Modal
+function openEditModal(voter) {
+  editingVoterId = voter.id;
+  var parts = voter.name.split(' ');
+  document.getElementById('inp_fn').value = parts[0] || '';
+  document.getElementById('inp_ln').value = parts.slice(1).join(' ') || '';
+  document.getElementById('inp_email').value = voter.email;
+  document.getElementById('inp_phone').value = voter.phone;
+  document.getElementById('inp_vid').value = voter.voterId;
+  document.getElementById('inp_age').value = voter.age;
+  document.getElementById('inp_gender').value = voter.gender === 'F' ? 'Female' : 'Male';
+  document.getElementById('inp_ward').value = voter.ward || 'Ward 1 (Booth #101)';
+  
+  var distInp = document.getElementById('inp_district');
+  if (distInp) {
+    distInp.value = voter.district || 'Chennai';
+    onModalDistrictChange();
+    var thokInp = document.getElementById('inp_thokuthi');
+    if (thokInp && voter.thokuthi) {
+      thokInp.value = voter.thokuthi;
+    }
+  }
+
+  var statusInp = document.getElementById('inp_status');
+  if (statusInp) statusInp.value = voter.status || 'Verified';
+
+  document.querySelector('#addVoterModal .modal-title').innerHTML = '<i class="fa-solid fa-user-pen"></i> Edit Voter Record';
+  openModal('addVoterModal');
+}
+
+// Save (Add or Update) Voter
+function saveVoterHandler() {
+  var fn = document.getElementById('inp_fn').value.trim();
+  var ln = document.getElementById('inp_ln').value.trim();
+  var email = document.getElementById('inp_email').value.trim();
+  var phone = document.getElementById('inp_phone').value.trim();
+  var vid = document.getElementById('inp_vid').value.trim();
+  var age = parseInt(document.getElementById('inp_age').value) || 25;
+  var district = document.getElementById('inp_district').value || 'Chennai';
+  var thokuthi = document.getElementById('inp_thokuthi').value || (DISTRICT_THOKUTHI_MAP[district] ? DISTRICT_THOKUTHI_MAP[district][0] : 'AC 014 - Villivakkam');
+  var ward = document.getElementById('inp_ward').value.trim() || 'Ward 1 (Booth #101)';
+  var gender = document.getElementById('inp_gender').value === 'Female' ? 'F' : 'M';
+  var status = document.getElementById('inp_status') ? document.getElementById('inp_status').value : 'Verified';
+
+  if (!fn || !ln || !email) {
+    showToast('warning', 'Required Fields', 'First Name, Last Name and Email are required!');
+    return;
+  }
+
+  if (editingVoterId) {
+    var v = voters.find(function(item){ return item.id === editingVoterId; });
+    if (v) {
+      v.name = fn + ' ' + ln;
+      v.initials = fn[0].toUpperCase() + (ln[0]||'').toUpperCase();
+      v.email = email;
+      v.phone = phone || '-';
+      v.age = age;
+      v.district = district;
+      v.thokuthi = thokuthi;
+      v.ward = ward;
+      v.gender = gender;
+      v.status = status;
+      if (vid) v.voterId = vid;
+    }
+    showToast('success', 'Updated!', v.name + ' (' + thokuthi + ') updated.');
+    editingVoterId = null;
+  } else {
+    var newId = voters.length > 0 ? Math.max.apply(null, voters.map(function(item){ return item.id; })) + 1 : 1;
+    if (!vid) vid = 'TN/' + String(100 + (newId % 234)).substring(1) + '/' + String(100000 + newId).substring(1);
+    var newVoter = {
+      id: newId,
+      initials: fn[0].toUpperCase() + (ln[0]||'').toUpperCase(),
+      color: colors[newId % colors.length],
+      name: fn + ' ' + ln,
+      gender: gender,
+      age: age,
+      email: email,
+      phone: phone || '-',
+      voterId: vid,
+      district: district,
+      thokuthi: thokuthi,
+      ward: ward,
+      status: status,
+      voted: false
+    };
+    voters.unshift(newVoter);
+    showToast('success', 'Voter Registered!', newVoter.name + ' registered in ' + thokuthi + ' (' + district + ').');
+  }
+
+  saveVoters(voters);
+  updateStats();
+  applyAllFilters();
+  closeModal('addVoterModal');
+
+  // Reset inputs
+  document.getElementById('inp_fn').value = '';
+  document.getElementById('inp_ln').value = '';
+  document.getElementById('inp_email').value = '';
+  document.getElementById('inp_phone').value = '';
+  document.getElementById('inp_vid').value = '';
+  document.getElementById('inp_age').value = '25';
+  document.querySelector('#addVoterModal .modal-title').innerHTML = '<i class="fa-solid fa-user-plus"></i> Add / Edit Voter';
+}
+window.saveVoterHandler = saveVoterHandler;
+
+// Delete Confirm
+function openDelModal(voter) {
+  pendingDeleteId = voter.id;
+  document.getElementById('deleteModalName').textContent = voter.name + ' (EPIC: ' + voter.voterId + ' • ' + (voter.thokuthi || voter.district) + ')';
+  openModal('deleteConfirmModal');
+}
+
+document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+  if (pendingDeleteId === null) return;
+  var deleted = voters.find(function(v){ return v.id === pendingDeleteId; });
+  voters = voters.filter(function(v){ return v.id !== pendingDeleteId; });
+  saveVoters(voters);
+  pendingDeleteId = null;
+  closeModal('deleteConfirmModal');
+  updateStats();
+  applyAllFilters();
+  showToast('success', 'Voter Deleted', (deleted ? deleted.name : 'Voter') + ' removed from constituency rolls.');
+});
+
+// Export complete Voters database to CSV
+function exportVotersCSV() {
+  var dataToExport = (filtered && filtered.length > 0) ? filtered : voters;
+  if (!dataToExport || !dataToExport.length) {
+    showToast('warning', 'No Voters', 'No voter records available to export.');
+    return;
+  }
+
+  var headers = [
+    'ID',
+    'Full Name',
+    'EPIC Voter ID',
+    'District (மாவட்டம்)',
+    'Thokuthi / Constituency (தொகுதி)',
+    'Ward / Polling Booth',
+    'Age',
+    'Gender',
+    'Phone',
+    'Email Address',
+    'Verification Status',
+    'Voting Status'
+  ];
+
+  var rows = dataToExport.map(function(v) {
+    return [
+      v.id,
+      v.name,
+      v.voterId,
+      v.district || 'Chennai',
+      v.thokuthi || 'AC 014 - Villivakkam',
+      v.ward || 'Ward 1 (Booth #101)',
+      v.age,
+      v.gender === 'F' ? 'Female' : 'Male',
+      v.phone || '-',
+      v.email || '-',
+      v.status || 'Verified',
+      v.voted ? 'Voted' : 'Not Voted'
+    ];
+  });
+
+  var distName = (document.getElementById('districtFilter') ? document.getElementById('districtFilter').value : '') || 'all_districts';
+  var filename = 'tamilnadu_voters_list_' + distName.toLowerCase().replace(/[^a-z0-9]/g, '_') + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+  downloadCSVFile(headers, rows, filename);
+}
+window.exportVotersCSV = exportVotersCSV;
+
+// Initialize
+populateThokuthiOptions('', 'thokuthiFilter');
+onModalDistrictChange();
+updateStats();
+applyAllFilters();
+</script>
+</body>
+</html>

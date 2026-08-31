@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – VoteManager Pro | Vote India Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-container-split">
+    
+    <!-- Left Banner with Vote India Image -->
+    <div class="auth-banner-side">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px">
+          <a href="index.html" class="nav-logo" style="color:#ffffff;font-size:1.35rem">
+            <i class="fa-solid fa-check-to-slot" style="color:var(--primary-light)"></i><span>VoteManager <strong style="color:var(--primary-light)">Pro</strong></span>
+          </a>
+        </div>
+        
+        <div>
+          <span class="auth-badge-india"><i class="fa-solid fa-flag"></i> Election Commission Portal</span>
+        </div>
+
+        <div class="auth-banner-img-wrap">
+          <img src="images/vote_india.png" alt="Vote India Election" class="auth-banner-img" />
+        </div>
+
+        <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:6px">Join Vote India Election Portal</h3>
+        <p style="font-size:.82rem;color:#94a3b8;line-height:1.6">Create an election administration workspace in under 60 seconds with full biometric &amp; OTP voter roll control.</p>
+      </div>
+
+      <div class="auth-features-list">
+        <div class="auth-feature-item"><i class="fa-solid fa-shield-check"></i> Unlimited Active Elections</div>
+        <div class="auth-feature-item"><i class="fa-solid fa-users"></i> Instant Voter CSV Import &amp; Export</div>
+        <div class="auth-feature-item"><i class="fa-solid fa-chart-pie"></i> Real-time Live Result Tallying</div>
+      </div>
+
+      <div style="margin-top:20px;font-size:.72rem;color:#64748b;display:flex;align-items:center;justify-content:space-between">
+        <span>&bull; General Election System</span>
+        <span>Free Tier Enabled</span>
+      </div>
+    </div>
+
+    <!-- Right Register Form -->
+    <div class="auth-card">
+      <div class="auth-logo" style="margin-bottom:16px">
+        <a href="index.html" class="nav-logo" style="justify-content:center;font-size:1.4rem"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+      </div>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-sub">Start managing elections and voter lists securely</p>
+
+      <form id="registerForm">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input type="text" id="regFirstName" class="form-control" placeholder="Sarath" required /></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input type="text" id="regLastName" class="form-control" placeholder="Velan" required /></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><div style="position:relative"><i class="fa-solid fa-envelope" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray)"></i><input type="email" id="regEmail" class="form-control" placeholder="velansarath07@gmail.com" style="padding-left:40px" required /></div></div>
+        <div class="form-group"><label class="form-label">Organisation / Election Commission</label><input type="text" id="regOrg" class="form-control" placeholder="National Election Board" /></div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div style="position:relative"><i class="fa-solid fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray)"></i><input type="password" id="regPass" class="form-control" placeholder="Min 8 characters" style="padding-left:40px" required /></div>
+          <div class="form-hint">Must contain uppercase, lowercase, number and symbol</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:18px">
+          <input type="checkbox" id="agree" checked style="accent-color:var(--primary);width:16px;height:16px;margin-top:2px" required />
+          <label for="agree" style="font-size:.82rem;cursor:pointer;color:var(--gray)">I agree to the <a href="#" style="color:var(--primary)">Terms of Service</a> and <a href="#" style="color:var(--primary)">Privacy Policy</a></label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center"><i class="fa-solid fa-rocket"></i> Create Account &amp; Sign In</button>
+      </form>
+
+      <div class="auth-footer" style="margin-top:16px">Already have an account? <a href="login.html">Sign in</a></div>
+    </div>
+
+  </div>
+</div>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var fn = document.getElementById('regFirstName').value.trim() || 'Sarath';
+  var ln = document.getElementById('regLastName').value.trim() || 'Velan';
+  var email = document.getElementById('regEmail').value.trim() || 'velansarath07@gmail.com';
+
+  AuthManager.login({
+    email: email,
+    name: fn + ' ' + ln,
+    role: 'Administrator'
+  });
+
+  showToast('success', 'Account Created! 🎉', 'Welcome, ' + fn + '! Redirecting to dashboard...');
+  setTimeout(function() {
+    window.location.href = 'dashboard.html';
+  }, 1200);
+});
+</script>
+</body>
+</html>

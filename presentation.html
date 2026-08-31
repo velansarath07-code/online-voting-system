@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seminar Presentation – VoteManager Pro | Vote India</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body { background: #0b0f19; color: #f8fafc; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+    .pres-header { background: rgba(15,23,42,.9); backdrop-filter: blur(16px); padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.1); z-index: 10; }
+    .pres-main { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .slide-card { position: absolute; inset: 24px; max-width: 1200px; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 20px; box-shadow: 0 25px 70px rgba(0,0,0,.5); padding: 48px 56px; display: none; flex-direction: column; justify-content: space-between; opacity: 0; transform: scale(0.96) translateX(40px); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .slide-card.active { display: flex; opacity: 1; transform: scale(1) translateX(0); }
+    
+    /* Title Slide Special Style */
+    .slide-title-bg { background: linear-gradient(135deg, #090e1a 0%, #1e1b4b 60%, #0f172a 100%); color: #fff; border: 1px solid rgba(255,255,255,.12); position: relative; overflow: hidden; }
+    .slide-title-bg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%); }
+    
+    .pres-tag { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #f97316; margin-bottom: 8px; }
+    .pres-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 24px; line-height: 1.2; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .slide-title-bg .pres-title { color: #fff; border-bottom-color: rgba(255,255,255,.15); font-size: 2.8rem; }
+    
+    .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; align-content: center; }
+    .point-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 22px; transition: .2s; border-left: 5px solid var(--primary); }
+    .point-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.06); border-color: var(--primary); }
+    .point-card h3 { font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .point-card p { font-size: .92rem; color: #475569; line-height: 1.55; }
+    
+    .pres-footer-bar { background: rgba(15,23,42,.9); backdrop-filter: blur(16px); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.1); }
+    .slide-dots { display: flex; gap: 8px; align-items: center; }
+    .slide-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.2); cursor: pointer; transition: .2s; }
+    .slide-dot.active { background: #6366f1; width: 28px; border-radius: 50px; }
+    .nav-btn { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.2); padding: 8px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: .2s; font-size: .9rem; }
+    .nav-btn:hover { background: #6366f1; border-color: #6366f1; transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+<header class="pres-header">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="dashboard.html" style="color:#a5b4fc;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:6px">
+      <i class="fa-solid fa-arrow-left"></i> Exit to Dashboard
+    </a>
+    <span style="color:rgba(255,255,255,.2)">|</span>
+    <span style="font-weight:700;font-size:1rem;color:#fff"><i class="fa-solid fa-person-chalkboard" style="color:#6366f1"></i> Seminar Presentation Deck</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="Online_Voting_System_Seminar_Presentation.pptx" download class="nav-btn" style="background:#10b981;border-color:#10b981">
+      <i class="fa-solid fa-file-powerpoint"></i> Download .PPTX File
+    </a>
+    <a href="abstract.html" target="_blank" class="nav-btn" style="background:#f59e0b;border-color:#f59e0b">
+      <i class="fa-solid fa-file-pdf"></i> View Project Abstract
+    </a>
+    <button class="nav-btn" onclick="toggleFullScreen()"><i class="fa-solid fa-expand"></i> Fullscreen</button>
+  </div>
+</header>
+
+<main class="pres-main">
+  <!-- SLIDE 1: Title -->
+  <div class="slide-card slide-title-bg active" id="slide1">
+    <div>
+      <div class="pres-tag">🇮🇳 National Seminar 2025–26 &bull; Computer Science &amp; Engineering</div>
+      <h1 class="pres-title" style="margin-top:12px">VoteManager Pro &amp; Vote India</h1>
+      <p style="font-size:1.35rem;color:#a5b4fc;max-width:850px;line-height:1.6;margin-bottom:24px">
+        A Secure, Scalable Online Voting &amp; Demographic Voter Roll Management System with 2-Factor Email OTP Authentication
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center">
+      <div style="background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.15);border-radius:16px;padding:24px;backdrop-filter:blur(10px)">
+        <div style="font-size:.85rem;color:#f97316;font-weight:700;text-transform:uppercase;margin-bottom:6px">Presented By:</div>
+        <div style="font-size:1.4rem;font-weight:800;color:#fff">Sarath Velan</div>
+        <div style="font-size:.9rem;color:#cbd5e1;margin-top:4px">B.Tech / MCA Final Year Project</div>
+        <div style="font-size:.85rem;color:#94a3b8;margin-top:2px">Topic: Cloud-Native E-Voting &amp; Demographic Analytics</div>
+      </div>
+      
+      <div style="background:rgba(255,255,255,.05);border-radius:16px;padding:16px;text-align:center;border:1px solid rgba(255,255,255,.1)">
+        <img src="images/vote_india.png" alt="Vote India Logo" style="max-height:120px;margin:0 auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))" />
+        <div style="font-size:.78rem;color:#94a3b8;margin-top:8px">Election Commission of India Standard UI</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:#64748b;border-top:1px solid rgba(255,255,255,.1);padding-top:16px">
+      <span>Slide 1 of 8</span>
+      <span>Use Keyboard Left (←) / Right (→) Arrows to Navigate</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Problem Statement -->
+  <div class="slide-card" id="slide2">
+    <div>
+      <div class="pres-tag"><i class="fa-solid fa-circle-exclamation"></i> Background &amp; Challenges</div>
+      <h2 class="pres-title">1. Introduction &amp; Problem Statement</h2>
+    </div>
+    <div class="grid-2x2">
+      <div class="point-card" style="border-left-color:#ef4444">
+        <h3><i class="fa-solid fa-clock-rotate-left" style="color:#ef4444"></i> Traditional Voting Bottlenecks</h3>
+        <p>Physical ballot booths result in long queues, cumbersome paper roll verification, manual tallying errors, and immense logistical expenditure.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#f59e0b">
+        <h3><i class="fa-solid fa-user-xmark" style="color:#f59e0b"></i> Voter Disenfranchisement</h3>
+        <p>Outstation students, working professionals, and mobility-impaired senior citizens are frequently unable to travel to designated polling booths.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#6366f1">
+        <h3><i class="fa-solid fa-hourglass-half" style="color:#6366f1"></i> Delayed Result Publication</h3>
+        <p>Manual counting of paper ballots takes several days, risking recount disputes, physical tampering, and delayed government transitions.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#10b981">
+        <h3><i class="fa-solid fa-lightbulb" style="color:#10b981"></i> Proposed Digital Solution</h3>
+        <p>A high-speed, 2FA OTP verified web-based election portal featuring persistent user sessions, age demographic segmentation, and instant certified tallying.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#64748b;padding-top:14px;border-top:1px solid #e2e8f0">
+      <span>Slide 2 of 8</span>
+      <span>VoteManager Pro Seminar</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Objectives -->
+  <div class="slide-card" id="slide3">
+    <div>
+      <div class="pres-tag"><i class="fa-solid fa-bullseye"></i> Goals &amp; Deliverables</div>
+      <h2 class="pres-title">2. Project Objectives &amp; Scope</h2>
+    </div>
+    <div class="grid-2x2">
+      <div class="point-card" style="border-left-color:#6366f1">
+        <h3><i class="fa-solid fa-key" style="color:#6366f1"></i> Persistent Session Authentication</h3>
+        <p>Implement seamless one-time login with cryptographic session persistence across all modules without repeated auth disruptions.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#10b981">
+        <h3><i class="fa-solid fa-users-gear" style="color:#10b981"></i> Demographic Segmentation</h3>
+        <p>Classify voter rolls dynamically into Young Age (18–35), Middle Age (36–59), and Senior Citizens (60+) with multi-criteria sorting.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#06b6d4">
+        <h3><i class="fa-solid fa-shield-halved" style="color:#06b6d4"></i> Tamper-Proof Digital Balloting</h3>
+        <p>Ensure one-voter-one-vote enforcement with anonymous encrypted ballot selection and instant receipt certification.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#f59e0b">
+        <h3><i class="fa-solid fa-chart-pie" style="color:#f59e0b"></i> Live Real-Time Result Analytics</h3>
+        <p>Interactive Canvas chart visualization, turnout metrics calculation, and one-click CSV / PDF export capabilities.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#64748b;padding-top:14px;border-top:1px solid #e2e8f0">
+      <span>Slide 3 of 8</span>
+      <span>VoteManager Pro Seminar</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Architecture -->
+  <div class="slide-card" id="slide4">
+    <div>
+      <div class="pres-tag"><i class="fa-solid fa-layer-group"></i> Architecture &amp; Technologies</div>
+      <h2 class="pres-title">3. System Architecture &amp; Tech Stack</h2>
+    </div>
+    <div class="grid-2x2">
+      <div class="point-card" style="border-left-color:#6366f1">
+        <h3><i class="fa-brands fa-html5" style="color:#e34f26"></i> Frontend &amp; Responsive UI</h3>
+        <p>Semantic HTML5 structure with modern CSS3 Grid/Flexbox design tokens, Glassmorphism, and responsive layouts for desktop, tablet, and mobile.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#f59e0b">
+        <h3><i class="fa-brands fa-js" style="color:#f7df1e"></i> Client-Side Session Engine</h3>
+        <p>Vanilla JavaScript ES6+ module architecture with AuthManager state engine providing instant page transitions and robust local persistence.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#06b6d4">
+        <h3><i class="fa-solid fa-envelope-circle-check" style="color:#06b6d4"></i> EmailJS 2FA OTP Protocol</h3>
+        <p>Serverless REST API integration generating and dispatching 6-digit cryptographic verification codes directly to voters' inboxes.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#10b981">
+        <h3><i class="fa-solid fa-chart-simple" style="color:#10b981"></i> Canvas Visualization &amp; Storage</h3>
+        <p>Hardware-accelerated HTML5 Canvas 2D engine for real-time donut election distribution charts and CSV/PDF export streams.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#64748b;padding-top:14px;border-top:1px solid #e2e8f0">
+      <span>Slide 4 of 8</span>
+      <span>VoteManager Pro Seminar</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Core Modules -->
+  <div class="slide-card" id="slide5">
+    <div>
+      <div class="pres-tag"><i class="fa-solid fa-cubes"></i> System Design</div>
+      <h2 class="pres-title">4. Core Functional Modules</h2>
+    </div>
+    <div class="grid-2x2">
+      <div class="point-card" style="border-left-color:#6366f1">
+        <h3><i class="fa-solid fa-lock" style="color:#6366f1"></i> 1. Authentication &amp; OTP Portal</h3>
+        <p>Secure login with EmailJS 2-Factor OTP delivery, instant direct login, and dynamic navbar authentication state binding.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#10b981">
+        <h3><i class="fa-solid fa-id-card" style="color:#10b981"></i> 2. Demographic Voter Roll Registry</h3>
+        <p>CRUD management with automated categorization for Young Age (18–35), Middle Age (36–59), and Senior Citizens (60+) with age sort.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#f59e0b">
+        <h3><i class="fa-solid fa-user-tag" style="color:#f59e0b"></i> 3. Candidate Registry</h3>
+        <p>Comprehensive candidate profiling displaying political party flags, election manifestos, wards, and nomination records.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#06b6d4">
+        <h3><i class="fa-solid fa-check-to-slot" style="color:#06b6d4"></i> 4. Encrypted Digital Ballot</h3>
+        <p>Intuitive ballot paper supporting single-choice, multi-choice, and ranked voting with instantaneous confirmation dialogs.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#64748b;padding-top:14px;border-top:1px solid #e2e8f0">
+      <span>Slide 5 of 8</span>
+      <span>VoteManager Pro Seminar</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Security -->
+  <div class="slide-card" id="slide6">
+    <div>
+      <div class="pres-tag"><i class="fa-solid fa-shield-virus"></i> Electoral Integrity</div>
+      <h2 class="pres-title">5. Security &amp; Data Integrity Measures</h2>
+    </div>
+    <div class="grid-2x2">
+      <div class="point-card" style="border-left-color:#10b981">
+        <h3><i class="fa-solid fa-key" style="color:#10b981"></i> Two-Factor OTP Verification</h3>
+        <p>Prevents bot automation and impersonation by requiring real-time email confirmation before granting balloting rights.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#ef4444">
+        <h3><i class="fa-solid fa-ban" style="color:#ef4444"></i> Anti-Double Voting Enforcement</h3>
+        <p>Automated database locking flag ensures each Voter ID is permitted exactly one immutable vote per election cycle.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#6366f1">
+        <h3><i class="fa-solid fa-user-shield" style="color:#6366f1"></i> Client-Side Route Protection</h3>
+        <p>AuthManager route guards intercept unauthenticated visitors from accessing administrative dashboards and voter management tools.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#f59e0b">
+        <h3><i class="fa-solid fa-clipboard-list" style="color:#f59e0b"></i> Audit Logging &amp; Deduplication</h3>
+        <p>Automated record tracking logs every election action, timestamps voter updates, and flags potential duplicate voter entries.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#64748b;padding-top:14px;border-top:1px solid #e2e8f0">
+      <span>Slide 6 of 8</span>
+      <span>VoteManager Pro Seminar</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: Workflow -->
+  <div class="slide-card" id="slide7">
+    <div>
+      <div class="pres-tag"><i class="fa-solid fa-route"></i> Execution Lifecycle</div>
+      <h2 class="pres-title">6. Workflow &amp; System Demonstration</h2>
+    </div>
+    <div class="grid-2x2">
+      <div class="point-card" style="border-left-color:#6366f1">
+        <h3><i class="fa-solid fa-arrow-right-to-bracket" style="color:#6366f1"></i> Step 1: Secure Authentication</h3>
+        <p>Voter/Admin signs in -> receives 6-digit OTP in email -> session persisted continuously across all pages until explicit logout.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#10b981">
+        <h3><i class="fa-solid fa-filter" style="color:#10b981"></i> Step 2: Demographic Roll Analysis</h3>
+        <p>Admin filters voters by Young Age (18–35), Middle Age (36–59), or Senior Citizens (60+) to inspect ward turnout trends.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#06b6d4">
+        <h3><i class="fa-solid fa-vote-yea" style="color:#06b6d4"></i> Step 3: Balloting &amp; Receipt</h3>
+        <p>Voter selects preferred candidate from verified list -> reviews selection -> confirms submission with digital receipt.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#f59e0b">
+        <h3><i class="fa-solid fa-square-poll-vertical" style="color:#f59e0b"></i> Step 4: Live Results &amp; Reports</h3>
+        <p>Instant vote aggregation updates canvas donut charts, computes turnout percentages, and allows certified CSV/PDF exporting.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#64748b;padding-top:14px;border-top:1px solid #e2e8f0">
+      <span>Slide 7 of 8</span>
+      <span>VoteManager Pro Seminar</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: Conclusion -->
+  <div class="slide-card" id="slide8">
+    <div>
+      <div class="pres-tag"><i class="fa-solid fa-flag-checkered"></i> Summary &amp; Future Scope</div>
+      <h2 class="pres-title">7. Conclusion &amp; Future Scope</h2>
+    </div>
+    <div class="grid-2x2">
+      <div class="point-card" style="border-left-color:#10b981">
+        <h3><i class="fa-solid fa-circle-check" style="color:#10b981"></i> Project Conclusion</h3>
+        <p>VoteManager Pro successfully demonstrates a secure, high-speed, and accessible digital election ecosystem that eliminates paper waste and queuing delays.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#6366f1">
+        <h3><i class="fa-solid fa-users" style="color:#6366f1"></i> Demographic Value</h3>
+        <p>Age-based demographic segmentation provides vital insights into youth engagement, middle-age participation, and senior citizen accessibility.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#06b6d4">
+        <h3><i class="fa-solid fa-link" style="color:#06b6d4"></i> Future Scope: Blockchain Ledger</h3>
+        <p>Integration with Ethereum / Hyperledger smart contracts to provide immutable, decentralized distributed ledger voting logs.</p>
+      </div>
+      <div class="point-card" style="border-left-color:#f59e0b">
+        <h3><i class="fa-solid fa-face-viewfinder" style="color:#f59e0b"></i> Future Scope: AI Biometrics</h3>
+        <p>Webcam-based real-time facial recognition matching Aadhaar / National ID records for universal remote voting.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#64748b;padding-top:14px;border-top:1px solid #e2e8f0">
+      <span>Slide 8 of 8 &bull; End of Presentation</span>
+      <span>Thank You! Any Questions?</span>
+    </div>
+  </div>
+</main>
+
+<footer class="pres-footer-bar">
+  <button class="nav-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i> Previous Slide</button>
+  
+  <div class="slide-dots" id="slideDots"></div>
+
+  <div style="display:flex;align-items:center;gap:12px">
+    <span style="font-size:.85rem;color:#94a3b8" id="slideIndicator">Slide 1 / 8</span>
+    <button class="nav-btn" onclick="nextSlide()">Next Slide <i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</footer>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 8;
+
+  function initDots() {
+    const container = document.getElementById('slideDots');
+    container.innerHTML = '';
+    for (let i = 1; i <= totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'slide-dot' + (i === currentSlide ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      container.appendChild(dot);
+    }
+  }
+
+  function goToSlide(n) {
+    if (n < 1 || n > totalSlides) return;
+    document.querySelectorAll('.slide-card').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.slide-dot').forEach(d => d.classList.remove('active'));
+
+    currentSlide = n;
+    const target = document.getElementById('slide' + currentSlide);
+    if (target) target.classList.add('active');
+
+    const dots = document.querySelectorAll('.slide-dot');
+    if (dots[currentSlide - 1]) dots[currentSlide - 1].classList.add('active');
+
+    document.getElementById('slideIndicator').textContent = `Slide ${currentSlide} / ${totalSlides}`;
+  }
+
+  function nextSlide() {
+    if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    if (currentSlide > 1) goToSlide(currentSlide - 1);
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    if (e.key === 'Home') goToSlide(1);
+    if (e.key === 'End') goToSlide(totalSlides);
+  });
+
+  function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => console.log(err));
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  initDots();
+</script>
+</body>
+</html>

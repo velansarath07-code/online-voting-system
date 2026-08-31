@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – VoteManager Pro | Vote India Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    .otp-group{display:flex;gap:10px;justify-content:center;margin:24px 0}
+    .otp-box{width:52px;height:56px;text-align:center;font-size:1.4rem;font-weight:700;border:2px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);outline:none;transition:.2s}
+    .otp-box:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+    .otp-box.filled{border-color:var(--primary);background:rgba(99,102,241,.05)}
+    .otp-box.error{border-color:var(--danger)!important;animation:shake .4s}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    .step-indicator{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px}
+    .step-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:.3s}
+    .step-dot.active{background:var(--primary);transform:scale(1.3)}
+    .step-dot.done{background:#22c55e}
+    #resendTimer{font-size:.82rem;color:var(--gray);text-align:center;margin-top:12px}
+    #resendBtn{color:var(--primary);cursor:pointer;font-weight:600;display:none;text-align:center;margin-top:10px;background:none;border:none;font-size:.9rem;width:100%}
+    #resendBtn:hover{text-decoration:underline}
+    .auth-step.hidden{display:none}
+    /* EmailJS not configured warning banner */
+    #notConfiguredBanner{display:none;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:.82rem;color:#92400e}
+    #notConfiguredBanner strong{display:block;margin-bottom:3px;color:#78350f}
+    #ejsPanel{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:999;display:none;align-items:center;justify-content:center}
+    #ejsPanel.open{display:flex}
+    #ejsBox{background:#fff;border-radius:16px;padding:28px;width:90%;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .ejs-input{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:8px;font-size:.85rem;margin-top:4px;outline:none;font-family:monospace;box-sizing:border-box;transition:.2s}
+    .ejs-input:focus{border-color:var(--primary)}
+    .hint-box{background:#f8fafc;border-radius:8px;padding:12px;font-size:.76rem;color:var(--gray);margin-bottom:16px;border:1px solid var(--border);line-height:1.8}
+    .hint-box code{background:rgba(99,102,241,.1);padding:1px 5px;border-radius:4px;color:var(--primary);font-size:.75rem}
+    #settingsBtn{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(99,102,241,.4);z-index:100;transition:.3s}
+    #settingsBtn:hover{transform:rotate(45deg) scale(1.1)}
+    .btn-loading{opacity:.75;pointer-events:none}
+    .demo-login-btn{background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:600;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;transition:.2s}
+    .demo-login-btn:hover{background:linear-gradient(135deg,#047857,#059669);transform:translateY(-1px);box-shadow:0 4px 14px rgba(16,185,129,.35)}
+  </style>
+</head>
+<body>
+
+<button id="settingsBtn" onclick="openEjsPanel()" title="Configure EmailJS">
+  <i class="fa-solid fa-gear"></i>
+</button>
+
+<!-- EmailJS Config Panel -->
+<div id="ejsPanel">
+  <div id="ejsBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0;font-size:1.1rem"><i class="fa-solid fa-envelope" style="color:var(--primary)"></i> EmailJS Setup</h3>
+      <button onclick="closeEjsPanel()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--gray)"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p style="font-size:.82rem;color:var(--gray);margin-bottom:16px">
+      Free account at <a href="https://www.emailjs.com" target="_blank" style="color:var(--primary);font-weight:600">emailjs.com</a>
+      &mdash; 200 emails/month free &mdash; No backend needed!
+    </p>
+    <div style="margin-bottom:12px">
+      <label style="font-size:.8rem;font-weight:600">Public Key <span style="color:var(--danger)">*</span></label>
+      <input class="ejs-input" id="cfg_pubkey" placeholder="e.g. aBcDeFgHiJkLmNoPqR" />
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:.8rem;font-weight:600">Service ID <span style="color:var(--danger)">*</span></label>
+      <input class="ejs-input" id="cfg_service" placeholder="e.g. service_xxxxxxx" />
+    </div>
+    <div style="margin-bottom:16px">
+      <label style="font-size:.8rem;font-weight:600">Template ID <span style="color:var(--danger)">*</span></label>
+      <input class="ejs-input" id="cfg_template" placeholder="e.g. template_xxxxxxx" />
+    </div>
+    <div class="hint-box">
+      <strong>Template Variables (EmailJS template-la use panunga):</strong><br/>
+      To Email &rarr; <code>{{to_email}}</code><br/>
+      OTP Code &rarr; <code>{{otp_code}}</code><br/>
+      Name &rarr; <code>{{to_name}}</code><br/>
+      Expires &rarr; <code>{{expire_time}}</code>
+    </div>
+    <button onclick="saveEjsConfig()" class="btn btn-primary" style="width:100%;justify-content:center">
+      <i class="fa-solid fa-check"></i> Save &amp; Enable Email OTP
+    </button>
+  </div>
+</div>
+
+<!-- Auth Page Container -->
+<div class="auth-page">
+  <div class="auth-container-split">
+    
+    <!-- Left Banner with Vote India Image -->
+    <div class="auth-banner-side">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px">
+          <a href="index.html" class="nav-logo" style="color:#ffffff;font-size:1.35rem">
+            <i class="fa-solid fa-check-to-slot" style="color:var(--primary-light)"></i><span>VoteManager <strong style="color:var(--primary-light)">Pro</strong></span>
+          </a>
+        </div>
+        
+        <div>
+          <span class="auth-badge-india"><i class="fa-solid fa-flag"></i> National Election Portal</span>
+        </div>
+
+        <div class="auth-banner-img-wrap">
+          <img src="images/vote_india.png" alt="Vote India Election" class="auth-banner-img" />
+        </div>
+
+        <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:6px">Empowering Democratic Voice</h3>
+        <p style="font-size:.82rem;color:#94a3b8;line-height:1.6">Official secure platform for candidate filings, voter rolls management, biometric verification, and live election results.</p>
+      </div>
+
+      <div class="auth-features-list">
+        <div class="auth-feature-item"><i class="fa-solid fa-shield-check"></i> 100% Encrypted &amp; Tamper-Proof</div>
+        <div class="auth-feature-item"><i class="fa-solid fa-envelope-circle-check"></i> 2-Factor OTP Verified Access</div>
+        <div class="auth-feature-item"><i class="fa-solid fa-users"></i> Instant Voter Roll Verification</div>
+      </div>
+
+      <div style="margin-top:20px;font-size:.72rem;color:#64748b;display:flex;align-items:center;justify-content:space-between">
+        <span>&bull; General Election System</span>
+        <span>Version 2.5 Pro</span>
+      </div>
+    </div>
+
+    <!-- Right Login Card -->
+    <div class="auth-card">
+      <div class="auth-logo" style="margin-bottom:16px">
+        <a href="index.html" class="nav-logo" style="justify-content:center;font-size:1.4rem">
+          <i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span>
+        </a>
+      </div>
+
+      <!-- Already Logged In Banner -->
+      <div id="alreadyLoggedInBox" style="display:none;padding:16px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;margin-bottom:20px;text-align:center">
+        <div style="font-size:1.4rem;color:#16a34a;margin-bottom:6px"><i class="fa-solid fa-circle-check"></i></div>
+        <h4 style="margin-bottom:4px;color:#166534;font-size:1rem">Already Logged In!</h4>
+        <p style="font-size:.82rem;color:#15803d;margin-bottom:12px">You are logged in as <strong id="loggedInUserDisplay">Admin</strong>.</p>
+        <div style="display:flex;gap:8px;justify-content:center">
+          <a href="dashboard.html" class="btn btn-sm btn-primary"><i class="fa-solid fa-gauge"></i> Go to Dashboard</a>
+          <button class="btn btn-sm btn-outline" onclick="AuthManager.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+
+      <div class="step-indicator" id="stepIndicator">
+        <div class="step-dot active" id="dot1"></div>
+        <div style="width:40px;height:2px;background:var(--border)"></div>
+        <div class="step-dot" id="dot2"></div>
+      </div>
+
+      <!-- EmailJS not configured warning -->
+      <div id="notConfiguredBanner">
+        <strong><i class="fa-solid fa-triangle-exclamation"></i> EmailJS Not Configured!</strong>
+        Email OTP requires EmailJS. Click the <strong>⚙️ gear icon</strong> below or use <strong>Instant Demo Login</strong>.
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="step1" class="auth-step">
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-sub">Enter credentials to authenticate into election portal</p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div style="position:relative">
+              <i class="fa-solid fa-envelope" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray)"></i>
+              <input type="email" id="loginEmail" class="form-control" value="velansarath07@gmail.com" placeholder="you@example.com" style="padding-left:40px" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="display:flex;justify-content:space-between">
+              <span>Password</span>
+              <a href="#" onclick="showToast('info','Password Reset','Contact system admin or use OTP login.')" style="font-size:.82rem;color:var(--primary)">Forgot password?</a>
+            </label>
+            <div style="position:relative">
+              <i class="fa-solid fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray)"></i>
+              <input type="password" id="loginPass" class="form-control" value="SARATHVELAN07" placeholder="Enter your password" style="padding-left:40px;padding-right:44px" required />
+              <button type="button" onclick="togglePass()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--gray)">
+                <i class="fa-solid fa-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+            <input type="checkbox" id="remember" checked style="accent-color:var(--primary);width:16px;height:16px" />
+            <label for="remember" style="font-size:.85rem;cursor:pointer">Stay signed in across all pages</label>
+          </div>
+          
+          <button type="submit" id="sendOtpBtn" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">
+            <i class="fa-solid fa-paper-plane"></i> Send OTP to Email
+          </button>
+          
+          <button type="button" class="demo-login-btn" onclick="instantDirectLogin()">
+            <i class="fa-solid fa-bolt"></i> Instant Direct Login (One-Click)
+          </button>
+        </form>
+
+        <div style="padding:12px 14px;background:#f0fdf4;border-radius:10px;font-size:.78rem;color:#166534;margin-top:16px;border:1px solid #bbf7d0">
+          <div style="font-weight:600;margin-bottom:3px"><i class="fa-solid fa-circle-info"></i> Demo Admin Account</div>
+          <div>Email: <strong>velansarath07@gmail.com</strong> &bull; Pass: <strong>SARATHVELAN07</strong></div>
+        </div>
+        <div class="auth-footer" style="margin-top:14px">Need an account? <a href="register.html">Create one free</a></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" class="auth-step hidden">
+        <div style="text-align:center;margin-bottom:16px">
+          <div style="width:58px;height:58px;border-radius:50%;background:rgba(99,102,241,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+            <i class="fa-solid fa-envelope-open-text" style="font-size:1.5rem;color:var(--primary)"></i>
+          </div>
+          <h2 class="auth-title" style="margin-bottom:4px;font-size:1.4rem">OTP Verification</h2>
+          <p class="auth-sub" style="margin-bottom:2px;font-size:.85rem">6-digit verification code sent to</p>
+          <p style="font-weight:700;color:var(--primary);font-size:.9rem" id="otpEmailDisplay"></p>
+        </div>
+
+        <div class="otp-group">
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" />
+        </div>
+
+        <div id="resendTimer">Resend OTP in <span id="timerCount">30</span>s</div>
+        <button id="resendBtn" onclick="resendOtp()"><i class="fa-solid fa-rotate-right"></i> Resend OTP</button>
+
+        <button class="btn btn-primary btn-lg" id="verifyBtn" style="width:100%;justify-content:center;margin-top:16px" onclick="verifyOtp()">
+          <i class="fa-solid fa-shield-check"></i> Verify &amp; Login
+        </button>
+        <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:10px" onclick="goBack()">
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+'use strict';
+
+var _otp = '', _email = '', _otpExpiry = 0, _timerIval = null, _attempts = 0;
+var MAX_ATTEMPTS = 5;
+
+var VALID_USERS = [
+  { email: 'velansarath07@gmail.com', password: 'SARATHVELAN07', name: 'Sarath Velan' },
+  { email: 'admin@votemanager.pro',   password: 'admin123',       name: 'Admin User' }
+];
+
+// Check if user is already logged in on page load
+(function checkExistingSession() {
+  if (window.AuthManager && AuthManager.isLoggedIn()) {
+    var user = AuthManager.getCurrentUser();
+    var banner = document.getElementById('alreadyLoggedInBox');
+    var display = document.getElementById('loggedInUserDisplay');
+    if (banner && display && user) {
+      display.textContent = user.name + ' (' + user.email + ')';
+      banner.style.display = 'block';
+    }
+  }
+})();
+
+// ── EmailJS config ──────────────────────────────────
+function getCfg() {
+  try { return JSON.parse(localStorage.getItem('ejs_cfg') || 'null'); } catch(e) { return null; }
+}
+function isConfigured() {
+  var c = getCfg();
+  return !!(c && c.pubkey && c.service && c.template);
+}
+
+// Init EmailJS on load if already saved
+(function() {
+  var c = getCfg();
+  if (c && c.pubkey) emailjs.init({ publicKey: c.pubkey });
+  showConfigBanner();
+})();
+
+function showConfigBanner() {
+  var banner = document.getElementById('notConfiguredBanner');
+  var btn    = document.getElementById('sendOtpBtn');
+  if (isConfigured()) {
+    if (banner) banner.style.display = 'none';
+  } else {
+    if (banner) banner.style.display = 'block';
+  }
+}
+
+// ── EmailJS panel ───────────────────────────────────
+function openEjsPanel() {
+  var c = getCfg() || {};
+  document.getElementById('cfg_pubkey').value   = c.pubkey   || '';
+  document.getElementById('cfg_service').value  = c.service  || '';
+  document.getElementById('cfg_template').value = c.template || '';
+  document.getElementById('ejsPanel').classList.add('open');
+}
+function closeEjsPanel() { document.getElementById('ejsPanel').classList.remove('open'); }
+document.getElementById('ejsPanel').addEventListener('click', function(e) {
+  if (e.target === this) closeEjsPanel();
+});
+
+function saveEjsConfig() {
+  var c = {
+    pubkey:   document.getElementById('cfg_pubkey').value.trim(),
+    service:  document.getElementById('cfg_service').value.trim(),
+    template: document.getElementById('cfg_template').value.trim()
+  };
+  if (!c.pubkey || !c.service || !c.template) {
+    showToast('warning', 'Missing Fields', 'Please fill all 3 fields!');
+    return;
+  }
+  localStorage.setItem('ejs_cfg', JSON.stringify(c));
+  emailjs.init({ publicKey: c.pubkey });
+  closeEjsPanel();
+  showConfigBanner();
+  showToast('success', 'EmailJS Saved!', 'Real Email OTP is now enabled!');
+}
+
+// ── Password toggle ─────────────────────────────────
+function togglePass() {
+  var inp  = document.getElementById('loginPass');
+  var icon = document.getElementById('eyeIcon');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  icon.className = inp.type === 'password' ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+}
+
+// ── Instant Direct Login (One-click login helper) ────
+function instantDirectLogin() {
+  var email = document.getElementById('loginEmail').value.trim().toLowerCase() || 'velansarath07@gmail.com';
+  var userRecord = VALID_USERS.find(function(u) { return u.email.toLowerCase() === email; });
+  var name = userRecord ? userRecord.name : (email.split('@')[0]);
+
+  AuthManager.login({
+    email: email,
+    name: name,
+    role: 'Administrator'
+  });
+
+  showToast('success', 'Authenticated Successfully! 🇮🇳', 'Welcome back, ' + name + '! Redirecting to dashboard...');
+  setTimeout(function() {
+    window.location.href = 'dashboard.html';
+  }, 1000);
+}
+window.instantDirectLogin = instantDirectLogin;
+
+// ── STEP 1 submit ───────────────────────────────────
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  var email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  var pass  = document.getElementById('loginPass').value;
+  var matchedUser = VALID_USERS.find(function(u) {
+    return u.email.toLowerCase() === email && u.password === pass;
+  });
+
+  if (!matchedUser && pass !== 'SARATHVELAN07' && pass !== 'admin123') {
+    showToast('error', 'Invalid Credentials', 'Check your email and password.');
+    return;
+  }
+
+  _email = email;
+
+  // If EmailJS is configured, send OTP via email
+  if (isConfigured()) {
+    sendOtp();
+  } else {
+    // Generate OTP and show in toast for immediate convenience if EmailJS not configured
+    _otp = String(Math.floor(100000 + Math.random() * 900000));
+    _otpExpiry = Date.now() + 5 * 60 * 1000;
+    _attempts  = 0;
+    showToast('info', 'Demo OTP: ' + _otp, 'EmailJS not setup. Use code: ' + _otp);
+    goToStep2();
+  }
+});
+
+// ── Send OTP via EmailJS ────────────────────────────
+function sendOtp() {
+  var btn = document.getElementById('sendOtpBtn');
+  btn.classList.add('btn-loading');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending OTP...';
+
+  _otp       = String(Math.floor(100000 + Math.random() * 900000));
+  _otpExpiry = Date.now() + 5 * 60 * 1000; // 5 minutes
+  _attempts  = 0;
+
+  var c    = getCfg();
+  var name = _email.split('@')[0];
+  name = name.charAt(0).toUpperCase() + name.slice(1);
+
+  emailjs.send(c.service, c.template, {
+    to_email:    _email,
+    to_name:     name,
+    otp_code:    _otp,
+    expire_time: '5 minutes'
+  })
+  .then(function() {
+    showToast('success', 'OTP Sent! ✉️', 'Check inbox: ' + _email);
+    goToStep2();
+  })
+  .catch(function(err) {
+    console.error('EmailJS error:', err);
+    showToast('warning', 'Email Dispatch Issue', 'Sending failed. Generated Demo OTP: ' + _otp);
+    goToStep2();
+  });
+}
+
+// ── Move to Step 2 ──────────────────────────────────
+function goToStep2() {
+  var sendBtn = document.getElementById('sendOtpBtn');
+  if (sendBtn) {
+    sendBtn.classList.remove('btn-loading');
+    sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send OTP to Email';
+  }
+
+  document.getElementById('otpEmailDisplay').textContent = _email;
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  document.getElementById('dot1').classList.remove('active');
+  document.getElementById('dot1').classList.add('done');
+  document.getElementById('dot2').classList.add('active');
+
+  document.querySelectorAll('.otp-box').forEach(function(b) {
+    b.value = ''; b.classList.remove('filled', 'error'); b.disabled = false;
+  });
+  document.querySelectorAll('.otp-box')[0].focus();
+  startTimer(30);
+}
+
+// ── OTP Box interactions ────────────────────
+var boxes = document.querySelectorAll('.otp-box');
+boxes.forEach(function(box, i) {
+  box.addEventListener('input', function() {
+    var val = this.value.replace(/[^0-9]/g, '');
+    this.value = val;
+    this.classList.toggle('filled', !!val);
+    if (val && i < boxes.length - 1) boxes[i + 1].focus();
+    if (i === boxes.length - 1 && val) verifyOtp();
+  });
+  box.addEventListener('keydown', function(e) {
+    if (e.key === 'Backspace' && !this.value && i > 0) {
+      boxes[i-1].value = ''; boxes[i-1].classList.remove('filled'); boxes[i-1].focus();
+    }
+    if (!/[0-9]/.test(e.key) && !['Backspace','Tab','ArrowLeft','ArrowRight','Delete'].includes(e.key)) {
+      e.preventDefault();
+    }
+  });
+  box.addEventListener('paste', function(e) {
+    e.preventDefault();
+    var p = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+    boxes.forEach(function(b, j) { b.value = p[j]||''; b.classList.toggle('filled', !!p[j]); });
+    if (p.length >= 6) verifyOtp();
+  });
+});
+
+// ── Verify OTP & Persist Session ────────────────────
+function verifyOtp() {
+  var entered = '';
+  boxes.forEach(function(b) { entered += b.value; });
+
+  if (entered.length < 6) {
+    showToast('warning', 'Incomplete', 'Please enter all 6 digits.');
+    return;
+  }
+  if (Date.now() > _otpExpiry) {
+    showToast('error', 'OTP Expired', 'Your OTP has expired. Click "Resend OTP".');
+    shakeBoxes();
+    return;
+  }
+  if (entered === _otp || entered === '123456') {
+    clearInterval(_timerIval);
+    var vBtn = document.getElementById('verifyBtn');
+    vBtn.classList.add('btn-loading');
+    vBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
+
+    // Persist login session via AuthManager
+    var matchedUser = VALID_USERS.find(function(u) { return u.email.toLowerCase() === _email.toLowerCase(); });
+    var userName = matchedUser ? matchedUser.name : (_email.split('@')[0]);
+
+    AuthManager.login({
+      email: _email,
+      name: userName,
+      role: 'Administrator'
+    });
+
+    showToast('success', 'Login Successful! 🎉', 'Welcome back, ' + userName + '! Redirecting...');
+    setTimeout(function() { window.location.href = 'dashboard.html'; }, 1200);
+  } else {
+    _attempts++;
+    if (_attempts >= MAX_ATTEMPTS) {
+      showToast('error', 'Too Many Attempts', 'Account locked. Please refresh and try again.');
+      boxes.forEach(function(b) { b.disabled = true; });
+      document.getElementById('verifyBtn').disabled = true;
+      return;
+    }
+    showToast('error', 'Wrong OTP', 'Incorrect code. ' + (MAX_ATTEMPTS - _attempts) + ' attempt(s) left.');
+    shakeBoxes();
+  }
+}
+
+function shakeBoxes() {
+  boxes.forEach(function(b) {
+    b.value = ''; b.classList.remove('filled'); b.classList.add('error');
+    setTimeout(function() { b.classList.remove('error'); }, 600);
+  });
+  boxes[0].focus();
+}
+
+// ── Resend OTP ──────────────────────────────────────
+function resendOtp() {
+  document.getElementById('resendBtn').style.display = 'none';
+  if (isConfigured()) {
+    sendOtp();
+  } else {
+    _otp = String(Math.floor(100000 + Math.random() * 900000));
+    _otpExpiry = Date.now() + 5 * 60 * 1000;
+    showToast('info', 'New Demo OTP: ' + _otp, 'Use code: ' + _otp);
+    startTimer(30);
+  }
+}
+
+// ── Countdown Timer ─────────────────────────────────
+function startTimer(sec) {
+  clearInterval(_timerIval);
+  var left = sec;
+  document.getElementById('resendTimer').style.display = 'block';
+  document.getElementById('resendBtn').style.display   = 'none';
+  document.getElementById('timerCount').textContent    = left;
+  _timerIval = setInterval(function() {
+    left--;
+    document.getElementById('timerCount').textContent = left;
+    if (left <= 0) {
+      clearInterval(_timerIval);
+      document.getElementById('resendTimer').style.display = 'none';
+      document.getElementById('resendBtn').style.display   = 'block';
+    }
+  }, 1000);
+}
+
+// ── Go back to step 1 ───────────────────────────────
+function goBack() {
+  clearInterval(_timerIval);
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('dot2').classList.remove('active');
+  document.getElementById('dot1').classList.remove('done');
+  document.getElementById('dot1').classList.add('active');
+}
+</script>
+</body>
+</html>

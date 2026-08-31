@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cast Your Vote – VoteManager Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body style="background:var(--bg);padding-top:80px">
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="elections.html" class="nav-link">Elections</a></li>
+      <li><a href="voters.html" class="nav-link">Voter List</a></li>
+      <li><a href="candidates.html" class="nav-link">Candidates</a></li>
+      <li><a href="results.html" class="nav-link">Results</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions"><a href="login.html" class="btn btn-outline">Login</a></div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div style="max-width:760px;margin:0 auto;padding:40px 20px 80px">
+  <!-- Progress Steps -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:40px">
+    <div style="display:flex;align-items:center;flex-direction:column;gap:6px">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem"><i class="fa-solid fa-check"></i></div>
+      <span style="font-size:.72rem;font-weight:600;color:var(--primary)">Verified</span>
+    </div>
+    <div style="flex:1;max-width:80px;height:2px;background:linear-gradient(90deg,var(--primary),var(--primary));margin-bottom:18px"></div>
+    <div style="display:flex;align-items:center;flex-direction:column;gap:6px">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">2</div>
+      <span style="font-size:.72rem;font-weight:600;color:var(--primary)">Vote</span>
+    </div>
+    <div style="flex:1;max-width:80px;height:2px;background:var(--border);margin-bottom:18px"></div>
+    <div style="display:flex;align-items:center;flex-direction:column;gap:6px">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--border);color:var(--gray);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">3</div>
+      <span style="font-size:.72rem;color:var(--gray)">Confirm</span>
+    </div>
+  </div>    <div class="ballot-card">
+    <div class="ballot-header">
+      <div style="margin-bottom:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <select id="ballotElectionSelect" class="form-control form-select" style="max-width:320px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3);font-weight:600" onchange="switchBallotElection()">
+          <option value="State Legislative Assembly (MLA) Election 2026" style="color:#0f172a">State Legislative Assembly (MLA) Election 2026</option>
+          <option value="Municipal Council 2025" style="color:#0f172a">Municipal Council Election 2025</option>
+          <option value="Student Union Vote" style="color:#0f172a">Student Union President Vote</option>
+          <option value="Board of Directors" style="color:#0f172a">Board of Directors Election</option>
+        </select>
+        
+        <!-- Thokuthi Filter on Ballot -->
+        <select id="ballotThokuthiSelect" class="form-control form-select" style="max-width:280px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3);font-weight:600" onchange="switchBallotElection()">
+          <option value="" style="color:#0f172a">All Thokuthigal / Constituencies</option>
+          <option value="Villupuram" selected style="color:#0f172a">Villupuram (AC 074 - Villupuram)</option>
+          <option value="Vikravandi" style="color:#0f172a">Vikravandi (AC 075 - Vikravandi)</option>
+          <option value="Kallakurichi" style="color:#0f172a">Kallakurichi (AC 080 - Kallakurichi)</option>
+          <option value="Ulundurpet" style="color:#0f172a">Ulundurpet (AC 077 - Ulundurpet)</option>
+          <option value="Kolathur" style="color:#0f172a">Kolathur (AC 013 - Kolathur)</option>
+          <option value="Chepauk" style="color:#0f172a">Chepauk (AC 019 - Chepauk)</option>
+          <option value="Edappadi" style="color:#0f172a">Edappadi (AC 086 - Edappadi)</option>
+        </select>
+      </div>
+      <h2 style="font-size:1.5rem;margin-bottom:8px">Official Digital Ballot</h2>
+      <p style="opacity:.8;font-size:.9rem">Select one candidate. Your vote is private, biometric-verified, and SHA-256 encrypted.</p>
+      <div style="margin-top:16px;display:flex;justify-content:center;gap:20px;font-size:.82rem;opacity:.85">
+        <span><i class="fa-solid fa-lock"></i> 256-Bit Encrypted</span>
+        <span><i class="fa-solid fa-eye-slash"></i> Anonymous</span>
+        <span><i class="fa-solid fa-receipt"></i> Digital Receipt</span>
+      </div>
+    </div>
+
+    <form class="ballot-choices" id="voteForm">
+      <div style="margin-bottom:20px;padding:14px;background:#fff7ed;border-radius:10px;font-size:.82rem;color:#92400e;border-left:3px solid #f59e0b">
+        <i class="fa-solid fa-triangle-exclamation"></i> <strong>Authenticated Voter:</strong> <span id="voterNameBadge">Sarath Velan</span> &bull; <strong>Voter ID:</strong> <span id="voterIdBadge">TN/074/10024</span> &bull; <strong>Constituency:</strong> <span id="voterThokuthiBadge">AC 074 - Villupuram</span>
+      </div>
+
+      <div style="font-weight:600;margin-bottom:16px;font-size:.9rem;color:var(--dark-3)">Select your candidate below:</div>
+
+      <div id="ballotCandidatesList" style="display:flex;flex-direction:column;gap:12px"></div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:24px"><i class="fa-solid fa-lock"></i> Submit Vote Securely</button>
+      <div style="text-align:center;margin-top:12px;font-size:.78rem;color:var(--gray)"><i class="fa-solid fa-shield-halved"></i> Your vote is encrypted end-to-end using AES-256 digital signature encryption</div>
+    </form>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2025 VoteManager Pro. All rights reserved.</p></div></div></footer>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script>
+'use strict';
+
+var CANDIDATES_KEY = 'vm_candidates_db_v2';
+
+var DEFAULT_BALLOT_CANDIDATES = [
+  {
+    name: 'R. Lakshmanan (MLA Candidate)',
+    initials: 'RL',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Villupuram',
+    thokuthi: 'AC 074 - Villupuram (விழுப்புரம்)',
+    color: '#ef4444,#dc2626',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    manifesto: 'Villupuram ring road expansion, government medical college specialty expansion, agricultural cold storage.'
+  },
+  {
+    name: 'C. Ve. Shanmugam (MLA Candidate)',
+    initials: 'CS',
+    party: 'AIADMK / National Democratic Alliance',
+    symbol: '🌿 Two Leaves (இரட்டை இலை)',
+    district: 'Villupuram',
+    thokuthi: 'AC 074 - Villupuram (விழுப்புரம்)',
+    color: '#10b981,#059669',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    manifesto: 'Modern bus terminus, industrial SIPCOT growth for youth employment, farmer irrigation subsidy.'
+  },
+  {
+    name: 'Anniyur Siva (MLA Candidate)',
+    initials: 'AS',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Villupuram',
+    thokuthi: 'AC 075 - Vikravandi (விக்கிரவாண்டி)',
+    color: '#ef4444,#dc2626',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    manifesto: 'Vikravandi agricultural market modernization, sugar cane farmer arrears settlement.'
+  },
+  {
+    name: 'A. Senguttuvan (MLA Candidate)',
+    initials: 'AS',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Kallakurichi',
+    thokuthi: 'AC 080 - Kallakurichi (SC) (கள்ளக்குறிச்சி)',
+    color: '#ef4444,#dc2626',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    manifesto: 'Kallakurichi district administrative complex completion, Manimuktha river canal modernization.'
+  },
+  {
+    name: 'M. Kumaraguru (MLA Candidate)',
+    initials: 'MK',
+    party: 'AIADMK / National Democratic Alliance',
+    symbol: '🌿 Two Leaves (இரட்டை இலை)',
+    district: 'Kallakurichi',
+    thokuthi: 'AC 077 - Ulundurpet (உளுந்தூர்பேட்டை)',
+    color: '#10b981,#059669',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    manifesto: 'Ulundurpet tollway connectivity, textile park development, 100% drip irrigation support.'
+  },
+  {
+    name: 'M.K. Stalin (MLA Candidate)',
+    initials: 'MS',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Chennai',
+    thokuthi: 'AC 013 - Kolathur',
+    color: '#ef4444,#dc2626',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    manifesto: 'World-class infrastructure, high-tech industry hub, flood-free Chennai drainage network.'
+  },
+  {
+    name: 'Edappadi K. Palaniswami (MLA Candidate)',
+    initials: 'EP',
+    party: 'AIADMK / National Democratic Alliance',
+    symbol: '🌿 Two Leaves (இரட்டை இலை)',
+    district: 'Salem',
+    thokuthi: 'AC 086 - Edappadi',
+    color: '#10b981,#059669',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    manifesto: 'Edappadi mega water lift irrigation scheme, powerloom subsidy, rural road network.'
+  }
+];
+
+function getStoredCandidates() {
+  try {
+    var s = localStorage.getItem('vm_candidates_db_v2') || localStorage.getItem('vm_candidates_db_v1');
+    return s ? JSON.parse(s) : DEFAULT_BALLOT_CANDIDATES;
+  } catch(e) {
+    return DEFAULT_BALLOT_CANDIDATES;
+  }
+}
+
+function switchBallotElection() {
+  var selectedElection = document.getElementById('ballotElectionSelect').value;
+  var selectedThokuthi = (document.getElementById('ballotThokuthiSelect') ? document.getElementById('ballotThokuthiSelect').value : '').toLowerCase();
+  var allCandidates = getStoredCandidates();
+  
+  var filtered = allCandidates.filter(function(c) {
+    var matchElec = !selectedElection || (c.election && (c.election.toLowerCase().includes(selectedElection.toLowerCase()) || selectedElection.toLowerCase().includes(c.election.toLowerCase())));
+    var matchThok = !selectedThokuthi || 
+      (c.thokuthi && c.thokuthi.toLowerCase().includes(selectedThokuthi)) ||
+      (c.district && c.district.toLowerCase().includes(selectedThokuthi));
+    return matchElec && matchThok;
+  });
+
+  if (filtered.length === 0) {
+    filtered = allCandidates.filter(function(c) {
+      return !selectedElection || (c.election && c.election.toLowerCase().includes(selectedElection.toLowerCase()));
+    });
+    if (filtered.length === 0) filtered = allCandidates.slice(0, 4);
+  }
+
+  var container = document.getElementById('ballotCandidatesList');
+  var html = '';
+  filtered.forEach(function(cand, idx) {
+    var avatarHtml = cand.photo
+      ? '<img src="' + cand.photo + '" alt="' + escapeHtml(cand.name) + '" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%" />'
+      : (cand.initials || 'CD');
+
+    var symbolBadge = cand.symbol
+      ? '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;background:#f1f5f9;color:#334155;font-size:.76rem;font-weight:700;margin-left:6px">' + escapeHtml(cand.symbol) + '</span>'
+      : '';
+
+    var thokuthiTag = cand.thokuthi
+      ? '<span style="font-size:.76rem;color:#4f46e5;font-weight:700;background:rgba(99,102,241,.1);padding:1px 6px;border-radius:4px;margin-right:6px">' + escapeHtml(cand.thokuthi) + '</span>'
+      : '';
+
+    html += '<label class="ballot-option' + (idx === 0 ? ' selected' : '') + '" style="padding:16px 20px;display:flex;align-items:center;gap:16px">'
+      + '<input type="radio" name="candidate" value="' + escapeHtml(cand.name) + '"' + (idx === 0 ? ' checked' : '') + ' />'
+      + '<div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,' + (cand.color || '#6366f1,#818cf8') + ');color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.35rem;flex-shrink:0;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15)">' + avatarHtml + '</div>'
+      + '<div class="ballot-option-info" style="flex:1">'
+      + '<div class="ballot-option-name" style="font-size:1.08rem;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:4px">' + escapeHtml(cand.name) + symbolBadge + '</div>'
+      + '<div class="ballot-option-party" style="font-size:.85rem;color:var(--primary);font-weight:600;margin-top:2px">' + thokuthiTag + escapeHtml(cand.party) + '</div>'
+      + '<div style="font-size:.78rem;color:var(--gray);margin-top:4px;line-height:1.4">"' + escapeHtml(cand.manifesto || cand.desc || 'Serving the people of the constituency.') + '"</div>'
+      + '</div>'
+      + '</label>';
+  });
+
+  container.innerHTML = html;
+
+  // Re-bind option click handlers
+  document.querySelectorAll('.ballot-option').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.ballot-option').forEach(function(o){ o.classList.remove('selected'); });
+      opt.classList.add('selected');
+      var radio = opt.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    });
+  });
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+document.getElementById('voteForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var sel = document.querySelector('.ballot-option.selected');
+  if (!sel) { showToast('warning', 'No Selection', 'Please select a candidate before submitting.'); return; }
+  var name = sel.querySelector('.ballot-option-name')?.textContent || 'your candidate';
+  var election = document.getElementById('ballotElectionSelect').value;
+  var user = (window.AuthManager && window.AuthManager.getCurrentUser()) ? window.AuthManager.getCurrentUser() : { email: 'voter@votemanager.com', name: 'Sarath Velan' };
+
+  if (confirm('Confirm your vote for ' + name + ' in ' + election + '?\n\nThis action cannot be undone. Your encrypted vote will be recorded on the secure ledger.')) {
+    var submitBtn = document.querySelector('button[type="submit"]');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Securing Vote...'; }
+    
+    // Resolve numeric election ID
+    var elecId = 1;
+    if (election.includes('Municipal')) elecId = 2;
+    else if (election.includes('Student')) elecId = 3;
+    else if (election.includes('Board')) elecId = 4;
+    else if (election.includes('Governor')) elecId = 5;
+
+    var result = await window.VoteAPI.castVote(elecId, name, user.email || user.voter_id);
+
+    if (result && result.success) {
+      var receiptHash = (result.receipt && result.receipt.voteReceiptHash) ? result.receipt.voteReceiptHash : 'VOTE-CONFIRMED-2026';
+      showToast('success', 'Vote Recorded!', 'Digital Receipt: ' + receiptHash);
+      setTimeout(function() { window.location.href = 'results.html?id=' + elecId; }, 2200);
+    } else {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Submit Vote'; }
+      showToast('danger', 'Vote Error', result.message || 'Error recording vote.');
+    }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  switchBallotElection();
+  if (window.AuthManager) {
+    var user = window.AuthManager.getCurrentUser();
+    if (user) {
+      document.getElementById('voterNameBadge').textContent = user.name;
+    }
+  }
+});
+</script>
+</body>
+</html>

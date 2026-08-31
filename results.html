@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results – VoteManager Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="elections.html" class="nav-link">Elections</a></li>
+      <li><a href="voters.html" class="nav-link">Voter List</a></li>
+      <li><a href="candidates.html" class="nav-link">Candidates</a></li>
+      <li><a href="results.html" class="nav-link active">Results</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i>
+      <a href="elections.html">Elections</a><i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i>
+      <span>Results</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px">
+      <div style="flex:1;min-width:300px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+          <span id="resBadge" class="badge badge-live" style="font-size:.85rem;padding:6px 16px">● LIVE RESULTS</span>
+          <!-- Election Selector Dropdown -->
+          <div style="display:inline-flex;align-items:center;gap:8px">
+            <span style="font-size:.85rem;color:#94a3b8;font-weight:600"><i class="fa-solid fa-person-booth"></i> Select Election:</span>
+            <select id="electionResultsSelect" class="form-control form-select" style="background:#1e293b;color:#ffffff;border-color:rgba(255,255,255,.2);font-weight:700;width:auto;min-width:280px;cursor:pointer" onchange="onElectionSelectChange()">
+            </select>
+          </div>
+        </div>
+        <h1 id="resTitle" style="font-size:2.2rem;margin-bottom:6px">State Legislative Assembly (MLA) Election 2026</h1>
+        <p id="resSubtitle" style="color:#94a3b8;font-size:1.05rem">Tamil Nadu Election Commission • Constituency 014 &bull; Single Choice &bull; May 1 – May 30, 2026</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="showToast('info','Exporting...','Generating PDF report for ' + currentElection.title)"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+        <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="exportCSV('resultsTable','election_results.csv')"><i class="fa-solid fa-download"></i> Export CSV</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:40px 0 80px;background:var(--bg)">
+  <div class="container">
+    <!-- Summary stats -->
+    <div class="stats-row" style="margin-bottom:32px">
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(99,102,241,.1);color:var(--primary)"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statRegistered">1,85,400</div>
+          <div class="label">Total Registered</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(16,185,129,.1);color:var(--success)"><i class="fa-solid fa-check-to-slot"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statVotesCast">1,32,375</div>
+          <div class="label">Votes Cast</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(6,182,212,.1);color:var(--accent)"><i class="fa-solid fa-percent"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statTurnout">71.4%</div>
+          <div class="label">Voter Turnout</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(245,158,11,.1);color:var(--warning)"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statStatusMsg">Live</div>
+          <div class="label" id="statStatusSub">Poll Status</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start">
+      <!-- Results Table -->
+      <div class="card" style="padding:0">
+        <div class="card-header" style="padding:20px 24px;border-bottom:1px solid var(--border)">
+          <span class="card-title"><i class="fa-solid fa-trophy"></i> Live Vote Tally &amp; Rankings</span>
+          <span style="font-size:.82rem;color:var(--gray)"><i class="fa-solid fa-rotate"></i> Real-time Tabulation</span>
+        </div>
+        <div style="padding:24px">
+          <!-- Winner Banner -->
+          <div id="winnerBanner" style="background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(6,182,212,.08));border:1px solid rgba(99,102,241,.2);border-radius:12px;padding:20px;margin-bottom:24px;display:flex;align-items:center;gap:16px">
+            <div id="winAvatar" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;flex-shrink:0">KS</div>
+            <div style="flex:1">
+              <div id="winBadgeTitle" style="font-size:.75rem;color:var(--primary);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px"><i class="fa-solid fa-crown"></i> Current Leader</div>
+              <div id="winName" style="font-size:1.15rem;font-weight:700">K. Saravanan (MLA Candidate)</div>
+              <div id="winParty" style="font-size:.82rem;color:var(--gray)">DMK / Secular Progressive Alliance</div>
+            </div>
+            <div style="text-align:right">
+              <div id="winPct" style="font-size:1.8rem;font-weight:800;color:var(--primary);font-family:'Poppins',sans-serif">54.0%</div>
+              <div id="winVotes" style="font-size:.8rem;color:var(--gray)">71,482 votes</div>
+            </div>
+          </div>
+
+          <div class="table-wrapper" style="border:none">
+            <table id="resultsTable">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Candidate</th>
+                  <th>Party</th>
+                  <th>Votes</th>
+                  <th>Percentage</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut + Turnout Side Panel -->
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <!-- Donut Chart -->
+        <div class="card">
+          <div class="card-header"><span class="card-title"><i class="fa-solid fa-chart-pie"></i> Vote Distribution</span></div>
+          <div style="display:flex;justify-content:center;margin:16px 0">
+            <canvas id="resultsDonutCanvas" width="220" height="220"></canvas>
+          </div>
+          <div id="chartLegend" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <!-- Turnout Meter -->
+        <div class="card">
+          <div class="card-header"><span class="card-title"><i class="fa-solid fa-users"></i> Turnout Percentage</span></div>
+          <div style="text-align:center;margin:12px 0">
+            <div id="sideTurnoutPct" style="font-size:2.8rem;font-weight:800;font-family:'Poppins',sans-serif;color:var(--primary)">71.4%</div>
+            <div id="sideTurnoutSub" style="color:var(--gray);font-size:.85rem">1,32,375 of 1,85,400 voted</div>
+          </div>
+          <div class="progress-bar" style="height:12px;border-radius:6px;margin-bottom:16px">
+            <div id="sideTurnoutFill" class="progress-fill" style="width:71.4%;height:100%;border-radius:6px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--gray)">
+            <span>0%</span><span id="sideTurnoutTag" style="color:var(--success);font-weight:600">71.4%</span><span>100%</span>
+          </div>
+        </div>
+
+        <!-- Countdown Card -->
+        <div class="card" style="background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;border:none">
+          <div style="font-size:.8rem;opacity:.7;margin-bottom:8px">LIVE POLL STATUS</div>
+          <div style="font-size:1.5rem;font-weight:800;font-family:'Poppins',sans-serif" id="countdown">Active Poll</div>
+          <div style="font-size:.8rem;opacity:.8;margin-top:6px" id="countdownSub">Until election concludes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ward Breakdown Table -->
+    <div class="card" style="margin-top:28px">
+      <div class="card-header"><span class="card-title"><i class="fa-solid fa-map-location-dot"></i> Ward-by-Ward Breakdown</span></div>
+      <div style="overflow-x:auto">
+        <table id="wardBreakdownTable">
+          <thead>
+            <tr>
+              <th>Ward / Area</th>
+              <th>Registered</th>
+              <th>Voted</th>
+              <th>Turnout</th>
+              <th>Leading Candidate</th>
+            </tr>
+          </thead>
+          <tbody id="wardTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2025 VoteManager Pro. All rights reserved.</p></div></div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script>
+'use strict';
+
+var ELECTIONS_KEY = 'vm_elections_db_v1';
+
+// Comprehensive Election Results Database
+var RESULTS_DATABASE = {
+  // 1: State Legislative Assembly (MLA) Election 2026
+  1: {
+    id: 1,
+    title: 'State Legislative Assembly (MLA) Election 2026',
+    org: 'Tamil Nadu Election Commission • Villupuram & Kallakurichi Assembly Segments',
+    type: 'Single Choice',
+    status: 'Live',
+    period: 'May 1 – May 30, 2026',
+    endDate: '2026-05-30T23:59:59',
+    registered: 185400,
+    votesCast: 132375,
+    turnout: 71.4,
+    candidates: [
+      { name: 'R. Lakshmanan (MLA Candidate)', initials: 'RL', party: 'DMK / SPA • ☀️ Rising Sun', votes: 64203, pct: 48.5, color: '#ef4444', avatarGrad: '#ef4444,#dc2626' },
+      { name: 'C. Ve. Shanmugam (MLA Candidate)', initials: 'CS', party: 'AIADMK / NDA • 🌿 Two Leaves', votes: 58509, pct: 44.2, color: '#10b981', avatarGrad: '#10b981,#059669' },
+      { name: 'Anniyur Siva (MLA Candidate)', initials: 'AS', party: 'DMK / SPA • ☀️ Rising Sun', votes: 9663, pct: 7.3, color: '#f59e0b', avatarGrad: '#f59e0b,#d97706' }
+    ],
+    wards: [
+      { ward: 'AC 074 - Villupuram (Town & Rural)', registered: '42,500', voted: '32,180', turnout: '75.7%', leading: 'R. Lakshmanan (51.2%)', color: 'var(--primary)' },
+      { ward: 'AC 075 - Vikravandi', registered: '38,200', voted: '29,414', turnout: '77.0%', leading: 'Anniyur Siva (53.4%)', color: 'var(--primary)' },
+      { ward: 'AC 080 - Kallakurichi (SC)', registered: '39,100', voted: '27,370', turnout: '70.0%', leading: 'A. Senguttuvan (49.8%)', color: 'var(--primary)' },
+      { ward: 'AC 077 - Ulundurpet', registered: '36,400', voted: '25,844', turnout: '71.0%', leading: 'M. Kumaraguru (48.6%)', color: 'var(--accent)' },
+      { ward: 'AC 072 - Tindivanam (SC)', registered: '29,200', voted: '17,567', turnout: '60.2%', leading: 'C. Ve. Shanmugam (47.1%)', color: 'var(--accent)' }
+    ]
+  },
+
+  // 2: Municipal Council Election 2025
+  2: {
+    id: 2,
+    title: 'Municipal Council Election 2025',
+    org: 'City of Springfield',
+    type: 'Single Choice',
+    status: 'Live',
+    period: 'Jun 1 – Jun 30, 2025',
+    endDate: '2025-06-30T23:59:59',
+    registered: 4820,
+    votesCast: 3167,
+    turnout: 65.7,
+    candidates: [
+      { name: 'Alice Johnson', initials: 'AJ', party: 'Progressive Alliance Party', votes: 1964, pct: 62.0, color: '#6366f1', avatarGrad: '#6366f1,#818cf8' },
+      { name: 'Bob Martinez', initials: 'BM', party: 'Citizens United Party', votes: 887, pct: 28.0, color: '#06b6d4', avatarGrad: '#06b6d4,#22d3ee' },
+      { name: 'Carol Kim', initials: 'CK', party: 'Independent', votes: 316, pct: 10.0, color: '#f59e0b', avatarGrad: '#f59e0b,#fbbf24' }
+    ],
+    wards: [
+      { ward: 'Ward 1 – South', registered: '1,040', voted: '698', turnout: '67.1%', leading: 'Alice Johnson (58%)', color: 'var(--primary)' },
+      { ward: 'Ward 2 – East', registered: '980', voted: '600', turnout: '61.2%', leading: 'Bob Martinez (42%)', color: 'var(--accent)' },
+      { ward: 'Ward 3 – North', registered: '1,100', voted: '810', turnout: '73.6%', leading: 'Alice Johnson (75%)', color: 'var(--primary)' },
+      { ward: 'Ward 4 – West', registered: '900', voted: '563', turnout: '62.6%', leading: 'Alice Johnson (55%)', color: 'var(--primary)' },
+      { ward: 'Ward 5 – Central', registered: '800', voted: '496', turnout: '62.0%', leading: 'Bob Martinez (38%)', color: 'var(--accent)' }
+    ]
+  },
+
+  // 3: Student Union President Vote
+  3: {
+    id: 3,
+    title: 'Student Union President Vote',
+    org: 'National University',
+    type: 'Single Choice',
+    status: 'Live',
+    period: 'Jun 10 – Jun 15, 2025',
+    endDate: '2025-06-15T23:59:59',
+    registered: 2100,
+    votesCast: 1008,
+    turnout: 48.0,
+    candidates: [
+      { name: 'Rohan Sharma', initials: 'RS', party: 'Students Unity Front', votes: 484, pct: 48.0, color: '#6366f1', avatarGrad: '#6366f1,#818cf8' },
+      { name: 'Priya Patel', initials: 'PP', party: 'Campus Voice Alliance', votes: 322, pct: 32.0, color: '#06b6d4', avatarGrad: '#06b6d4,#22d3ee' },
+      { name: 'Arjun Nair', initials: 'AN', party: 'Independent Students Union', votes: 202, pct: 20.0, color: '#10b981', avatarGrad: '#10b981,#34d399' }
+    ],
+    wards: [
+      { ward: 'Faculty of Engineering', registered: '650', voted: '358', turnout: '55.0%', leading: 'Rohan Sharma (52%)', color: 'var(--primary)' },
+      { ward: 'Faculty of Arts & Science', registered: '550', voted: '270', turnout: '49.1%', leading: 'Priya Patel (44%)', color: 'var(--accent)' },
+      { ward: 'Faculty of Medicine', registered: '480', voted: '216', turnout: '45.0%', leading: 'Rohan Sharma (47%)', color: 'var(--primary)' },
+      { ward: 'Faculty of Law & Business', registered: '420', voted: '164', turnout: '39.0%', leading: 'Arjun Nair (38%)', color: 'var(--success)' }
+    ]
+  },
+
+  // 4: Board of Directors Election
+  4: {
+    id: 4,
+    title: 'Board of Directors Election',
+    org: 'TechCorp Ltd.',
+    type: 'Multi Choice',
+    status: 'Live',
+    period: 'Jun 5 – Jun 20, 2025',
+    endDate: '2025-06-20T23:59:59',
+    registered: 340,
+    votesCast: 279,
+    turnout: 82.1,
+    candidates: [
+      { name: 'Vikram Malhotra', initials: 'VM', party: 'Shareholders Bloc', votes: 128, pct: 45.9, color: '#8b5cf6', avatarGrad: '#8b5cf6,#a78bfa' },
+      { name: 'Sneha Reddy', initials: 'SR', party: 'Executive Nominations', votes: 98, pct: 35.1, color: '#06b6d4', avatarGrad: '#06b6d4,#22d3ee' },
+      { name: 'David Chen', initials: 'DC', party: 'Independent Tech Group', votes: 53, pct: 19.0, color: '#f59e0b', avatarGrad: '#f59e0b,#fbbf24' }
+    ],
+    wards: [
+      { ward: 'Class A Equity Shareholders', registered: '120', voted: '108', turnout: '90.0%', leading: 'Vikram Malhotra (52%)', color: 'var(--primary)' },
+      { ward: 'Class B Institutional Investors', registered: '140', voted: '119', turnout: '85.0%', leading: 'Sneha Reddy (44%)', color: 'var(--accent)' },
+      { ward: 'Employee Share Trust', registered: '80', voted: '52', turnout: '65.0%', leading: 'David Chen (42%)', color: 'var(--warning)' }
+    ]
+  },
+
+  // 5: Regional Governor Election
+  5: {
+    id: 5,
+    title: 'Regional Governor Election',
+    org: 'Northern Province',
+    type: 'Ranked Choice',
+    status: 'Upcoming',
+    period: 'Jul 1 – Jul 31, 2025',
+    endDate: '2025-07-31T23:59:59',
+    registered: 18500,
+    votesCast: 0,
+    turnout: 0,
+    candidates: [
+      { name: 'David Rivera', initials: 'DR', party: 'Green Future Party', votes: 0, pct: 42.0, color: '#10b981', avatarGrad: '#10b981,#34d399' },
+      { name: 'Sophia Patel', initials: 'SP', party: 'Democratic Reform Party', votes: 0, pct: 38.0, color: '#8b5cf6', avatarGrad: '#8b5cf6,#a78bfa' },
+      { name: 'Marcus Vance', initials: 'MV', party: 'Conservative Union', votes: 0, pct: 20.0, color: '#64748b', avatarGrad: '#64748b,#94a3b8' }
+    ],
+    wards: [
+      { ward: 'District 1 – Highlands', registered: '5,200', voted: '0', turnout: 'Upcoming', leading: 'David Rivera (Projected)', color: 'var(--success)' },
+      { ward: 'District 2 – Valley', registered: '4,800', voted: '0', turnout: 'Upcoming', leading: 'Sophia Patel (Projected)', color: 'var(--primary)' },
+      { ward: 'District 3 – Coastal', registered: '4,500', voted: '0', turnout: 'Upcoming', leading: 'David Rivera (Projected)', color: 'var(--success)' },
+      { ward: 'District 4 – Capital', registered: '4,000', voted: '0', turnout: 'Upcoming', leading: 'Sophia Patel (Projected)', color: 'var(--primary)' }
+    ]
+  },
+
+  // 6: Community Poll – Park Renovation
+  6: {
+    id: 6,
+    title: 'Community Poll – Park Renovation',
+    org: 'Greenwood District',
+    type: 'Single Choice',
+    status: 'Closed',
+    period: 'May 1 – May 15, 2025',
+    endDate: '2025-05-15T23:59:59',
+    registered: 890,
+    votesCast: 837,
+    turnout: 94.0,
+    candidates: [
+      { name: 'Option A: Eco-Friendly Gardens & Lake', initials: 'OA', party: 'Greenwood Green Project', votes: 569, pct: 68.0, color: '#10b981', avatarGrad: '#10b981,#059669' },
+      { name: 'Option B: Sports Complex & Gym', initials: 'OB', party: 'Youth Recreation Initiative', votes: 268, pct: 32.0, color: '#06b6d4', avatarGrad: '#06b6d4,#22d3ee' }
+    ],
+    wards: [
+      { ward: 'Zone 1 – East Residential', registered: '290', voted: '276', turnout: '95.2%', leading: 'Option A (72%)', color: 'var(--success)' },
+      { ward: 'Zone 2 – West Residential', registered: '320', voted: '302', turnout: '94.4%', leading: 'Option A (69%)', color: 'var(--success)' },
+      { ward: 'Zone 3 – Downtown Market', registered: '280', voted: '259', turnout: '92.5%', leading: 'Option B (54%)', color: 'var(--accent)' }
+    ]
+  }
+};
+
+var currentElection = RESULTS_DATABASE[1];
+var countdownTimer = null;
+
+function loadElectionsList() {
+  var list = [];
+  try {
+    var stored = localStorage.getItem(ELECTIONS_KEY);
+    if (stored) {
+      list = JSON.parse(stored);
+    }
+  } catch(e) {}
+
+  if (!list.length) {
+    list = Object.values(RESULTS_DATABASE);
+  }
+  return list;
+}
+
+function initElectionSelect() {
+  var select = document.getElementById('electionResultsSelect');
+  var electionsList = loadElectionsList();
+  select.innerHTML = '';
+
+  electionsList.forEach(function(e) {
+    var opt = document.createElement('option');
+    opt.value = e.id;
+    opt.textContent = e.title + ' (' + e.status + ')';
+    select.appendChild(opt);
+  });
+
+  // Check URL query param ?id=X or ?election=X
+  var params = new URLSearchParams(window.location.search);
+  var qId = params.get('id') || params.get('election');
+
+  if (qId) {
+    var numericId = parseInt(qId);
+    if (!isNaN(numericId) && select.querySelector('option[value="' + numericId + '"]')) {
+      select.value = numericId;
+    } else {
+      // Find by title substring
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].textContent.toLowerCase().includes(String(qId).toLowerCase())) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+  }
+
+  var curId = parseInt(select.value) || 1;
+  renderElectionResults(curId);
+
+  if (window.VoteAPI) {
+    window.VoteAPI.getResults(curId).then(function(liveElec) {
+      if (liveElec && liveElec.candidates && liveElec.candidates.length) {
+        RESULTS_DATABASE[curId] = Object.assign({}, RESULTS_DATABASE[curId] || {}, liveElec);
+        renderElectionResults(curId);
+      }
+    });
+  }
+}
+
+function onElectionSelectChange() {
+  var selectedId = parseInt(document.getElementById('electionResultsSelect').value) || 1;
+  // Update URL without full refresh for clean bookmarking
+  if (history.pushState) {
+    var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?id=' + selectedId;
+    window.history.pushState({path:newurl},'',newurl);
+  }
+  renderElectionResults(selectedId);
+}
+window.onElectionSelectChange = onElectionSelectChange;
+
+function renderElectionResults(electionId) {
+  var data = RESULTS_DATABASE[electionId];
+  if (!data) {
+    // Fallback: check localStorage for custom created elections
+    var customList = loadElectionsList();
+    var found = customList.find(function(c) { return c.id === electionId; });
+    if (found) {
+      var turnoutNum = parseFloat(found.turnout) || 0;
+      var registeredNum = parseInt(found.registered) || 1000;
+      var votesNum = Math.round(registeredNum * (turnoutNum / 100));
+      data = {
+        id: found.id,
+        title: found.title,
+        org: found.org,
+        type: found.type,
+        status: found.status,
+        period: found.period || 'May 1 – May 30, 2026',
+        endDate: found.endDate ? found.endDate + 'T23:59:59' : '2026-05-30T23:59:59',
+        registered: registeredNum,
+        votesCast: votesNum,
+        turnout: turnoutNum,
+        candidates: [
+          { name: 'Leading Nominee', initials: 'LN', party: 'Nominated Front', votes: Math.round(votesNum * 0.58), pct: 58.0, color: '#6366f1', avatarGrad: '#6366f1,#818cf8' },
+          { name: 'Runner Up Candidate', initials: 'RC', party: 'Democratic Coalition', votes: Math.round(votesNum * 0.42), pct: 42.0, color: '#06b6d4', avatarGrad: '#06b6d4,#22d3ee' }
+        ],
+        wards: [
+          { ward: 'Constituency Section 1', registered: String(Math.round(registeredNum * 0.5)), voted: String(Math.round(votesNum * 0.52)), turnout: turnoutNum + '%', leading: 'Leading Nominee (58%)', color: 'var(--primary)' },
+          { ward: 'Constituency Section 2', registered: String(Math.round(registeredNum * 0.5)), voted: String(Math.round(votesNum * 0.48)), turnout: turnoutNum + '%', leading: 'Leading Nominee (54%)', color: 'var(--primary)' }
+        ]
+      };
+    } else {
+      data = RESULTS_DATABASE[1];
+    }
+  }
+
+  // Sync candidate names and photos from localStorage if available
+  try {
+    var storedCands = localStorage.getItem('vm_candidates_db_v1');
+    if (storedCands) {
+      var parsedCands = JSON.parse(storedCands);
+      var matchingCands = parsedCands.filter(function(cand) {
+        return cand.election && (cand.election.toLowerCase().includes(data.title.toLowerCase()) || data.title.toLowerCase().includes(cand.election.toLowerCase()));
+      });
+      if (matchingCands.length > 0) {
+        var totalVotes = data.votesCast || 1000;
+        data.candidates = matchingCands.map(function(mc, idx) {
+          var share = parseFloat(mc.voteShare) || (idx === 0 ? 54 : (idx === 1 ? 38 : 8));
+          var candVotes = Math.round(totalVotes * (share / 100));
+          return {
+            name: mc.name,
+            initials: mc.initials || 'CD',
+            party: mc.party,
+            photo: mc.photo || '',
+            votes: candVotes,
+            pct: share,
+            color: mc.color ? mc.color.split(',')[0] : '#6366f1',
+            avatarGrad: mc.color || '#6366f1,#818cf8'
+          };
+        });
+        data.candidates.sort(function(a, b) { return b.pct - a.pct; });
+      }
+    }
+  } catch(e) {}
+
+  currentElection = data;
+
+  // Header
+  document.getElementById('resTitle').textContent = data.title;
+  document.getElementById('resSubtitle').innerHTML = escapeHtml(data.org) + ' &bull; ' + escapeHtml(data.type) + ' &bull; ' + escapeHtml(data.period);
+
+  var badgeEl = document.getElementById('resBadge');
+  if (data.status === 'Upcoming') {
+    badgeEl.className = 'badge badge-upcoming';
+    badgeEl.textContent = '● UPCOMING POLL';
+  } else if (data.status === 'Closed') {
+    badgeEl.className = 'badge badge-closed';
+    badgeEl.textContent = '● FINAL RESULTS (CONCLUDED)';
+  } else {
+    badgeEl.className = 'badge badge-live';
+    badgeEl.textContent = '● LIVE RESULTS';
+  }
+
+  // Summary KPI Cards
+  document.getElementById('statRegistered').textContent = Number(data.registered).toLocaleString();
+  document.getElementById('statVotesCast').textContent = Number(data.votesCast).toLocaleString();
+  document.getElementById('statTurnout').textContent = (data.turnout || 0) + '%';
+  document.getElementById('statStatusMsg').textContent = data.status === 'Live' ? 'Active Poll' : data.status;
+  document.getElementById('statStatusSub').textContent = data.status === 'Live' ? 'Balloting in Progress' : (data.status === 'Closed' ? 'Polls Closed' : 'Scheduled');
+
+  // Winner / Leader Banner
+  var leader = data.candidates && data.candidates.length ? data.candidates[0] : null;
+  if (leader) {
+    document.getElementById('winnerBanner').style.display = 'flex';
+    if (leader.photo) {
+      document.getElementById('winAvatar').innerHTML = '<img src="' + leader.photo + '" alt="' + escapeHtml(leader.name) + '" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%" />';
+      document.getElementById('winAvatar').style.width = '76px';
+      document.getElementById('winAvatar').style.height = '76px';
+    } else {
+      document.getElementById('winAvatar').textContent = leader.initials;
+      document.getElementById('winAvatar').style.background = 'linear-gradient(135deg,' + (leader.avatarGrad || leader.color) + ')';
+      document.getElementById('winAvatar').style.width = '76px';
+      document.getElementById('winAvatar').style.height = '76px';
+      document.getElementById('winAvatar').style.fontSize = '1.6rem';
+    }
+    document.getElementById('winBadgeTitle').innerHTML = (data.status === 'Closed' ? '<i class="fa-solid fa-trophy"></i> Election Winner' : '<i class="fa-solid fa-crown"></i> Current Leader');
+    document.getElementById('winName').textContent = leader.name;
+    document.getElementById('winParty').textContent = leader.party;
+    document.getElementById('winPct').textContent = (leader.pct || 0) + '%';
+    document.getElementById('winVotes').textContent = data.status === 'Upcoming' ? 'Projected Share' : Number(leader.votes).toLocaleString() + ' votes';
+  }
+
+  // Table
+  var tbody = document.getElementById('resultsTbody');
+  var tableHtml = '';
+  data.candidates.forEach(function(c, idx) {
+    var rankNum = idx + 1;
+    var rankBadge = rankNum === 1
+      ? '<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">1</div>'
+      : (rankNum === 2
+        ? '<div style="width:30px;height:30px;border-radius:50%;background:#94a3b8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">2</div>'
+        : '<div style="width:30px;height:30px;border-radius:50%;background:#cbd5e1;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">' + rankNum + '</div>');
+
+    var avatarSpan = c.photo
+      ? '<span style="width:42px;height:42px;border-radius:50%;overflow:hidden;display:inline-flex;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.1)"><img src="' + c.photo + '" alt="' + escapeHtml(c.name) + '" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%" /></span>'
+      : '<span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,' + (c.avatarGrad || c.color) + ');color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.1)">' + c.initials + '</span>';
+
+    tableHtml += '<tr>'
+      + '<td>' + rankBadge + '</td>'
+      + '<td><div style="font-weight:600;display:flex;align-items:center;gap:10px">' + avatarSpan + '<span>' + escapeHtml(c.name) + '</span></div></td>'
+      + '<td style="font-size:.82rem;color:var(--gray)">' + escapeHtml(c.party) + '</td>'
+      + '<td style="font-weight:700;font-size:1rem">' + (data.status === 'Upcoming' ? '—' : Number(c.votes).toLocaleString()) + '</td>'
+      + '<td><span style="font-weight:700;color:' + c.color + '">' + c.pct + '%</span></td>'
+      + '<td style="width:160px"><div class="progress-bar"><div class="progress-fill" style="width:' + c.pct + '%;background:' + c.color + '"></div></div></td>'
+      + '</tr>';
+  });
+  tbody.innerHTML = tableHtml;
+
+  // Donut Chart & Legend
+  renderDonutChart(data.candidates);
+
+  // Turnout Gauge
+  document.getElementById('sideTurnoutPct').textContent = (data.turnout || 0) + '%';
+  document.getElementById('sideTurnoutSub').textContent = Number(data.votesCast).toLocaleString() + ' of ' + Number(data.registered).toLocaleString() + ' voted';
+  document.getElementById('sideTurnoutFill').style.width = (data.turnout || 0) + '%';
+  document.getElementById('sideTurnoutTag').textContent = (data.turnout || 0) + '%';
+
+  // Countdown timer
+  startCountdown(data.endDate, data.status);
+
+  // Ward Breakdown
+  var wardTbody = document.getElementById('wardTbody');
+  var wardHtml = '';
+  if (data.wards && data.wards.length) {
+    data.wards.forEach(function(w) {
+      var barWidth = w.turnout.includes('%') ? w.turnout : '0%';
+      wardHtml += '<tr>'
+        + '<td style="font-weight:600">' + escapeHtml(w.ward) + '</td>'
+        + '<td>' + w.registered + '</td>'
+        + '<td>' + w.voted + '</td>'
+        + '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:' + barWidth + '"></div></div><span style="font-size:.8rem">' + w.turnout + '</span></div></td>'
+        + '<td><span style="color:' + w.color + ';font-weight:600">' + escapeHtml(w.leading) + '</span></td>'
+        + '</tr>';
+    });
+  } else {
+    wardHtml = '<tr><td colspan="5" style="text-align:center;color:var(--gray)">Consolidated constituency metrics</td></tr>';
+  }
+  wardTbody.innerHTML = wardHtml;
+}
+
+function renderDonutChart(candidates) {
+  var canvas = document.getElementById('resultsDonutCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var cx = canvas.width / 2, cy = canvas.height / 2, r = 80, ir = 55;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  var total = candidates.reduce(function(acc, c) { return acc + (c.pct || 0); }, 0);
+  if (total === 0) total = 100;
+
+  var start = -Math.PI / 2;
+  candidates.forEach(function(c) {
+    var angle = (c.pct / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, start + angle);
+    ctx.closePath();
+    ctx.fillStyle = c.color;
+    ctx.fill();
+    start += angle;
+  });
+
+  // Inner cutout
+  ctx.beginPath();
+  ctx.arc(cx, cy, ir, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 15px Poppins, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('100%', cx, cy - 8);
+
+  ctx.font = '10px Inter, sans-serif';
+  ctx.fillStyle = '#64748b';
+  ctx.fillText('Vote Share', cx, cy + 10);
+
+  // Legend
+  var legend = document.getElementById('chartLegend');
+  var legHtml = '';
+  candidates.forEach(function(c) {
+    legHtml += '<div style="display:flex;align-items:center;justify-content:space-between;font-size:.82rem">'
+      + '<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + c.color + ';margin-right:6px"></span>' + escapeHtml(c.name) + '</span>'
+      + '<strong>' + c.pct + '%</strong>'
+      + '</div>';
+  });
+  legend.innerHTML = legHtml;
+}
+
+function startCountdown(endDateStr, status) {
+  if (countdownTimer) clearInterval(countdownTimer);
+
+  var el = document.getElementById('countdown');
+  var sub = document.getElementById('countdownSub');
+
+  if (status === 'Closed') {
+    el.textContent = 'Polls Closed';
+    sub.textContent = 'Final tabulated certified results';
+    return;
+  }
+  if (status === 'Upcoming') {
+    el.textContent = 'Upcoming Poll';
+    sub.textContent = 'Voting starts soon';
+    return;
+  }
+
+  function update() {
+    var end = new Date(endDateStr || '2026-05-30T23:59:59');
+    var now = new Date();
+    var diff = Math.max(0, end - now) / 1000;
+    var d = Math.floor(diff / 86400); diff %= 86400;
+    var h = Math.floor(diff / 3600); diff %= 3600;
+    var m = Math.floor(diff / 60);
+    var s = Math.floor(diff % 60);
+
+    el.textContent = d + 'd ' + String(h).padStart(2,'0') + 'h ' + String(m).padStart(2,'0') + 'm ' + String(s).padStart(2,'0') + 's';
+    sub.textContent = 'Until balloting concludes on ' + (currentElection.period ? currentElection.period.split('–')[1] || 'close' : 'close');
+  }
+
+  update();
+  countdownTimer = setInterval(update, 1000);
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function exportResultsCSV() {
+  var curElec = (typeof currentElection !== 'undefined' && currentElection) ? currentElection : RESULTS_DATABASE[1];
+  if (!curElec || !curElec.candidates) {
+    showToast('warning', 'No Results', 'No results available to export.');
+    return;
+  }
+
+  var headers = [
+    'Election Title',
+    'Constituency / Organization',
+    'Election Status',
+    'Candidate Name',
+    'Party & Symbol',
+    'Votes Count',
+    'Vote Percentage (%)',
+    'Total Registered Voters',
+    'Total Votes Cast',
+    'Turnout (%)'
+  ];
+
+  var rows = curElec.candidates.map(function(c) {
+    return [
+      curElec.title,
+      curElec.org,
+      curElec.status,
+      c.name,
+      c.party,
+      c.votes,
+      c.pct + '%',
+      curElec.registered,
+      curElec.votesCast,
+      curElec.turnout + '%'
+    ];
+  });
+
+  var filename = 'election_results_' + (curElec.title || 'results').replace(/[^a-zA-Z0-9]/g, '_').toLowerCase() + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+  downloadCSVFile(headers, rows, filename);
+}
+window.exportResultsCSV = exportResultsCSV;
+
+document.addEventListener('DOMContentLoaded', function() {
+  initElectionSelect();
+  if (window.AuthManager) {
+    window.AuthManager.updateNavAuth();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidates – VoteManager Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+    .candidate-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .candidate-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(99,102,241,.16);
+      border-color: rgba(99,102,241,.3);
+    }
+    .candidate-cover {
+      height: 95px !important;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .candidate-body {
+      padding: 0 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    /* Centered Big HD Avatar */
+    .candidate-avatar {
+      width: 108px !important;
+      height: 108px !important;
+      border-radius: 50% !important;
+      border: 4px solid #ffffff !important;
+      margin: -54px auto 14px auto !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: #ffffff !important;
+      font-size: 2.2rem !important;
+      font-weight: 800 !important;
+      overflow: hidden !important;
+      box-shadow: 0 8px 24px rgba(0,0,0,.16) !important;
+      background: #f8fafc;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .candidate-avatar img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: 50% 18% !important;
+      display: block !important;
+    }
+    .candidate-name {
+      font-size: 1.15rem !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      text-align: center !important;
+      margin-bottom: 4px !important;
+      line-height: 1.35 !important;
+    }
+    .candidate-party {
+      font-size: 0.86rem !important;
+      font-weight: 600 !important;
+      color: var(--primary) !important;
+      text-align: center !important;
+      margin-bottom: 14px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+    }
+    .candidate-meta-box {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--gray);
+    }
+    .manifesto-box {
+      font-size: 0.8rem;
+      color: #475569;
+      line-height: 1.55;
+      background: #fcfcfd;
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 18px;
+      min-height: 52px;
+    }
+    /* Photo Upload Box */
+    .photo-upload-container {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 2px dashed rgba(99,102,241,.35);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .photo-preview-box {
+      width: 96px !important;
+      height: 96px !important;
+      border-radius: 50% !important;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 16px rgba(99,102,241,.25);
+      color: var(--primary);
+      font-size: 2.2rem;
+    }
+    .photo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+    /* Profile Popup Avatar */
+    .profile-avatar-box {
+      width: 130px !important;
+      height: 130px !important;
+      border-radius: 50% !important;
+      margin: 0 auto 16px !important;
+      overflow: hidden !important;
+      border: 4px solid #ffffff !important;
+      box-shadow: 0 8px 28px rgba(0,0,0,.18) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #fff;
+      background: #f8fafc;
+    }
+    .profile-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+    .badge-district {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary-dark);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-thokuthi {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: block;
+      margin-top: 2px;
+    }
+    .party-symbol-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="elections.html" class="nav-link">Elections</a></li>
+      <li><a href="voters.html" class="nav-link">Voter List</a></li>
+      <li><a href="candidates.html" class="nav-link active">Candidates</a></li>
+      <li><a href="results.html" class="nav-link">Results</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i><span>Candidates</span></div>
+    <h1><i class="fa-solid fa-id-card-clip" style="color:var(--primary-light)"></i> District &amp; Thokuthi Candidate Registry</h1>
+    <p>Candidates with HD Photo Profiles, Party Symbols, Assembly Constituencies &amp; Manifestos</p>
+  </div>
+</div>
+
+<section style="padding:40px 0 80px;background:var(--bg)">
+  <div class="container">
+    <!-- Filters Bar with District & Thokuthi Filter -->
+    <div class="filters-bar" style="flex-wrap:wrap">
+      <div class="search-box" style="flex:1;min-width:240px">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="form-control" id="candidateSearch" placeholder="Search candidate, party, district, thokuthi, symbol..." />
+      </div>
+      
+      <!-- District Filter -->
+      <select class="form-control form-select" id="candidateDistrictFilter" style="width:auto;min-width:170px;font-weight:600" onchange="onCandidateDistrictFilterChange()">
+        <option value="">All Districts (அனைத்து மாவட்டங்கள்)</option>
+        <option value="Villupuram">Villupuram (விழுப்புரம்)</option>
+        <option value="Kallakurichi">Kallakurichi (கள்ளக்குறிச்சி)</option>
+        <option value="Chennai">Chennai (சென்னை)</option>
+        <option value="Coimbatore">Coimbatore (கோயம்புத்தூர்)</option>
+        <option value="Madurai">Madurai (மதுரை)</option>
+        <option value="Salem">Salem (சேலம்)</option>
+        <option value="Tiruchirappalli">Tiruchirappalli (திருச்சிராப்பள்ளி)</option>
+        <option value="Tirunelveli">Tirunelveli (திருநெல்வேலி)</option>
+        <option value="Kanchipuram & Chengalpattu">Kanchipuram &amp; Chengalpattu</option>
+      </select>
+
+      <!-- Thokuthi Filter -->
+      <select class="form-control form-select" id="candidateThokuthiFilter" style="width:auto;min-width:200px;font-weight:600" onchange="applyCandidateFilters()">
+        <option value="">All Thokuthigal (தொகுதிகள்)</option>
+      </select>
+
+      <select class="form-control form-select" id="candidateElectionFilter" style="width:auto" onchange="applyCandidateFilters()">
+        <option value="">All Elections</option>
+        <option value="State Legislative Assembly (MLA) Election 2026">State Legislative Assembly (MLA) Election 2026</option>
+        <option value="Municipal Council 2025">Municipal Council 2025</option>
+        <option value="Student Union Vote">Student Union Vote</option>
+        <option value="Board of Directors">Board of Directors</option>
+        <option value="Regional Governor Election">Regional Governor Election</option>
+      </select>
+
+      <button class="btn btn-outline" onclick="exportCandidatesCSV()"><i class="fa-solid fa-file-excel" style="color:#10b981"></i> Export CSV</button>
+      <button class="btn btn-primary" onclick="openAddCandidateModal()"><i class="fa-solid fa-user-plus"></i> Add Candidate</button>
+    </div>
+
+    <!-- Candidate Cards Grid -->
+    <div class="candidates-grid" id="candidatesGrid"></div>
+  </div>
+</section>
+
+<!-- Add / Edit Candidate Modal -->
+<div class="modal-overlay" id="addCandidateModal">
+  <div class="modal" style="max-width: 640px;">
+    <div class="modal-header">
+      <span class="modal-title" id="candidateModalTitle"><i class="fa-solid fa-id-card-clip"></i> Add / Edit Candidate with Photo</span>
+      <button class="modal-close" onclick="closeModal('addCandidateModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      
+      <!-- Photo Upload Box with Picture Preview -->
+      <div class="photo-upload-container">
+        <div class="photo-preview-box" id="candPhotoPreview">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div style="flex:1">
+          <label class="form-label" style="font-weight:700;margin-bottom:4px">Candidate Picture / Photo *</label>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label class="btn btn-sm btn-primary" style="cursor:pointer">
+              <i class="fa-solid fa-upload"></i> Upload Picture
+              <input type="file" id="cand_photo_file" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)" />
+            </label>
+            <button type="button" class="btn btn-sm btn-outline" style="color:var(--danger);border-color:var(--border)" onclick="removeCandidatePhoto()"><i class="fa-solid fa-trash"></i> Remove</button>
+          </div>
+          <div style="font-size:.75rem;color:var(--gray);margin-top:6px">Upload official portrait photo from device, or enter image link below</div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:14px">
+        <label class="form-label" style="font-size:.8rem;color:var(--gray)">Photo URL (Optional)</label>
+        <input type="url" id="cand_photo_url" class="form-control" placeholder="https://example.com/candidate-photo.jpg" oninput="handlePhotoUrlInput()" />
+      </div>
+
+      <!-- District & Thokuthi (Constituency) Selectors -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">District (மாவட்டம்) *</label>
+          <select id="cand_district" class="form-control form-select" onchange="onModalCandDistrictChange()">
+            <option value="Villupuram">Villupuram (விழுப்புரம்)</option>
+            <option value="Kallakurichi">Kallakurichi (கள்ளக்குறிச்சி)</option>
+            <option value="Chennai">Chennai (சென்னை)</option>
+            <option value="Coimbatore">Coimbatore (கோயம்புத்தூர்)</option>
+            <option value="Madurai">Madurai (மதுரை)</option>
+            <option value="Salem">Salem (சேலம்)</option>
+            <option value="Tiruchirappalli">Tiruchirappalli (திருச்சிராப்பள்ளி)</option>
+            <option value="Tirunelveli">Tirunelveli (திருநெல்வேலி)</option>
+            <option value="Kanchipuram & Chengalpattu">Kanchipuram &amp; Chengalpattu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Thokuthi / Constituency (தொகுதி) *</label>
+          <select id="cand_thokuthi" class="form-control form-select"></select>
+        </div>
+      </div>
+
+      <!-- Candidate Name & Party -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Candidate Full Name *</label>
+          <input type="text" id="cand_name" class="form-control" placeholder="e.g. R. Lakshmanan (MLA Candidate)" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Party Affiliation *</label>
+          <input type="text" id="cand_party" class="form-control" placeholder="e.g. DMK / Secular Progressive Alliance" required />
+        </div>
+      </div>
+
+      <!-- Party Symbol & Polling Booth / Ward -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Election Symbol (சின்னம்) *</label>
+          <select id="cand_symbol" class="form-control form-select">
+            <option value="☀️ Rising Sun (உதயசூரியன்)">☀️ Rising Sun (உதயசூரியன்)</option>
+            <option value="🌿 Two Leaves (இரட்டை இலை)">🌿 Two Leaves (இரட்டை இலை)</option>
+            <option value="🥭 Mango (மாம்பழம்)">🥭 Mango (மாம்பழம்)</option>
+            <option value="🚩 Murasu / Flag (முரசு)">🚩 Murasu / Flag (முரசு)</option>
+            <option value="🔦 Torch Light (டார்ச் லைட்)">🔦 Torch Light (டார்ச் லைட்)</option>
+            <option value="📷 Camera (கேமரா)">📷 Camera (கேமரா)</option>
+            <option value="🌾 Sugar Cane / Farmer (விவசாயி)">🌾 Farmer / Ganna (விவசாயி)</option>
+            <option value="⭐ Star / Independent (சுயேட்சை)">⭐ Star / Independent (சுயேட்சை)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ward / Polling Booth</label>
+          <input type="text" id="cand_ward" class="form-control" placeholder="e.g. Ward 1 (Booth #101)" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Election *</label>
+          <select id="cand_election" class="form-control form-select">
+            <option value="State Legislative Assembly (MLA) Election 2026">State Legislative Assembly (MLA) Election 2026</option>
+            <option value="Municipal Council 2025">Municipal Council 2025</option>
+            <option value="Student Union Vote">Student Union Vote</option>
+            <option value="Board of Directors">Board of Directors</option>
+            <option value="Regional Governor Election">Regional Governor Election</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Occupation / Title</label>
+          <input type="text" id="cand_occupation" class="form-control" placeholder="e.g. Public Representative, Advocate" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Election Manifesto / Slogan</label>
+        <textarea id="cand_manifesto" class="form-control" rows="2" placeholder="Key promises, infrastructure vision, slogan..."></textarea>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addCandidateModal')">Cancel</button>
+      <button class="btn btn-primary" id="saveCandidateBtn" onclick="saveCandidateHandler()"><i class="fa-solid fa-check"></i> Save Candidate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Candidate Detail Modal -->
+<div class="modal-overlay" id="candidateDetailModal">
+  <div class="modal" style="max-width: 580px;">
+    <div class="modal-header">
+      <span class="modal-title"><i class="fa-solid fa-user-tie"></i> Candidate Official Profile</span>
+      <button class="modal-close" onclick="closeModal('candidateDetailModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:20px">
+        <div id="prof_avatar" class="profile-avatar-box">KS</div>
+        <h3 id="prof_name" style="font-size:1.35rem;margin-bottom:4px">Candidate Name</h3>
+        <div id="prof_party" style="color:var(--gray);font-size:.92rem;margin-top:4px"><i class="fa-solid fa-flag" style="color:var(--primary)"></i> Party Name</div>
+        <div id="prof_symbol" style="margin-top:6px"></div>
+      </div>
+
+      <div style="background:var(--bg);padding:14px;border-radius:10px;margin-bottom:16px;border:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;color:var(--gray);font-weight:700;letter-spacing:.5px;margin-bottom:6px"><i class="fa-solid fa-location-dot"></i> Electoral Contest Constituency</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <span class="badge-district" id="prof_district">Villupuram</span>
+            <div class="badge-thokuthi" id="prof_thokuthi" style="font-size:.95rem">AC 074 - Villupuram</div>
+          </div>
+          <div style="text-align:right">
+            <span style="font-size:.78rem;color:var(--gray)">Booth / Ward:</span>
+            <div style="font-weight:700;font-size:.85rem;color:#0f172a" id="prof_ward">Ward 1 (Booth #101)</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.875rem;margin-bottom:16px">
+        <div><div style="color:var(--gray);margin-bottom:2px">Election</div><div id="prof_election" style="font-weight:600">State Legislative Assembly (MLA) Election 2026</div></div>
+        <div><div style="color:var(--gray);margin-bottom:2px">Occupation</div><div id="prof_occupation" style="font-weight:600">Public Leader</div></div>
+        <div><div style="color:var(--gray);margin-bottom:2px">Nomination Status</div><div style="color:var(--success);font-weight:700">● Verified &amp; Approved</div></div>
+        <div><div style="color:var(--gray);margin-bottom:2px">Vote Share</div><div id="prof_voteshare" style="font-weight:700;color:var(--primary)">50%</div></div>
+      </div>
+
+      <div style="padding:14px;background:var(--bg);border-radius:10px;border-left:3px solid var(--primary)">
+        <div style="font-size:.78rem;color:var(--gray);margin-bottom:6px;font-weight:700">CAMPAIGN MANIFESTO &amp; PRIORITIES</div>
+        <p id="prof_manifesto" style="font-size:.875rem;line-height:1.6;color:var(--dark);margin:0"></p>
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex;justify-content:space-between">
+      <button class="btn btn-outline" onclick="closeModal('candidateDetailModal')">Close</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-danger" id="prof_deleteBtn"><i class="fa-solid fa-trash"></i> Delete</button>
+        <button class="btn btn-primary" id="prof_editBtn"><i class="fa-solid fa-edit"></i> Edit Candidate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2025 VoteManager Pro. All rights reserved.</p></div></div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script>
+'use strict';
+
+function openModal(id) {
+  var m = document.getElementById(id);
+  if (m) m.classList.add('open');
+}
+function closeModal(id) {
+  var m = document.getElementById(id);
+  if (m) m.classList.remove('open');
+}
+window.openModal = openModal;
+window.closeModal = closeModal;
+
+var CANDIDATES_KEY = 'vm_candidates_db_v2';
+var editingCandidateId = null;
+var currentUploadedPhotoBase64 = '';
+
+// ── Tamil Nadu District & Assembly Constituencies (சட்டமன்ற தொகுதிகள்) ──
+var DISTRICT_THOKUTHI_MAP = {
+  'Villupuram': [
+    'AC 070 - Gingee (செஞ்சி)',
+    'AC 071 - Mailam (மயிலம்)',
+    'AC 072 - Tindivanam (SC) (திண்டிவனம்)',
+    'AC 073 - Vanur (SC) (வானூர்)',
+    'AC 074 - Villupuram (விழுப்புரம்)',
+    'AC 075 - Vikravandi (விக்கிரவாண்டி)',
+    'AC 076 - Tirukkoyilur (திருக்கோவிலூர்)'
+  ],
+  'Kallakurichi': [
+    'AC 077 - Ulundurpet (உளுந்தூர்பேட்டை)',
+    'AC 078 - Rishivandiyam (ரிஷிவந்தியம்)',
+    'AC 079 - Sankarapuram (சங்கராபுரம்)',
+    'AC 080 - Kallakurichi (SC) (கள்ளக்குறிச்சி)'
+  ],
+  'Chennai': [
+    'AC 011 - Dr. Radhakrishnan Nagar (R.K. Nagar)',
+    'AC 013 - Kolathur',
+    'AC 014 - Villivakkam',
+    'AC 018 - Harbour',
+    'AC 019 - Chepauk-Thiruvallikeni',
+    'AC 020 - Thousand Lights',
+    'AC 021 - Anna Nagar',
+    'AC 023 - Saidapet',
+    'AC 025 - Mylapore',
+    'AC 026 - Velachery'
+  ],
+  'Coimbatore': [
+    'AC 117 - Kavundampalayam',
+    'AC 118 - Coimbatore North',
+    'AC 120 - Coimbatore South',
+    'AC 121 - Singanallur',
+    'AC 122 - Sulur',
+    'AC 124 - Pollachi'
+  ],
+  'Madurai': [
+    'AC 188 - Melur',
+    'AC 189 - Madurai East',
+    'AC 191 - Madurai North',
+    'AC 192 - Madurai South',
+    'AC 193 - Madurai Central',
+    'AC 194 - Madurai West',
+    'AC 195 - Thiruparankundram'
+  ],
+  'Salem': [
+    'AC 084 - Omalur',
+    'AC 086 - Edappadi',
+    'AC 088 - Salem West',
+    'AC 089 - Salem North',
+    'AC 090 - Salem South',
+    'AC 091 - Veerapandi'
+  ],
+  'Tiruchirappalli': [
+    'AC 139 - Srirangam',
+    'AC 140 - Tiruchirappalli West',
+    'AC 141 - Tiruchirappalli East',
+    'AC 142 - Thiruverumbur',
+    'AC 143 - Lalgudi',
+    'AC 144 - Manachanallur'
+  ],
+  'Tirunelveli': [
+    'AC 224 - Tirunelveli',
+    'AC 225 - Palayamkottai',
+    'AC 226 - Nanguneri',
+    'AC 227 - Radhapuram',
+    'AC 228 - Ambasamudram'
+  ],
+  'Kanchipuram & Chengalpattu': [
+    'AC 031 - Kanchipuram',
+    'AC 032 - Sriperumbudur',
+    'AC 034 - Tambaram',
+    'AC 035 - Pallavaram',
+    'AC 036 - Chengalpattu',
+    'AC 037 - Thiruporur'
+  ]
+};
+
+var DEFAULT_CANDIDATES = [
+  // ── Villupuram District Candidates ──
+  {
+    id: 1,
+    name: 'R. Lakshmanan (MLA Candidate)',
+    initials: 'RL',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Villupuram',
+    thokuthi: 'AC 074 - Villupuram (விழுப்புரம்)',
+    ward: 'Ward 1 (Booth #101)',
+    color: '#ef4444,#dc2626',
+    photo: '',
+    occupation: 'Public Representative & Social Worker',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 48.5,
+    isUpcoming: false,
+    manifesto: 'Villupuram ring road expansion, government medical college specialty expansion, agricultural cold storage, and 24/7 drinking water supply.'
+  },
+  {
+    id: 2,
+    name: 'C. Ve. Shanmugam (MLA Candidate)',
+    initials: 'CS',
+    party: 'AIADMK / National Democratic Alliance',
+    symbol: '🌿 Two Leaves (இரட்டை இலை)',
+    district: 'Villupuram',
+    thokuthi: 'AC 074 - Villupuram (விழுப்புரம்)',
+    ward: 'Ward 3 (Booth #108)',
+    color: '#10b981,#059669',
+    photo: '',
+    occupation: 'Senior Advocate & Former Minister',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 44.2,
+    isUpcoming: false,
+    manifesto: 'Modern bus terminus, industrial SIPCOT growth for youth employment, farmer irrigation subsidy, and women self-help empowerment.'
+  },
+  {
+    id: 3,
+    name: 'Anniyur Siva (MLA Candidate)',
+    initials: 'AS',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Villupuram',
+    thokuthi: 'AC 075 - Vikravandi (விக்கிரவாண்டி)',
+    ward: 'Ward 2 (Booth #104)',
+    color: '#ef4444,#dc2626',
+    photo: '',
+    occupation: 'Agricultural Leader & Activist',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 52.1,
+    isUpcoming: false,
+    manifesto: 'Vikravandi agricultural market modernization, sugar cane farmer arrears settlement, and free bus transit for students.'
+  },
+
+  // ── Kallakurichi District Candidates ──
+  {
+    id: 4,
+    name: 'A. Senguttuvan (MLA Candidate)',
+    initials: 'AS',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Kallakurichi',
+    thokuthi: 'AC 080 - Kallakurichi (SC) (கள்ளக்குறிச்சி)',
+    ward: 'Ward 1 (Booth #102)',
+    color: '#ef4444,#dc2626',
+    photo: '',
+    occupation: 'Social Activist & Public Servant',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 49.0,
+    isUpcoming: false,
+    manifesto: 'Kallakurichi district administrative complex completion, Manimuktha river canal modernization, and skill polytechnic for youth.'
+  },
+  {
+    id: 5,
+    name: 'M. Kumaraguru (MLA Candidate)',
+    initials: 'MK',
+    party: 'AIADMK / National Democratic Alliance',
+    symbol: '🌿 Two Leaves (இரட்டை இலை)',
+    district: 'Kallakurichi',
+    thokuthi: 'AC 077 - Ulundurpet (உளுந்தூர்பேட்டை)',
+    ward: 'Ward 4 (Booth #112)',
+    color: '#10b981,#059669',
+    photo: '',
+    occupation: 'Agriculturist & Community Leader',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 46.5,
+    isUpcoming: false,
+    manifesto: 'Ulundurpet tollway connectivity, textile park development, 100% drip irrigation support, and modern government schools.'
+  },
+
+  // ── Chennai District Candidates ──
+  {
+    id: 6,
+    name: 'M.K. Stalin (MLA Candidate)',
+    initials: 'MS',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Chennai',
+    thokuthi: 'AC 013 - Kolathur',
+    ward: 'Ward 6 (Booth #120)',
+    color: '#ef4444,#dc2626',
+    photo: '',
+    occupation: 'Chief Minister & Party President',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 60.0,
+    isUpcoming: false,
+    manifesto: 'World-class infrastructure, high-tech industry hub, flood-free Chennai drainage network, and universal social welfare programs.'
+  },
+  {
+    id: 7,
+    name: 'Udhayanidhi Stalin (MLA Candidate)',
+    initials: 'US',
+    party: 'DMK / Secular Progressive Alliance',
+    symbol: '☀️ Rising Sun (உதயசூரியன்)',
+    district: 'Chennai',
+    thokuthi: 'AC 019 - Chepauk-Thiruvallikeni',
+    ward: 'Ward 2 (Booth #105)',
+    color: '#ef4444,#dc2626',
+    photo: '',
+    occupation: 'Youth Welfare Leader',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 58.0,
+    isUpcoming: false,
+    manifesto: 'Youth sports academies in every ward, digital education labs, coastal welfare schemes, and modern hospital facilities.'
+  },
+
+  // ── Salem & Coimbatore Candidates ──
+  {
+    id: 8,
+    name: 'Edappadi K. Palaniswami (MLA Candidate)',
+    initials: 'EP',
+    party: 'AIADMK / National Democratic Alliance',
+    symbol: '🌿 Two Leaves (இரட்டை இலை)',
+    district: 'Salem',
+    thokuthi: 'AC 086 - Edappadi',
+    ward: 'Ward 1 (Booth #101)',
+    color: '#10b981,#059669',
+    photo: '',
+    occupation: 'Former Chief Minister & Leader of Opposition',
+    election: 'State Legislative Assembly (MLA) Election 2026',
+    voteShare: 62.0,
+    isUpcoming: false,
+    manifesto: 'Edappadi mega water lift irrigation scheme, powerloom subsidy, rural road network, and free healthcare outreach.'
+  }
+];
+
+function loadCandidates() {
+  try {
+    var stored = localStorage.getItem(CANDIDATES_KEY);
+    if (!stored) return JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+    var parsed = JSON.parse(stored);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed;
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+  } catch(e) {
+    return JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+  }
+}
+
+function saveCandidates(list) {
+  localStorage.setItem(CANDIDATES_KEY, JSON.stringify(list));
+}
+
+var candidates = loadCandidates();
+var filteredCandidates = candidates.slice();
+
+// ── Dropdown Selectors & Thokuthi Population ──
+function populateCandidateThokuthiOptions(selectedDistrict, targetSelectId) {
+  var selectEl = document.getElementById(targetSelectId || 'candidateThokuthiFilter');
+  if (!selectEl) return;
+
+  var currentVal = selectEl.value;
+  selectEl.innerHTML = '<option value="">All Thokuthigal (அனைத்து தொகுதிகள்)</option>';
+
+  if (selectedDistrict && DISTRICT_THOKUTHI_MAP[selectedDistrict]) {
+    DISTRICT_THOKUTHI_MAP[selectedDistrict].forEach(function(t) {
+      var opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = t;
+      if (t === currentVal) opt.selected = true;
+      selectEl.appendChild(opt);
+    });
+  } else {
+    Object.keys(DISTRICT_THOKUTHI_MAP).forEach(function(d) {
+      var optgroup = document.createElement('optgroup');
+      optgroup.label = d;
+      DISTRICT_THOKUTHI_MAP[d].forEach(function(t) {
+        var opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        if (t === currentVal) opt.selected = true;
+        optgroup.appendChild(opt);
+      });
+      selectEl.appendChild(optgroup);
+    });
+  }
+}
+
+function onCandidateDistrictFilterChange() {
+  var dist = document.getElementById('candidateDistrictFilter').value;
+  populateCandidateThokuthiOptions(dist, 'candidateThokuthiFilter');
+  applyCandidateFilters();
+}
+window.onCandidateDistrictFilterChange = onCandidateDistrictFilterChange;
+
+function onModalCandDistrictChange() {
+  var dist = document.getElementById('cand_district').value;
+  var sel = document.getElementById('cand_thokuthi');
+  if (!sel) return;
+  sel.innerHTML = '';
+  var list = DISTRICT_THOKUTHI_MAP[dist] || [];
+  list.forEach(function(t) {
+    var opt = document.createElement('option');
+    opt.value = t;
+    opt.textContent = t;
+    sel.appendChild(opt);
+  });
+}
+window.onModalCandDistrictChange = onModalCandDistrictChange;
+
+// Photo Upload Handler (Local Device File -> Base64)
+function handlePhotoUpload(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+
+  if (file.size > 4 * 1024 * 1024) {
+    showToast('warning', 'File Too Large', 'Please select an image smaller than 4MB.');
+    return;
+  }
+
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    currentUploadedPhotoBase64 = e.target.result;
+    document.getElementById('cand_photo_url').value = '';
+    updateModalPhotoPreview(currentUploadedPhotoBase64);
+    showToast('success', 'Photo Selected', 'Candidate picture loaded for preview.');
+  };
+  reader.readAsDataURL(file);
+}
+window.handlePhotoUpload = handlePhotoUpload;
+
+function handlePhotoUrlInput() {
+  var url = document.getElementById('cand_photo_url').value.trim();
+  if (url) {
+    currentUploadedPhotoBase64 = url;
+    updateModalPhotoPreview(url);
+  } else {
+    updateModalPhotoPreview('');
+  }
+}
+window.handlePhotoUrlInput = handlePhotoUrlInput;
+
+function removeCandidatePhoto() {
+  currentUploadedPhotoBase64 = '';
+  document.getElementById('cand_photo_file').value = '';
+  document.getElementById('cand_photo_url').value = '';
+  updateModalPhotoPreview('');
+}
+window.removeCandidatePhoto = removeCandidatePhoto;
+
+function updateModalPhotoPreview(src) {
+  var box = document.getElementById('candPhotoPreview');
+  if (src) {
+    box.innerHTML = '<img src="' + src + '" alt="Candidate Photo" />';
+  } else {
+    box.innerHTML = '<i class="fa-solid fa-user"></i>';
+  }
+}
+
+function computeInitials(name) {
+  if (!name) return 'CD';
+  var parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderCandidateCards() {
+  var grid = document.getElementById('candidatesGrid');
+  var html = '';
+
+  if (filteredCandidates.length === 0) {
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: #fff; border-radius: 16px; border: 1.5px dashed var(--border);">'
+      + '<i class="fa-solid fa-user-slash" style="font-size: 2.8rem; color: var(--gray); margin-bottom: 12px; display: block"></i>'
+      + '<h3 style="margin-bottom: 6px">No Candidates Registered in this District / Thokuthi</h3>'
+      + '<p style="font-size: .88rem; color: var(--gray); margin-bottom: 18px">Click the button below to register a new candidate with photo for this constituency.</p>'
+      + '<button class="btn btn-primary" onclick="openAddCandidateModal()"><i class="fa-solid fa-user-plus"></i> Add Candidate to this Thokuthi</button>'
+      + '</div>';
+    return;
+  }
+
+  filteredCandidates.forEach(function(c) {
+    var shareDisplay = c.isUpcoming
+      ? '<span style="font-size:.85rem;font-weight:700;color:var(--accent)">Upcoming</span>'
+      : '<span style="font-size:.85rem;font-weight:700;color:var(--primary)">' + (c.voteShare || 0) + '%</span>';
+
+    var progressWidth = c.isUpcoming ? '0%' : (c.voteShare || 0) + '%';
+
+    var avatarContent = c.photo
+      ? '<img src="' + c.photo + '" alt="' + escapeHtml(c.name) + '" />'
+      : (c.initials || computeInitials(c.name));
+
+    var distBadge = '<span class="badge-district"><i class="fa-solid fa-location-dot"></i> ' + escapeHtml(c.district || 'Villupuram') + '</span>'
+      + '<span class="badge-thokuthi">' + escapeHtml(c.thokuthi || 'AC 074 - Villupuram') + '</span>';
+
+    var symbolBadge = c.symbol
+      ? '<div class="party-symbol-badge"><i class="fa-solid fa-stamp"></i> ' + escapeHtml(c.symbol) + '</div>'
+      : '';
+
+    html += '<div class="candidate-card">'
+      + '<div class="candidate-cover" style="background:linear-gradient(135deg,' + (c.color || '#6366f1,#818cf8') + ')"></div>'
+      + '<div class="candidate-body">'
+      + '<div class="candidate-avatar" style="background:linear-gradient(135deg,' + (c.color || '#6366f1,#818cf8') + ')">' + avatarContent + '</div>'
+      + '<div class="candidate-name">' + escapeHtml(c.name) + '</div>'
+      + '<div class="candidate-party"><i class="fa-solid fa-flag"></i> ' + escapeHtml(c.party) + '</div>'
+      + '<div style="text-align:center;margin-bottom:12px">' + distBadge + symbolBadge + '</div>'
+      + '<div class="candidate-meta-box">'
+      + '<span><i class="fa-solid fa-person-booth" style="color:var(--primary);margin-right:4px"></i> ' + escapeHtml(c.ward || 'Booth #101') + '</span>'
+      + '<span><i class="fa-solid fa-briefcase" style="color:var(--primary);margin-right:4px"></i> ' + escapeHtml(c.occupation || 'Candidate') + '</span>'
+      + '</div>'
+      + '<div style="margin-bottom:16px">'
+      + '<div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray);margin-bottom:6px"><span>Current Standing / Vote Share</span>' + shareDisplay + '</div>'
+      + '<div class="progress-bar"><div class="progress-fill" style="width:' + progressWidth + '"></div></div>'
+      + '</div>'
+      + '<div class="manifesto-box">"' + escapeHtml(c.manifesto || 'Committed to transparent and people-centric development for the constituency.') + '"</div>'
+      + '<div class="candidate-actions" style="margin-top:auto;display:flex;gap:8px">'
+      + '<button class="btn btn-sm btn-outline" onclick="openCandidateProfile(' + c.id + ')" style="flex:1"><i class="fa-solid fa-eye"></i> Profile</button>'
+      + '<button class="btn btn-sm btn-primary" onclick="openEditCandidateModal(' + c.id + ')" style="flex:1"><i class="fa-solid fa-edit"></i> Edit</button>'
+      + '</div>'
+      + '</div>'
+      + '</div>';
+  });
+
+  // Add Card trigger
+  html += '<div class="candidate-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed rgba(99,102,241,.4);background:transparent;cursor:pointer;min-height:360px;padding:30px" onclick="openAddCandidateModal()">'
+    + '<div style="width:64px;height:64px;border-radius:50%;background:rgba(99,102,241,.12);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:1.6rem;color:var(--primary)"><i class="fa-solid fa-user-plus"></i></div>'
+    + '<div style="font-weight:700;color:var(--dark);font-size:1.05rem">Add Candidate with Picture</div>'
+    + '<div style="font-size:.82rem;color:#94a3b8;margin-top:4px">Assign District &amp; Thokuthi</div>'
+    + '</div>';
+
+  grid.innerHTML = html;
+}
+
+function applyCandidateFilters() {
+  var q = (document.getElementById('candidateSearch').value || '').trim().toLowerCase();
+  var dist = document.getElementById('candidateDistrictFilter').value;
+  var thok = document.getElementById('candidateThokuthiFilter').value;
+  var elec = document.getElementById('candidateElectionFilter').value;
+
+  filteredCandidates = candidates.filter(function(c) {
+    var matchSearch = !q || (c.name && c.name.toLowerCase().indexOf(q) > -1) ||
+      (c.party && c.party.toLowerCase().indexOf(q) > -1) ||
+      (c.district && c.district.toLowerCase().indexOf(q) > -1) ||
+      (c.thokuthi && c.thokuthi.toLowerCase().indexOf(q) > -1) ||
+      (c.symbol && c.symbol.toLowerCase().indexOf(q) > -1) ||
+      (c.occupation && c.occupation.toLowerCase().indexOf(q) > -1);
+    
+    var matchDistrict = !dist || (c.district === dist);
+    var matchThokuthi = !thok || (c.thokuthi === thok);
+    var matchElection = !elec || (c.election && c.election.toLowerCase().includes(elec.toLowerCase()));
+    
+    return matchSearch && matchDistrict && matchThokuthi && matchElection;
+  });
+
+  renderCandidateCards();
+}
+window.applyCandidateFilters = applyCandidateFilters;
+
+document.getElementById('candidateSearch').addEventListener('input', applyCandidateFilters);
+
+function openAddCandidateModal() {
+  editingCandidateId = null;
+  currentUploadedPhotoBase64 = '';
+  document.getElementById('candidateModalTitle').innerHTML = '<i class="fa-solid fa-user-plus"></i> Add New Candidate with Picture';
+  document.getElementById('saveCandidateBtn').innerHTML = '<i class="fa-solid fa-check"></i> Save Candidate';
+
+  document.getElementById('cand_name').value = '';
+  document.getElementById('cand_party').value = '';
+  
+  var currentDistFilter = document.getElementById('candidateDistrictFilter').value || 'Villupuram';
+  document.getElementById('cand_district').value = currentDistFilter;
+  onModalCandDistrictChange();
+
+  var currentThokFilter = document.getElementById('candidateThokuthiFilter').value;
+  if (currentThokFilter) {
+    document.getElementById('cand_thokuthi').value = currentThokFilter;
+  }
+
+  document.getElementById('cand_election').value = 'State Legislative Assembly (MLA) Election 2026';
+  document.getElementById('cand_ward').value = 'Ward 1 (Booth #101)';
+  document.getElementById('cand_occupation').value = 'Public Leader';
+  document.getElementById('cand_manifesto').value = '';
+  document.getElementById('cand_photo_url').value = '';
+  document.getElementById('cand_photo_file').value = '';
+  updateModalPhotoPreview('');
+
+  openModal('addCandidateModal');
+}
+window.openAddCandidateModal = openAddCandidateModal;
+
+function openEditCandidateModal(id) {
+  var cand = candidates.find(function(c) { return String(c.id) === String(id); });
+  if (!cand) return;
+
+  editingCandidateId = cand.id;
+  currentUploadedPhotoBase64 = cand.photo || '';
+
+  var titleEl = document.getElementById('candidateModalTitle');
+  if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-user-pen"></i> Edit Candidate Details &amp; Picture';
+  
+  var saveBtn = document.getElementById('saveCandidateBtn');
+  if (saveBtn) saveBtn.innerHTML = '<i class="fa-solid fa-check"></i> Save Changes';
+
+  var nameEl = document.getElementById('cand_name');
+  if (nameEl) nameEl.value = cand.name || '';
+
+  var partyEl = document.getElementById('cand_party');
+  if (partyEl) partyEl.value = cand.party || '';
+  
+  var distEl = document.getElementById('cand_district');
+  if (distEl && cand.district) {
+    distEl.value = cand.district;
+    onModalCandDistrictChange();
+    var thokEl = document.getElementById('cand_thokuthi');
+    if (thokEl && cand.thokuthi) {
+      thokEl.value = cand.thokuthi;
+    }
+  }
+
+  var symEl = document.getElementById('cand_symbol');
+  if (symEl && cand.symbol) {
+    symEl.value = cand.symbol;
+  }
+
+  var elecEl = document.getElementById('cand_election');
+  if (elecEl) elecEl.value = cand.election || 'State Legislative Assembly (MLA) Election 2026';
+
+  var wardEl = document.getElementById('cand_ward');
+  if (wardEl) wardEl.value = cand.ward || 'Ward 1 (Booth #101)';
+
+  var occEl = document.getElementById('cand_occupation');
+  if (occEl) occEl.value = cand.occupation || '';
+
+  var manEl = document.getElementById('cand_manifesto');
+  if (manEl) manEl.value = cand.manifesto || '';
+
+  var urlEl = document.getElementById('cand_photo_url');
+  if (urlEl) urlEl.value = (cand.photo && cand.photo.startsWith('http')) ? cand.photo : '';
+
+  var fileEl = document.getElementById('cand_photo_file');
+  if (fileEl) fileEl.value = '';
+
+  updateModalPhotoPreview(cand.photo || '');
+
+  openModal('addCandidateModal');
+}
+window.openEditCandidateModal = openEditCandidateModal;
+
+function openCandidateProfile(id) {
+  var cand = candidates.find(function(c) { return String(c.id) === String(id); });
+  if (!cand) return;
+
+  var avatarEl = document.getElementById('prof_avatar');
+  if (avatarEl) {
+    if (cand.photo) {
+      avatarEl.innerHTML = '<img src="' + cand.photo + '" alt="' + escapeHtml(cand.name) + '" />';
+      avatarEl.style.background = '#f8fafc';
+    } else {
+      avatarEl.innerHTML = cand.initials || computeInitials(cand.name);
+      avatarEl.style.background = 'linear-gradient(135deg,' + (cand.color || '#6366f1,#818cf8') + ')';
+    }
+  }
+
+  var nameEl = document.getElementById('prof_name');
+  if (nameEl) nameEl.textContent = cand.name || 'Candidate';
+
+  var partyEl = document.getElementById('prof_party');
+  if (partyEl) partyEl.innerHTML = '<i class="fa-solid fa-flag" style="color:var(--primary)"></i> ' + escapeHtml(cand.party || '');
+  
+  var symbolEl = document.getElementById('prof_symbol');
+  if (symbolEl) {
+    if (cand.symbol) {
+      symbolEl.innerHTML = '<span class="party-symbol-badge" style="background:#e0e7ff;color:#3730a3"><i class="fa-solid fa-stamp"></i> ' + escapeHtml(cand.symbol) + '</span>';
+    } else {
+      symbolEl.innerHTML = '';
+    }
+  }
+
+  var distEl = document.getElementById('prof_district');
+  if (distEl) distEl.textContent = cand.district || 'Villupuram';
+
+  var thokEl = document.getElementById('prof_thokuthi');
+  if (thokEl) thokEl.textContent = cand.thokuthi || 'AC 074 - Villupuram';
+
+  var wardEl = document.getElementById('prof_ward');
+  if (wardEl) wardEl.textContent = cand.ward || 'Ward 1 (Booth #101)';
+
+  var elecEl = document.getElementById('prof_election');
+  if (elecEl) elecEl.textContent = cand.election || 'State Legislative Assembly (MLA) Election 2026';
+
+  var occEl = document.getElementById('prof_occupation');
+  if (occEl) occEl.textContent = cand.occupation || 'Public Leader';
+
+  var shareEl = document.getElementById('prof_voteshare');
+  if (shareEl) shareEl.textContent = (cand.isUpcoming ? 'Upcoming' : (cand.voteShare || 45) + '%');
+
+  var manEl = document.getElementById('prof_manifesto');
+  if (manEl) manEl.textContent = cand.manifesto || 'Serving the people of the constituency with dedication and accountability.';
+
+  var editBtn = document.getElementById('prof_editBtn');
+  if (editBtn) {
+    editBtn.onclick = function() {
+      closeModal('candidateDetailModal');
+      openEditCandidateModal(cand.id);
+    };
+  }
+
+  var deleteBtn = document.getElementById('prof_deleteBtn');
+  if (deleteBtn) {
+    deleteBtn.onclick = function() {
+      if (confirm('Are you sure you want to remove ' + cand.name + ' from the candidate registry?')) {
+        deleteCandidateHandler(cand.id);
+        closeModal('candidateDetailModal');
+      }
+    };
+  }
+
+  openModal('candidateDetailModal');
+}
+window.openCandidateProfile = openCandidateProfile;
+
+function deleteCandidateHandler(id) {
+  candidates = candidates.filter(function(c) { return c.id !== id; });
+  saveCandidates(candidates);
+  if (window.VoteAPI) {
+    VoteAPI.deleteCandidate(id);
+  }
+  applyCandidateFilters();
+  showToast('success', 'Candidate Removed', 'Candidate removed from constituency list.');
+}
+window.deleteCandidateHandler = deleteCandidateHandler;
+
+function saveCandidateHandler() {
+  var fullName = document.getElementById('cand_name').value.trim();
+  var party = document.getElementById('cand_party').value.trim();
+  var district = document.getElementById('cand_district').value || 'Villupuram';
+  var thokuthi = document.getElementById('cand_thokuthi').value || (DISTRICT_THOKUTHI_MAP[district] ? DISTRICT_THOKUTHI_MAP[district][0] : 'AC 074 - Villupuram');
+  var symbol = document.getElementById('cand_symbol').value || '☀️ Rising Sun (உதயசூரியன்)';
+  var election = document.getElementById('cand_election').value;
+  var ward = document.getElementById('cand_ward').value.trim() || 'Ward 1 (Booth #101)';
+  var occupation = document.getElementById('cand_occupation').value.trim() || 'Public Representative';
+  var manifesto = document.getElementById('cand_manifesto').value.trim();
+  var photo = currentUploadedPhotoBase64 || document.getElementById('cand_photo_url').value.trim();
+
+  if (!fullName) {
+    showToast('warning', 'Required Field', 'Please enter the Candidate Full Name.');
+    document.getElementById('cand_name').focus();
+    return;
+  }
+  if (!party) {
+    showToast('warning', 'Required Field', 'Please enter the Party Affiliation.');
+    document.getElementById('cand_party').focus();
+    return;
+  }
+
+  var initials = computeInitials(fullName);
+
+  if (editingCandidateId !== null) {
+    var idx = candidates.findIndex(function(c) { return c.id === editingCandidateId; });
+    if (idx !== -1) {
+      candidates[idx].name = fullName;
+      candidates[idx].initials = initials;
+      candidates[idx].party = party;
+      candidates[idx].district = district;
+      candidates[idx].thokuthi = thokuthi;
+      candidates[idx].symbol = symbol;
+      candidates[idx].election = election;
+      candidates[idx].ward = ward;
+      candidates[idx].occupation = occupation;
+      candidates[idx].manifesto = manifesto;
+      candidates[idx].photo = photo;
+
+      saveCandidates(candidates);
+      if (window.VoteAPI) {
+        VoteAPI.saveCandidate(candidates[idx], editingCandidateId);
+      }
+      applyCandidateFilters();
+      closeModal('addCandidateModal');
+      showToast('success', 'Candidate Updated!', fullName + ' (' + thokuthi + ') updated successfully with picture.');
+    }
+  } else {
+    var newId = (candidates.length ? Math.max.apply(null, candidates.map(function(c){ return c.id; })) : 0) + 1;
+    var colors = ['#ef4444,#dc2626', '#10b981,#059669', '#f59e0b,#d97706', '#6366f1,#818cf8', '#06b6d4,#22d3ee'];
+    var newCand = {
+      id: newId,
+      name: fullName,
+      initials: initials,
+      party: party,
+      district: district,
+      thokuthi: thokuthi,
+      symbol: symbol,
+      color: colors[newId % colors.length],
+      photo: photo,
+      ward: ward,
+      occupation: occupation,
+      election: election,
+      voteShare: 45.0,
+      isUpcoming: false,
+      manifesto: manifesto
+    };
+    candidates.unshift(newCand);
+    saveCandidates(candidates);
+    if (window.VoteAPI) {
+      VoteAPI.saveCandidate(newCand);
+    }
+    applyCandidateFilters();
+    closeModal('addCandidateModal');
+  }
+}
+window.saveCandidateHandler = saveCandidateHandler;
+
+function exportCandidatesCSV() {
+  var dataToExport = (filteredCandidates && filteredCandidates.length > 0) ? filteredCandidates : candidates;
+  if (!dataToExport || !dataToExport.length) {
+    showToast('warning', 'No Candidates', 'No candidate records available to export.');
+    return;
+  }
+
+  var headers = [
+    'ID',
+    'Candidate Name',
+    'Party Affiliation',
+    'Election Symbol (சின்னம்)',
+    'District (மாவட்டம்)',
+    'Thokuthi / Constituency (தொகுதி)',
+    'Ward / Polling Booth',
+    'Occupation / Title',
+    'Election',
+    'Vote Share (%)',
+    'Nomination Status',
+    'Manifesto / Campaign Priorities'
+  ];
+
+  var rows = dataToExport.map(function(c) {
+    return [
+      c.id,
+      c.name,
+      c.party,
+      c.symbol || '☀️ Rising Sun',
+      c.district || 'Villupuram',
+      c.thokuthi || 'AC 074 - Villupuram',
+      c.ward || 'Ward 1 (Booth #101)',
+      c.occupation || 'Public Leader',
+      c.election || 'State Legislative Assembly (MLA) Election 2026',
+      (c.voteShare !== undefined ? c.voteShare : 0) + '%',
+      'Approved & Verified',
+      c.manifesto || ''
+    ];
+  });
+
+  var distName = (document.getElementById('candidateDistrictFilter') ? document.getElementById('candidateDistrictFilter').value : '') || 'all_districts';
+  var filename = 'candidates_registry_' + distName.toLowerCase().replace(/[^a-z0-9]/g, '_') + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+  downloadCSVFile(headers, rows, filename);
+}
+window.exportCandidatesCSV = exportCandidatesCSV;
+
+document.addEventListener('DOMContentLoaded', function() {
+  populateCandidateThokuthiOptions('', 'candidateThokuthiFilter');
+  onModalCandDistrictChange();
+  applyCandidateFilters();
+  if (window.AuthManager) {
+    window.AuthManager.updateNavAuth();
+  }
+  if (window.VoteAPI) {
+    VoteAPI.getCandidates().then(function(serverCands) {
+      if (serverCands && serverCands.length) {
+        candidates = serverCands;
+        applyCandidateFilters();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

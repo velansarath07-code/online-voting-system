@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – VoteManager Pro | Vote India</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body style="background:var(--bg)">
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="nav-logo"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="elections.html" class="sidebar-link"><i class="fa-solid fa-person-booth"></i> Elections</a>
+      <a href="voters.html" class="sidebar-link"><i class="fa-solid fa-users"></i> Voter List</a>
+      <a href="candidates.html" class="sidebar-link"><i class="fa-solid fa-id-card-clip"></i> Candidates</a>
+      <a href="results.html" class="sidebar-link"><i class="fa-solid fa-chart-bar"></i> Results</a>
+      <a href="ballot.html" class="sidebar-link"><i class="fa-solid fa-check-to-slot"></i> Cast Vote</a>
+      <div class="sidebar-section-label">Administration</div>
+      <a href="#" class="sidebar-link" onclick="showToast('info','Audit Log','Audit trail is actively recording.')"><i class="fa-solid fa-shield-halved"></i> Audit Log</a>
+      <a href="#" class="sidebar-link" onclick="showToast('info','Notifications','You have 3 unread election alerts.')"><i class="fa-solid fa-bell"></i> Notifications <span style="background:#ef4444;color:#fff;border-radius:50px;padding:1px 7px;font-size:.7rem;margin-left:auto">3</span></a>
+      <a href="login.html" class="sidebar-link"><i class="fa-solid fa-gear"></i> Settings / EmailJS</a>
+      <div class="sidebar-section-label">Seminar &amp; Reports</div>
+      <a href="presentation.html" class="sidebar-link" style="color:var(--primary);font-weight:600"><i class="fa-solid fa-person-chalkboard"></i> Seminar Deck (8 Slides)</a>
+      <a href="abstract.html" class="sidebar-link" style="color:#059669;font-weight:600"><i class="fa-solid fa-file-lines"></i> Project Abstract (PDF)</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="javascript:void(0)" onclick="AuthManager.logout()" class="sidebar-link" style="color:#ef4444;font-weight:600">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="dashboard-main">
+    <!-- Topbar -->
+    <div class="dashboard-topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;padding:4px;border-radius:6px;display:none"><i class="fa-solid fa-bars" style="font-size:1.2rem"></i></button>
+        <div>
+          <div class="topbar-title" style="font-size:1.35rem;font-weight:800;color:#0f172a;letter-spacing:-0.3px;display:flex;align-items:center;gap:8px">
+            <i class="fa-solid fa-gauge-high" style="color:var(--primary)"></i> Admin Dashboard
+          </div>
+          <div style="font-size:.82rem;font-weight:500;color:#64748b;margin-top:2px">
+            National General Election 2025 &bull; Real-time Control Center
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right" style="display:flex;align-items:center;gap:14px">
+        <button style="background:#f8fafc;border:1.5px solid var(--border);border-radius:10px;width:40px;height:40px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;transition:var(--transition)" onclick="showToast('info','Notifications','You have 3 unread election alerts.')">
+          <i class="fa-solid fa-bell" style="font-size:1.05rem;color:#475569"></i>
+          <span style="position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#ef4444;color:#fff;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 6px rgba(239,68,68,.4)">3</span>
+        </button>
+
+        <!-- Administrator Profile Badge with Vibrant High-Legibility Colors -->
+        <div class="admin-profile-badge" id="topbarAdminCard" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg, rgba(99,102,241,.1) 0%, rgba(79,70,229,.16) 100%);border:1.5px solid rgba(99,102,241,.4);padding:6px 16px 6px 8px;border-radius:50px;box-shadow:0 4px 14px rgba(99,102,241,.12);transition:var(--transition)">
+          <div class="topbar-avatar" id="userAvatar" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.95rem;box-shadow:0 3px 10px rgba(99,102,241,.4);border:2px solid #ffffff">AD</div>
+          <div style="display:flex;flex-direction:column;line-height:1.25">
+            <div style="font-weight:800;font-size:0.95rem;color:#0f172a;display:flex;align-items:center;gap:6px" id="topbarUserName">
+              Sarath Velan
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+              <span style="background:linear-gradient(135deg, #6366f1, #4338ca);color:#ffffff;padding:2px 9px;border-radius:50px;font-weight:700;font-size:0.68rem;letter-spacing:0.4px;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(79,70,229,.35)">
+                <i class="fa-solid fa-shield-halved" style="color:#fbbf24;font-size:.65rem"></i> Administrator
+              </span>
+              <span style="font-size:0.75rem;color:#475569;font-weight:600" id="topbarUserEmail">velansarath07@gmail.com</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-logout" onclick="AuthManager.logout()" title="Logout from VoteManager Pro" style="padding:9px 16px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+      
+      <!-- Vote India National Election Portal Hero Card -->
+      <div class="vote-india-banner">
+        <div class="vote-india-banner-glow"></div>
+        <div>
+          <div class="vote-india-tag">
+            <i class="fa-solid fa-landmark-flag"></i> National General Election 2025 &bull; Portal
+          </div>
+          <h1 class="vote-india-title" id="userGreeting">Good morning, Admin 👋</h1>
+          <p class="vote-india-desc">
+            Welcome to the official <strong>VOTE INDIA</strong> digital election operations dashboard. Seamlessly manage voter rolls, candidate registrations, and live balloting without repeated authentication.
+          </p>
+          <div class="vote-india-actions">
+            <a href="voters.html" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Voter List</a>
+            <a href="candidates.html" class="btn btn-ghost"><i class="fa-solid fa-id-card-clip"></i> Add Candidates</a>
+            <a href="elections.html" class="btn btn-ghost"><i class="fa-solid fa-person-booth"></i> Live Elections</a>
+            <a href="ballot.html" class="btn btn-ghost"><i class="fa-solid fa-check-to-slot"></i> Cast Ballot</a>
+          </div>
+        </div>
+        <div class="vote-india-img-box">
+          <img src="images/vote_india.png" alt="Vote India Election Banner" />
+        </div>
+      </div>
+
+      <!-- KPI Stats -->
+      <div class="stats-row">
+        <div class="stat-card" style="cursor:pointer" onclick="window.location.href='elections.html'">
+          <div class="stat-card-icon" style="background:rgba(99,102,241,.1);color:var(--primary)"><i class="fa-solid fa-bolt"></i></div>
+          <div class="stat-card-info">
+            <div class="value" id="dashLiveElections">3</div>
+            <div class="label">Live Elections</div>
+            <div class="change up"><i class="fa-solid fa-arrow-up"></i> Active now</div>
+          </div>
+        </div>
+        <div class="stat-card" style="cursor:pointer" onclick="window.location.href='results.html'">
+          <div class="stat-card-icon" style="background:rgba(16,185,129,.1);color:var(--success)"><i class="fa-solid fa-check-to-slot"></i></div>
+          <div class="stat-card-info">
+            <div class="value" id="dashVotesCast">7,334</div>
+            <div class="label">Votes Cast Today</div>
+            <div class="change up"><i class="fa-solid fa-arrow-up"></i> Verified ballots</div>
+          </div>
+        </div>
+        <div class="stat-card" style="cursor:pointer" onclick="window.location.href='voters.html'">
+          <div class="stat-card-icon" style="background:rgba(6,182,212,.1);color:var(--accent)"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-card-info">
+            <div class="value" id="dashTotalVoters">820</div>
+            <div class="label">Total Registered Voters</div>
+            <div class="change up" id="dashVotersRoll"><i class="fa-solid fa-circle-check"></i> Real-time Roll Sync</div>
+          </div>
+        </div>
+        <div class="stat-card" style="cursor:pointer" onclick="window.location.href='results.html'">
+          <div class="stat-card-icon" style="background:rgba(245,158,11,.1);color:var(--warning)"><i class="fa-solid fa-percent"></i></div>
+          <div class="stat-card-info">
+            <div class="value" id="dashAvgTurnout">68.4%</div>
+            <div class="label">Avg Turnout</div>
+            <div class="change up"><i class="fa-solid fa-arrow-up"></i> Live calculation</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:24px">
+        <!-- Active Elections -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title"><i class="fa-solid fa-bolt"></i> Active Elections</span>
+            <a href="elections.html" class="btn btn-sm btn-outline">View All</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="padding:16px;border:1.5px solid rgba(99,102,241,.3);border-radius:12px;background:linear-gradient(135deg,rgba(99,102,241,.03),rgba(6,182,212,.03));cursor:pointer;transition:var(--transition)" onclick="window.location.href='results.html?id=1'" title="Click to view live MLA Election results">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+                <div>
+                  <div style="font-weight:700;color:var(--dark);margin-bottom:2px;font-size:.95rem">State Legislative Assembly (MLA) Election 2026</div>
+                  <div style="font-size:.78rem;color:var(--gray)">Tamil Nadu Election Commission • Constituency 014</div>
+                </div>
+                <span class="badge badge-live">● Live</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--gray);margin-bottom:8px"><span>1,32,375 / 1,85,400 voted</span><span style="font-weight:700;color:var(--primary)">71.4%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:71.4%"></div></div>
+            </div>
+            <div style="padding:16px;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:var(--transition)" onclick="window.location.href='results.html?id=2'" title="Click to view Municipal Council results">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+                <div><div style="font-weight:600;margin-bottom:2px">Municipal Council Election 2025</div><div style="font-size:.78rem;color:var(--gray)">City of Springfield</div></div>
+                <span class="badge badge-live">● Live</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--gray);margin-bottom:8px"><span>3,167 / 4,820 voted</span><span style="font-weight:700;color:var(--primary)">65.7%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:65.7%"></div></div>
+            </div>
+            <div style="padding:16px;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:var(--transition)" onclick="window.location.href='results.html?id=3'" title="Click to view Student Union results">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+                <div><div style="font-weight:600;margin-bottom:2px">Student Union President Vote</div><div style="font-size:.78rem;color:var(--gray)">National University</div></div>
+                <span class="badge badge-live">● Live</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--gray);margin-bottom:8px"><span>1,008 / 2,100 voted</span><span style="font-weight:700;color:var(--primary)">48.0%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:48%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fa-solid fa-zap"></i> Quick Actions</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <button class="btn btn-primary" style="justify-content:flex-start" onclick="window.location.href='elections.html'"><i class="fa-solid fa-plus"></i> Create Election</button>
+              <button class="btn btn-outline" style="justify-content:flex-start" onclick="window.location.href='voters.html'"><i class="fa-solid fa-user-plus"></i> Add Voter</button>
+              <button class="btn btn-outline" style="justify-content:flex-start" onclick="window.location.href='candidates.html'"><i class="fa-solid fa-id-card-clip"></i> Add Candidate</button>
+              <button class="btn btn-outline" style="justify-content:flex-start" onclick="showToast('info','Generating...','Generating system report...')"><i class="fa-solid fa-file-pdf"></i> Generate Report</button>
+              <a href="ballot.html" class="btn btn-success" style="justify-content:flex-start"><i class="fa-solid fa-check-to-slot"></i> Cast Test Vote</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fa-solid fa-shield-halved"></i> System Status</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:.85rem">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span>API Server</span><span style="color:var(--success);font-weight:600">● Online</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span>Database</span><span style="color:var(--success);font-weight:600">● Healthy</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span>Email Service</span><span style="color:var(--success);font-weight:600">● Active</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span>Audit Log</span><span style="color:var(--success);font-weight:600">● Recording</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span>Uptime</span><span style="font-weight:600">99.98%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</span>
+          <button class="btn btn-sm btn-outline" onclick="showToast('info','Audit Logs','Fetching complete audit records...')">View Audit Log</button>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)"><div style="width:36px;height:36px;border-radius:50%;background:rgba(16,185,129,.1);color:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-check-to-slot"></i></div><div style="flex:1"><div style="font-weight:600;font-size:.875rem">Vote cast by Alice Johnson</div><div style="font-size:.78rem;color:var(--gray)">Municipal Council Election 2025</div></div><div style="font-size:.75rem;color:var(--gray);white-space:nowrap">2 min ago</div></div>
+          <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)"><div style="width:36px;height:36px;border-radius:50%;background:rgba(99,102,241,.1);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-user-plus"></i></div><div style="flex:1"><div style="font-weight:600;font-size:.875rem">New voter registered: Emma Nguyen</div><div style="font-size:.78rem;color:var(--gray)">Student Union Vote 2025</div></div><div style="font-size:.75rem;color:var(--gray);white-space:nowrap">8 min ago</div></div>
+          <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)"><div style="width:36px;height:36px;border-radius:50%;background:rgba(245,158,11,.1);color:var(--warning);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-triangle-exclamation"></i></div><div style="flex:1"><div style="font-weight:600;font-size:.875rem">Duplicate voter detected: John Smith (VOT-002341)</div><div style="font-size:.78rem;color:var(--gray)">Board of Directors Election</div></div><div style="font-size:.75rem;color:var(--gray);white-space:nowrap">25 min ago</div></div>
+          <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)"><div style="width:36px;height:36px;border-radius:50%;background:rgba(6,182,212,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-person-booth"></i></div><div style="flex:1"><div style="font-weight:600;font-size:.875rem">Election created: Regional Governor Election</div><div style="font-size:.78rem;color:var(--gray)">Scheduled for Jul 1 – Jul 31, 2025</div></div><div style="font-size:.75rem;color:var(--gray);white-space:nowrap">1 hr ago</div></div>
+          <div style="display:flex;gap:14px;padding:14px 0"><div style="width:36px;height:36px;border-radius:50%;background:rgba(16,185,129,.1);color:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-file-export"></i></div><div style="flex:1"><div style="font-weight:600;font-size:.875rem">Results exported by Admin</div><div style="font-size:.78rem;color:var(--gray)">Community Poll – Park Renovation</div></div><div style="font-size:.75rem;color:var(--gray);white-space:nowrap">3 hr ago</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// Show sidebar toggle on small screens
+const toggleBtn = document.getElementById('sidebarToggle');
+if (toggleBtn) { toggleBtn.style.display = window.innerWidth < 1024 ? 'block' : 'none'; window.addEventListener('resize',()=>{ toggleBtn.style.display = window.innerWidth < 1024 ? 'block' : 'none'; }); }
+
+// Dynamic user profile binding
+(function updateDashboardUser() {
+  if (window.AuthManager) {
+    var user = AuthManager.getCurrentUser();
+    if (user) {
+      var name = user.name || 'Admin';
+      var greeting = document.getElementById('userGreeting');
+      if (greeting) {
+        greeting.innerHTML = 'Good morning, <span style="background:linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(56,189,248,.35));font-weight:800">' + name + '</span> 👋';
+      }
+      var avatar = document.getElementById('userAvatar');
+      if (avatar) avatar.textContent = user.initials || 'AD';
+      var nameEl = document.getElementById('topbarUserName');
+      if (nameEl) nameEl.textContent = name;
+      var emailEl = document.getElementById('topbarUserEmail');
+      if (emailEl) emailEl.textContent = user.email || 'velansarath07@gmail.com';
+    }
+  }
+})();
+
+// Dynamic Dashboard KPI synchronization
+(function updateDashboardStats() {
+  try {
+    var votersRaw = localStorage.getItem('vm_voters_db_v4') || localStorage.getItem('vm_voters_db_v3') || localStorage.getItem('vm_voters_db_v2');
+    var totalVotersCount = 820;
+    if (votersRaw) {
+      var parsedVoters = JSON.parse(votersRaw);
+      if (Array.isArray(parsedVoters) && parsedVoters.length > 0) {
+        totalVotersCount = parsedVoters.length;
+      }
+    }
+    var totalVotersEl = document.getElementById('dashTotalVoters');
+    if (totalVotersEl) totalVotersEl.textContent = totalVotersCount.toLocaleString();
+
+    var electionsRaw = localStorage.getItem('vm_elections_db_v1');
+    if (electionsRaw) {
+      var elections = JSON.parse(electionsRaw);
+      if (Array.isArray(elections) && elections.length > 0) {
+        var liveCount = elections.filter(function(e){ return e.status === 'Live'; }).length;
+        var liveEl = document.getElementById('dashLiveElections');
+        if (liveEl) liveEl.textContent = liveCount;
+      }
+    }
+  } catch(e) {
+    console.error('Error synchronizing dashboard stats:', e);
+  }
+})();
+</script>
+</body>
+</html>

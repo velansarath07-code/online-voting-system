@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elections – VoteManager Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="elections.html" class="nav-link active">Elections</a></li>
+      <li><a href="voters.html" class="nav-link">Voter List</a></li>
+      <li><a href="candidates.html" class="nav-link">Candidates</a></li>
+      <li><a href="results.html" class="nav-link">Results</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i><span>Elections</span></div>
+    <h1><i class="fa-solid fa-person-booth" style="color:var(--primary-light)"></i> Elections</h1>
+    <p>Browse, create, edit and manage active, upcoming and completed elections</p>
+  </div>
+</div>
+
+<section style="padding:40px 0 80px; background:var(--bg)">
+  <div class="container">
+    <!-- Stats -->
+    <div class="stats-row" style="margin-bottom:32px">
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(99,102,241,.1);color:var(--primary)"><i class="fa-solid fa-bolt"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statLiveCount">3</div>
+          <div class="label">Live Elections</div>
+          <div class="change up"><i class="fa-solid fa-arrow-up"></i> Active Now</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(6,182,212,.1);color:var(--accent)"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statUpcomingCount">1</div>
+          <div class="label">Upcoming</div>
+          <div class="change up">Scheduled</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(100,116,139,.1);color:#64748b"><i class="fa-solid fa-archive"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statClosedCount">1</div>
+          <div class="label">Completed</div>
+          <div class="change up">Concluded</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(16,185,129,.1);color:var(--success)"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-card-info">
+          <div class="value" id="statTotalVoters">26,650</div>
+          <div class="label">Total Voters</div>
+          <div class="change up"><i class="fa-solid fa-arrow-up"></i> Registered</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="search-box" style="flex:1">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="form-control" id="electionSearch" placeholder="Search elections by title, organisation, type..." />
+      </div>
+      <div class="filter-group">
+        <select class="form-control form-select" id="statusFilter" style="width:auto" onchange="applyElectionFilters()">
+          <option value="">All Status</option>
+          <option value="Live">Live</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="Closed">Closed</option>
+        </select>
+        <select class="form-control form-select" id="typeFilter" style="width:auto" onchange="applyElectionFilters()">
+          <option value="">All Types</option>
+          <option value="Single Choice">Single Choice</option>
+          <option value="Multi Choice">Multi Choice</option>
+          <option value="Ranked Choice">Ranked Choice</option>
+        </select>
+      </div>
+      <button class="btn btn-outline" onclick="exportElectionsCSV()"><i class="fa-solid fa-file-excel" style="color:#10b981"></i> Export CSV</button>
+      <button class="btn btn-primary" onclick="openCreateElectionModal()"><i class="fa-solid fa-plus"></i> New Election</button>
+    </div>
+
+    <!-- Elections Table -->
+    <div class="card" style="padding:0">
+      <div class="table-wrapper">
+        <table id="electionsTable">
+          <thead>
+            <tr>
+              <th>Election</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Candidates</th>
+              <th>Registered</th>
+              <th>Turnout</th>
+              <th>Period</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="electionsTbody"></tbody>
+        </table>
+      </div>
+      <div style="padding:16px 20px">
+        <div class="pagination">
+          <span class="pagination-info" id="electionPaginationInfo"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Create / Edit Election Modal -->
+<div class="modal-overlay" id="createElectionModal">
+  <div class="modal" style="max-width: 620px;">
+    <div class="modal-header">
+      <span class="modal-title" id="electionModalTitle"><i class="fa-solid fa-person-booth"></i> Create New Election</span>
+      <button class="modal-close" onclick="closeModal('createElectionModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Election Title *</label>
+        <input type="text" id="inp_elec_title" class="form-control" placeholder="e.g. Municipal Council Election 2025" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description / Purpose</label>
+        <textarea id="inp_elec_desc" class="form-control" rows="3" placeholder="Brief description of this election..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Election Type *</label>
+          <select id="inp_elec_type" class="form-control form-select">
+            <option value="Single Choice">Single Choice</option>
+            <option value="Multi Choice">Multi Choice</option>
+            <option value="Ranked Choice">Ranked Choice</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Organisation / Region *</label>
+          <input type="text" id="inp_elec_org" class="form-control" placeholder="e.g. City of Springfield" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Status *</label>
+          <select id="inp_elec_status" class="form-control form-select">
+            <option value="Live">● Live</option>
+            <option value="Upcoming">● Upcoming</option>
+            <option value="Closed">● Closed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Visibility</label>
+          <select id="inp_elec_visibility" class="form-control form-select">
+            <option value="Public">Public</option>
+            <option value="Private (Invite Only)">Private (Invite Only)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Candidates Count</label>
+          <input type="number" id="inp_elec_candidates" class="form-control" min="1" max="100" value="3" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Registered Voters</label>
+          <input type="number" id="inp_elec_registered" class="form-control" min="0" value="1000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Start Date</label>
+          <input type="date" id="inp_elec_startDate" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Date</label>
+          <input type="date" id="inp_elec_endDate" class="form-control" />
+        </div>
+      </div>
+      <div class="form-group" id="turnoutGroup">
+        <label class="form-label">Estimated Turnout (%)</label>
+        <input type="number" id="inp_elec_turnout" class="form-control" min="0" max="100" step="0.1" placeholder="e.g. 65.7" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('createElectionModal')">Cancel</button>
+      <button class="btn btn-primary" id="saveElectionBtn" onclick="saveElectionHandler()"><i class="fa-solid fa-check"></i> Save Election</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteElectionModal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <span class="modal-title" style="color:var(--danger)"><i class="fa-solid fa-trash"></i> Delete Election</span>
+      <button class="modal-close" onclick="closeModal('deleteElectionModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p>Are you sure you want to delete <strong id="deleteElectionTitle"></strong>? All linked data and voter metrics will be removed.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('deleteElectionModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteElectionBtn" onclick="confirmDeleteElectionHandler()"><i class="fa-solid fa-trash"></i> Delete Election</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom"><p>&copy; 2025 VoteManager Pro. All rights reserved.</p><p>Made with <i class="fa-solid fa-heart" style="color:#ef4444"></i> for fair elections worldwide.</p></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script>
+'use strict';
+
+var ELECTIONS_KEY = 'vm_elections_db_v1';
+var editingElectionId = null;
+var pendingDeleteElectionId = null;
+
+var DEFAULT_ELECTIONS = [
+  {
+    id: 1,
+    title: 'State Legislative Assembly (MLA) Election 2026',
+    org: 'Tamil Nadu Election Commission • Constituency 014',
+    type: 'Single Choice',
+    status: 'Live',
+    candidates: 6,
+    registered: 185400,
+    turnout: 71.4,
+    period: 'May 1 – May 30, 2026',
+    startDate: '2026-05-01',
+    endDate: '2026-05-30',
+    visibility: 'Public',
+    desc: 'General State Legislative Assembly election to elect the Member of the Legislative Assembly (MLA) representing the constituency.'
+  },
+  {
+    id: 2,
+    title: 'Municipal Council Election 2025',
+    org: 'City of Springfield',
+    type: 'Single Choice',
+    status: 'Live',
+    candidates: 3,
+    registered: 4820,
+    turnout: 65.7,
+    period: 'Jun 1 – Jun 30, 2025',
+    startDate: '2025-06-01',
+    endDate: '2025-06-30',
+    visibility: 'Public',
+    desc: 'Electing the district representatives for municipal administration and civil works.'
+  },
+  {
+    id: 3,
+    title: 'Student Union President Vote',
+    org: 'National University',
+    type: 'Single Choice',
+    status: 'Live',
+    candidates: 5,
+    registered: 2100,
+    turnout: 48.0,
+    period: 'Jun 10 – Jun 15, 2025',
+    startDate: '2025-06-10',
+    endDate: '2025-06-15',
+    visibility: 'Public',
+    desc: 'Annual student union presidential voting for campus student body governance.'
+  },
+  {
+    id: 4,
+    title: 'Board of Directors Election',
+    org: 'TechCorp Ltd.',
+    type: 'Multi Choice',
+    status: 'Live',
+    candidates: 8,
+    registered: 340,
+    turnout: 82.0,
+    period: 'Jun 5 – Jun 20, 2025',
+    startDate: '2025-06-05',
+    endDate: '2025-06-20',
+    visibility: 'Private (Invite Only)',
+    desc: 'Executive board election for shareholder and leadership representatives.'
+  },
+  {
+    id: 5,
+    title: 'Regional Governor Election',
+    org: 'Northern Province',
+    type: 'Ranked Choice',
+    status: 'Upcoming',
+    candidates: 4,
+    registered: 18500,
+    turnout: 0,
+    period: 'Jul 1 – Jul 31, 2025',
+    startDate: '2025-07-01',
+    endDate: '2025-07-31',
+    visibility: 'Public',
+    desc: 'Provincial governance and administrative election for regional representatives.'
+  },
+  {
+    id: 6,
+    title: 'Community Poll – Park Renovation',
+    org: 'Greenwood District',
+    type: 'Single Choice',
+    status: 'Closed',
+    candidates: 2,
+    registered: 890,
+    turnout: 94.0,
+    period: 'May 1 – May 15, 2025',
+    startDate: '2025-05-01',
+    endDate: '2025-05-15',
+    visibility: 'Public',
+    desc: 'Public referendum on funding and development plans for Greenwood central park.'
+  }
+];
+
+function loadElections() {
+  try {
+    var stored = localStorage.getItem(ELECTIONS_KEY);
+    if (!stored) return JSON.parse(JSON.stringify(DEFAULT_ELECTIONS));
+    var parsed = JSON.parse(stored);
+    // Ensure MLA election exists even if old session exists in localStorage
+    var hasMla = parsed.some(function(e) { return e.title && e.title.includes('MLA'); });
+    if (!hasMla) {
+      parsed.unshift(DEFAULT_ELECTIONS[0]);
+      saveElections(parsed);
+    }
+    return parsed;
+  } catch(e) {
+    return JSON.parse(JSON.stringify(DEFAULT_ELECTIONS));
+  }
+}
+
+function saveElections(list) {
+  localStorage.setItem(ELECTIONS_KEY, JSON.stringify(list));
+}
+
+var elections = loadElections();
+var filteredElections = elections.slice();
+
+function updateStats() {
+  var live = elections.filter(function(e) { return e.status === 'Live'; }).length;
+  var upcoming = elections.filter(function(e) { return e.status === 'Upcoming'; }).length;
+  var closed = elections.filter(function(e) { return e.status === 'Closed'; }).length;
+  var totalVoters = elections.reduce(function(acc, e) { return acc + (parseInt(e.registered) || 0); }, 0);
+
+  document.getElementById('statLiveCount').textContent = live;
+  document.getElementById('statUpcomingCount').textContent = upcoming;
+  document.getElementById('statClosedCount').textContent = closed;
+  document.getElementById('statTotalVoters').textContent = totalVoters.toLocaleString();
+}
+
+function formatPeriod(start, end) {
+  if (!start && !end) return 'TBD';
+  if (start && !end) return start;
+  if (!start && end) return 'Until ' + end;
+  try {
+    var d1 = new Date(start), d2 = new Date(end);
+    if (!isNaN(d1.getTime()) && !isNaN(d2.getTime())) {
+      var m1 = d1.toLocaleString('en', { month: 'short', day: 'numeric' });
+      var m2 = d2.toLocaleString('en', { month: 'short', day: 'numeric', year: 'numeric' });
+      return m1 + ' – ' + m2;
+    }
+  } catch(e) {}
+  return start + ' – ' + end;
+}
+
+function renderTable() {
+  var tbody = document.getElementById('electionsTbody');
+  if (filteredElections.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gray)"><i class="fa-solid fa-circle-exclamation" style="font-size:2rem;display:block;margin-bottom:8px"></i>No elections found matching your search/filters</td></tr>';
+    document.getElementById('electionPaginationInfo').textContent = 'Showing 0 elections';
+    return;
+  }
+
+  var html = '';
+  filteredElections.forEach(function(e) {
+    var badgeClass = 'badge-live';
+    var statusText = '● Live';
+    if (e.status === 'Upcoming') {
+      badgeClass = 'badge-upcoming';
+      statusText = '● Upcoming';
+    } else if (e.status === 'Closed') {
+      badgeClass = 'badge-closed';
+      statusText = '● Closed';
+    }
+
+    var turnoutHtml = '—';
+    if (e.status === 'Live' || e.status === 'Closed') {
+      var pct = typeof e.turnout === 'number' ? e.turnout : (parseFloat(e.turnout) || 0);
+      turnoutHtml = '<div style="display:flex;align-items:center;gap:8px">'
+        + '<div class="progress-bar" style="width:100px"><div class="progress-fill" style="width:' + pct + '%"></div></div>'
+        + '<span style="font-size:.8rem">' + pct + '%</span>'
+        + '</div>';
+    }
+
+    var periodText = e.period || formatPeriod(e.startDate, e.endDate);
+
+    html += '<tr>'
+      + '<td><div style="font-weight:600">' + escapeHtml(e.title) + '</div><div style="font-size:.78rem;color:var(--gray)">' + escapeHtml(e.org) + '</div></td>'
+      + '<td><span style="font-size:.8rem;background:#f1f5f9;padding:3px 10px;border-radius:50px">' + escapeHtml(e.type) + '</span></td>'
+      + '<td><span class="badge ' + badgeClass + '">' + statusText + '</span></td>'
+      + '<td>' + (e.candidates || 0) + '</td>'
+      + '<td>' + (Number(e.registered) || 0).toLocaleString() + '</td>'
+      + '<td>' + turnoutHtml + '</td>'
+      + '<td><div style="font-size:.78rem">' + periodText + '</div></td>'
+      + '<td><div style="display:flex;gap:6px">'
+      + '<a href="results.html?id=' + e.id + '" class="btn btn-sm btn-outline" title="View Results"><i class="fa-solid fa-chart-bar"></i> Results</a>'
+      + '<button class="btn btn-sm btn-primary" onclick="openEditElectionModal(' + e.id + ')" title="Edit Election Details"><i class="fa-solid fa-edit"></i></button>'
+      + '<button class="btn btn-sm btn-danger" onclick="openDeleteElectionModal(' + e.id + ')" title="Delete Election"><i class="fa-solid fa-trash"></i></button>'
+      + '</div></td>'
+      + '</tr>';
+  });
+
+  tbody.innerHTML = html;
+  document.getElementById('electionPaginationInfo').textContent = 'Showing 1–' + filteredElections.length + ' of ' + elections.length + ' elections';
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function applyElectionFilters() {
+  var q = (document.getElementById('electionSearch').value || '').trim().toLowerCase();
+  var statusVal = document.getElementById('statusFilter').value;
+  var typeVal = document.getElementById('typeFilter').value;
+
+  filteredElections = elections.filter(function(e) {
+    var matchSearch = !q || e.title.toLowerCase().indexOf(q) > -1 || e.org.toLowerCase().indexOf(q) > -1 || (e.desc && e.desc.toLowerCase().indexOf(q) > -1);
+    var matchStatus = !statusVal || e.status.toLowerCase() === statusVal.toLowerCase();
+    var matchType = !typeVal || e.type.toLowerCase() === typeVal.toLowerCase();
+    return matchSearch && matchStatus && matchType;
+  });
+
+  renderTable();
+}
+window.applyElectionFilters = applyElectionFilters;
+
+document.getElementById('electionSearch').addEventListener('input', applyElectionFilters);
+
+function openCreateElectionModal() {
+  editingElectionId = null;
+  document.getElementById('electionModalTitle').innerHTML = '<i class="fa-solid fa-plus-circle"></i> Create New Election';
+  document.getElementById('saveElectionBtn').innerHTML = '<i class="fa-solid fa-check"></i> Create Election';
+  
+  document.getElementById('inp_elec_title').value = '';
+  document.getElementById('inp_elec_desc').value = '';
+  document.getElementById('inp_elec_type').value = 'Single Choice';
+  document.getElementById('inp_elec_org').value = '';
+  document.getElementById('inp_elec_status').value = 'Live';
+  document.getElementById('inp_elec_visibility').value = 'Public';
+  document.getElementById('inp_elec_candidates').value = '3';
+  document.getElementById('inp_elec_registered').value = '1000';
+  document.getElementById('inp_elec_startDate').value = '';
+  document.getElementById('inp_elec_endDate').value = '';
+  document.getElementById('inp_elec_turnout').value = '0';
+
+  openModal('createElectionModal');
+}
+window.openCreateElectionModal = openCreateElectionModal;
+
+function openEditElectionModal(id) {
+  var election = elections.find(function(e) { return e.id === id; });
+  if (!election) {
+    showToast('error', 'Not Found', 'Election details could not be found.');
+    return;
+  }
+
+  editingElectionId = id;
+  document.getElementById('electionModalTitle').innerHTML = '<i class="fa-solid fa-edit"></i> Edit Election Details';
+  document.getElementById('saveElectionBtn').innerHTML = '<i class="fa-solid fa-check"></i> Save Changes';
+
+  document.getElementById('inp_elec_title').value = election.title || '';
+  document.getElementById('inp_elec_desc').value = election.desc || '';
+  document.getElementById('inp_elec_type').value = election.type || 'Single Choice';
+  document.getElementById('inp_elec_org').value = election.org || '';
+  document.getElementById('inp_elec_status').value = election.status || 'Live';
+  document.getElementById('inp_elec_visibility').value = election.visibility || 'Public';
+  document.getElementById('inp_elec_candidates').value = election.candidates || 1;
+  document.getElementById('inp_elec_registered').value = election.registered || 0;
+  document.getElementById('inp_elec_startDate').value = election.startDate || '';
+  document.getElementById('inp_elec_endDate').value = election.endDate || '';
+  document.getElementById('inp_elec_turnout').value = (election.turnout !== undefined) ? election.turnout : 0;
+
+  openModal('createElectionModal');
+}
+window.openEditElectionModal = openEditElectionModal;
+
+function saveElectionHandler() {
+  var title = document.getElementById('inp_elec_title').value.trim();
+  var org = document.getElementById('inp_elec_org').value.trim();
+  var type = document.getElementById('inp_elec_type').value;
+  var status = document.getElementById('inp_elec_status').value;
+  var visibility = document.getElementById('inp_elec_visibility').value;
+  var candidates = parseInt(document.getElementById('inp_elec_candidates').value) || 1;
+  var registered = parseInt(document.getElementById('inp_elec_registered').value) || 0;
+  var startDate = document.getElementById('inp_elec_startDate').value;
+  var endDate = document.getElementById('inp_elec_endDate').value;
+  var turnout = parseFloat(document.getElementById('inp_elec_turnout').value) || 0;
+  var desc = document.getElementById('inp_elec_desc').value.trim();
+
+  if (!title) {
+    showToast('warning', 'Validation Error', 'Please enter the Election Title.');
+    document.getElementById('inp_elec_title').focus();
+    return;
+  }
+  if (!org) {
+    showToast('warning', 'Validation Error', 'Please enter the Organisation or Region name.');
+    document.getElementById('inp_elec_org').focus();
+    return;
+  }
+
+  var periodStr = formatPeriod(startDate, endDate);
+
+  if (editingElectionId !== null) {
+    // Update existing election
+    var idx = elections.findIndex(function(e) { return e.id === editingElectionId; });
+    if (idx !== -1) {
+      elections[idx].title = title;
+      elections[idx].org = org;
+      elections[idx].type = type;
+      elections[idx].status = status;
+      elections[idx].visibility = visibility;
+      elections[idx].candidates = candidates;
+      elections[idx].registered = registered;
+      elections[idx].startDate = startDate;
+      elections[idx].endDate = endDate;
+      elections[idx].period = periodStr;
+      elections[idx].turnout = turnout;
+      elections[idx].desc = desc;
+
+      saveElections(elections);
+      if (window.VoteAPI) {
+        VoteAPI.saveElection(elections[idx], editingElectionId);
+      }
+      applyElectionFilters();
+      updateStats();
+      closeModal('createElectionModal');
+      showToast('success', 'Election Updated!', 'Election details have been updated successfully.');
+    }
+  } else {
+    // Create new election
+    var newId = (elections.length ? Math.max.apply(null, elections.map(function(e){ return e.id; })) : 0) + 1;
+    var newElection = {
+      id: newId,
+      title: title,
+      org: org,
+      type: type,
+      status: status,
+      visibility: visibility,
+      candidates: candidates,
+      registered: registered,
+      startDate: startDate,
+      endDate: endDate,
+      period: periodStr,
+      turnout: turnout,
+      desc: desc
+    };
+    elections.unshift(newElection);
+    saveElections(elections);
+    if (window.VoteAPI) {
+      VoteAPI.saveElection(newElection);
+    }
+    applyElectionFilters();
+    updateStats();
+    closeModal('createElectionModal');
+    showToast('success', 'Election Created!', 'Your new election has been successfully registered.');
+  }
+}
+window.saveElectionHandler = saveElectionHandler;
+
+function openDeleteElectionModal(id) {
+  var election = elections.find(function(e) { return e.id === id; });
+  if (!election) return;
+  pendingDeleteElectionId = id;
+  document.getElementById('deleteElectionTitle').textContent = election.title;
+  openModal('deleteElectionModal');
+}
+window.openDeleteElectionModal = openDeleteElectionModal;
+
+function confirmDeleteElectionHandler() {
+  if (pendingDeleteElectionId === null) return;
+  var delId = pendingDeleteElectionId;
+  elections = elections.filter(function(e) { return e.id !== delId; });
+  saveElections(elections);
+  if (window.VoteAPI) {
+    VoteAPI.deleteElection(delId);
+  }
+  pendingDeleteElectionId = null;
+  closeModal('deleteElectionModal');
+  applyElectionFilters();
+  updateStats();
+  showToast('info', 'Election Removed', 'The election record has been deleted.');
+}
+window.confirmDeleteElectionHandler = confirmDeleteElectionHandler;
+
+function exportElectionsCSV() {
+  var dataToExport = (filteredElections && filteredElections.length > 0) ? filteredElections : elections;
+  if (!dataToExport || !dataToExport.length) {
+    showToast('warning', 'No Elections', 'No election records available to export.');
+    return;
+  }
+
+  var headers = [
+    'ID',
+    'Election Title',
+    'Organizing Body',
+    'Election Type',
+    'Status',
+    'Candidates Count',
+    'Registered Voters',
+    'Turnout (%)',
+    'Voting Period',
+    'Visibility',
+    'Description'
+  ];
+
+  var rows = dataToExport.map(function(e) {
+    return [
+      e.id,
+      e.title,
+      e.org,
+      e.type,
+      e.status,
+      e.candidates,
+      e.registered,
+      e.turnout + '%',
+      e.period || (e.startDate + ' – ' + e.endDate),
+      e.visibility || 'Public',
+      e.desc || ''
+    ];
+  });
+
+  var filename = 'elections_master_registry_' + new Date().toISOString().slice(0, 10) + '.csv';
+  downloadCSVFile(headers, rows, filename);
+}
+window.exportElectionsCSV = exportElectionsCSV;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  updateStats();
+  applyElectionFilters();
+  if (window.AuthManager) {
+    window.AuthManager.updateNavAuth();
+  }
+  if (window.VoteAPI) {
+    VoteAPI.getElections().then(function(backendElecs) {
+      if (backendElecs && backendElecs.length) {
+        elections = backendElecs;
+        applyElectionFilters();
+        updateStats();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

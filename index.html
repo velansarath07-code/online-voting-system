@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoteManager Pro – Online Voting & List Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <i class="fa-solid fa-check-to-slot"></i> 
+      <span>VoteManager <strong>Pro</strong></span>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="elections.html" class="nav-link">Elections</a></li>
+      <li><a href="voters.html" class="nav-link">Voter List</a></li>
+      <li><a href="candidates.html" class="nav-link">Candidates</a></li>
+      <li><a href="results.html" class="nav-link">Results</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-blob blob-3"></div>
+    <img src="images/vote_india.png" alt="Vote India Election Portal" class="hero-bg-watermark" />
+    <img src="images/vote_india.png" alt="Vote India Emblem" class="hero-bg-watermark-left" />
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="badge-pill animate-fade-up">
+        <i class="fa-solid fa-flag" style="color:#ff9933"></i> Official Vote India Election Portal &bull; 100% Secure
+      </div>
+      <h1 class="hero-title animate-fade-up delay-1">
+        Manage Elections<br /><span class="gradient-text">Seamlessly &amp; Securely</span>
+      </h1>
+      <p class="hero-sub animate-fade-up delay-2">
+        VoteManager Pro is the all-in-one platform to create elections, manage voter lists,
+        register candidates and publish real-time results — built for organisations and democratic bodies.
+      </p>
+      <div class="hero-cta animate-fade-up delay-3">
+        <a href="elections.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt"></i> Start an Election</a>
+        <a href="dashboard.html" class="btn btn-ghost btn-lg"><i class="fa-solid fa-chart-pie"></i> View Dashboard</a>
+      </div>
+      <div class="hero-stats animate-fade-up delay-4">
+        <div class="stat-item"><span class="stat-num" data-target="12400">0</span><span class="stat-suffix">+</span><span class="stat-label">Elections Held</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><span class="stat-num" data-target="3800000">0</span><span class="stat-suffix">+</span><span class="stat-label">Votes Cast</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><span class="stat-num" data-target="98">0</span><span class="stat-suffix">%</span><span class="stat-label">Uptime SLA</span></div>
+      </div>
+    </div>
+    <div class="hero-visual animate-slide-right delay-2">
+      <div class="dashboard-preview">
+        <div class="preview-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="preview-title">Live Election Dashboard</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-election">
+            <div class="election-badge live">● LIVE</div>
+            <div class="election-name">Municipal Council 2025</div>
+            <div class="preview-bars">
+              <div class="bar-row"><span class="bar-name">Alice Johnson</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--primary)"></div></div><span class="bar-pct">62%</span></div>
+              <div class="bar-row"><span class="bar-name">Bob Martinez</span><div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--accent)"></div></div><span class="bar-pct">28%</span></div>
+              <div class="bar-row"><span class="bar-name">Carol Kim</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:#f59e0b"></div></div><span class="bar-pct">10%</span></div>
+            </div>
+          </div>
+          <div class="preview-metrics">
+            <div class="metric-card"><i class="fa-solid fa-users"></i><span class="metric-val">4,820</span><span class="metric-lbl">Voters</span></div>
+            <div class="metric-card"><i class="fa-solid fa-vote-yea"></i><span class="metric-val">3,167</span><span class="metric-lbl">Voted</span></div>
+            <div class="metric-card"><i class="fa-solid fa-percent"></i><span class="metric-val">65.7</span><span class="metric-lbl">Turnout %</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why VoteManager Pro</span>
+      <h2>Everything You Need to Run<br /><span class="gradient-text">Perfect Elections</span></h2>
+      <p>A complete toolkit from voter registration to result publication.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#6366f1,#818cf8)"><i class="fa-solid fa-list-check"></i></div>
+        <h3>Voter List Management</h3>
+        <p>Import, verify, search and manage voter rolls with bulk CSV upload and duplicate detection.</p>
+        <a href="voters.html" class="feature-link">Manage Voters <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll delay-1">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#06b6d4,#22d3ee)"><i class="fa-solid fa-person-booth"></i></div>
+        <h3>Election Creation</h3>
+        <p>Set up single-choice, multi-choice or ranked-choice elections with custom time windows.</p>
+        <a href="elections.html" class="feature-link">Create Election <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-id-card-clip"></i></div>
+        <h3>Candidate Registry</h3>
+        <p>Register candidates with profiles, manifestos, photos and party affiliations.</p>
+        <a href="candidates.html" class="feature-link">View Candidates <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"><i class="fa-solid fa-chart-bar"></i></div>
+        <h3>Real-Time Results</h3>
+        <p>Live vote tallying with animated charts, turnout analytics and exportable PDF reports.</p>
+        <a href="results.html" class="feature-link">See Results <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll delay-4">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#ec4899,#f472b6)"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Audit & Transparency</h3>
+        <p>Immutable audit logs, voter receipt tokens and full cryptographic vote integrity.</p>
+        <a href="#" class="feature-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll delay-5">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)"><i class="fa-solid fa-gauge-high"></i></div>
+        <h3>Admin Dashboard</h3>
+        <p>Centralised admin panel to oversee all active elections, voter turnout and system health.</p>
+        <a href="dashboard.html" class="feature-link">Open Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section how-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Simple Process</span>
+      <h2>Get Your Election Live<br /><span class="gradient-text">in 4 Easy Steps</span></h2>
+    </div>
+    <div class="steps-wrapper">
+      <div class="step animate-on-scroll">
+        <div class="step-num">01</div>
+        <div class="step-content"><h3>Create Election</h3><p>Define title, description, voting type and schedule your start/end dates.</p></div>
+      </div>
+      <div class="step animate-on-scroll delay-1">
+        <div class="step-num">02</div>
+        <div class="step-content"><h3>Add Voters & Candidates</h3><p>Import voter rolls via CSV or add individually; register all candidates with full profiles.</p></div>
+      </div>
+      <div class="step animate-on-scroll delay-2">
+        <div class="step-num">03</div>
+        <div class="step-content"><h3>Voters Cast Ballots</h3><p>Eligible voters receive a secure link, authenticate, and cast their vote securely online.</p></div>
+      </div>
+      <div class="step animate-on-scroll delay-3">
+        <div class="step-num">04</div>
+        <div class="step-content"><h3>Publish Results</h3><p>Instantly publish live results with charts, or schedule auto-release after polls close.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Testimonials</span>
+      <h2>Trusted by <span class="gradient-text">Organisations Worldwide</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card animate-on-scroll">
+        <div class="stars">★★★★★</div>
+        <p>"VoteManager Pro made our student union elections completely transparent. Setup took under 10 minutes!"</p>
+        <div class="testimonial-author"><div class="author-avatar" style="background:#6366f1">SU</div><div><strong>Sarah Upton</strong><span>Student Union President</span></div></div>
+      </div>
+      <div class="testimonial-card animate-on-scroll delay-1">
+        <div class="stars">★★★★★</div>
+        <p>"We ran a 5,000-voter corporate election with zero issues. The audit trail gave our board full confidence."</p>
+        <div class="testimonial-author"><div class="author-avatar" style="background:#06b6d4">RK</div><div><strong>Raj Kumar</strong><span>HR Director, TechCorp</span></div></div>
+      </div>
+      <div class="testimonial-card animate-on-scroll delay-2">
+        <div class="stars">★★★★★</div>
+        <p>"The real-time results dashboard is outstanding. Our members watched results update live — incredible!"</p>
+        <div class="testimonial-author"><div class="author-avatar" style="background:#10b981">ML</div><div><strong>Maria Larsen</strong><span>NGO Coordinator</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ready to Run Your Next Election?</h2>
+      <p>Join thousands of organisations using VoteManager Pro for fair, fast and transparent voting.</p>
+      <div class="cta-btns">
+        <a href="register.html" class="btn btn-white btn-lg">Create Free Account</a>
+        <a href="elections.html" class="btn btn-outline-white btn-lg">Browse Elections</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><i class="fa-solid fa-check-to-slot"></i><span>VoteManager <strong>Pro</strong></span></a>
+        <p>The professional platform for secure, transparent, and efficient online voting.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-links"><h4>Product</h4><ul><li><a href="elections.html">Elections</a></li><li><a href="voters.html">Voter List</a></li><li><a href="candidates.html">Candidates</a></li><li><a href="results.html">Results</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
+      <div class="footer-links"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Pricing</a></li><li><a href="#">Security</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 VoteManager Pro. All rights reserved.</p>
+      <p>Made with <i class="fa-solid fa-heart" style="color:#ef4444"></i> for fair elections worldwide.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
