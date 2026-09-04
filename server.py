@@ -5,9 +5,14 @@ import time
 import hashlib
 import sqlite3
 from datetime import datetime
+from dotenv import load_dotenv
 from flask import Flask, request, jsonify, send_from_directory, send_file
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
+from supabase_client import get_supabase_client, is_supabase_configured
+
+# Load environment variables
+load_dotenv()
 
 # Paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -22,7 +27,7 @@ if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
         pass
 
 # Initialize Flask
-app = Flask(__name__, static_folder=BASE_DIR, static_url_path='')
+app = Flask(__name__, static_folder=None)
 CORS(app)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max upload
@@ -237,15 +242,28 @@ init_db()
 def index_page():
     return send_from_directory(BASE_DIR, 'index.html')
 
-@app.route('/<path:filename>')
-def serve_static(filename):
-    if os.path.exists(os.path.join(BASE_DIR, filename)):
-        return send_from_directory(BASE_DIR, filename)
-    return send_from_directory(BASE_DIR, 'index.html')
+@app.route('/css/<path:filename>')
+def serve_css(filename):
+    return send_from_directory(os.path.join(BASE_DIR, 'css'), filename, mimetype='text/css')
+
+@app.route('/js/<path:filename>')
+def serve_js(filename):
+    return send_from_directory(os.path.join(BASE_DIR, 'js'), filename, mimetype='application/javascript')
+
+@app.route('/images/<path:filename>')
+def serve_images(filename):
+    return send_from_directory(os.path.join(BASE_DIR, 'images'), filename)
 
 @app.route('/uploads/<path:filename>')
 def serve_upload(filename):
     return send_from_directory(UPLOAD_FOLDER, filename)
+
+@app.route('/<path:filename>')
+def serve_static(filename):
+    file_path = os.path.join(BASE_DIR, filename)
+    if os.path.exists(file_path) and os.path.isfile(file_path):
+        return send_from_directory(BASE_DIR, filename)
+    return send_from_directory(BASE_DIR, 'index.html')
 
 # ─────────────────────────────────────────────────────────────
 # REST API: HEALTH & SYSTEM INFO
@@ -852,14 +870,30 @@ def api_dashboard_stats():
     })
 
 # ─────────────────────────────────────────────────────────────
+# REST API: SUPABASE STATUS
+# ─────────────────────────────────────────────────────────────
+@app.route('/api/supabase/status', methods=['GET'])
+def api_supabase_status():
+    configured = is_supabase_configured()
+    client = get_supabase_client() if configured else None
+    return jsonify({
+        'success': True,
+        'configured': configured,
+        'connected': client is not None,
+        'message': 'Supabase is configured and connected' if client else ('Supabase credentials present, testing connection' if configured else 'Supabase not configured. Add credentials in .env')
+    })
+
+# ─────────────────────────────────────────────────────────────
 # MAIN RUNNER
 # ─────────────────────────────────────────────────────────────
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
+    sb_status = "Configured" if is_supabase_configured() else "Not configured (using local SQLite)"
     print(f"\n============================================================")
     print(f">> VoteManager Pro Python REST API Backend running!")
     print(f">> Local Server URL: http://localhost:{port}")
     print(f">> SQLite Database: {DB_PATH}")
+    print(f">> Supabase Status: {sb_status}")
     print(f">> Photo Uploads: {UPLOAD_FOLDER}")
     print(f"============================================================\n")
     app.run(host='0.0.0.0', port=port, debug=False)
